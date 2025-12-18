@@ -18,11 +18,13 @@ import {
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 import { addMessageLog } from "@/lib/storage";
 import { Button } from "@/components/ui/button";
-import { Plus, Cake, Users, CalendarDays, Sparkles, PartyPopper } from "lucide-react";
+import { Plus, Cake, Users, CalendarDays, Sparkles, PartyPopper, HelpCircle } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
 
 export default function Dashboard() {
+  const router = useRouter();
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [upcomingBirthdays, setUpcomingBirthdays] = useState<Contact[]>([]);
   const [todaysBirthdays, setTodaysBirthdays] = useState<Contact[]>([]);
@@ -153,15 +155,27 @@ export default function Dashboard() {
                 Never miss a birthday again
               </p>
             </div>
-            <motion.div whileHover={{ scale: 1.05, rotate: 90 }} whileTap={{ scale: 0.95 }}>
-              <Button 
-                onClick={() => setShowAddDialog(true)} 
-                size="icon"
-                className="h-12 w-12 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 shadow-xl shadow-indigo-500/30 hover:shadow-2xl hover:shadow-indigo-500/40 transition-all duration-300"
-              >
-                <Plus className="h-5 w-5" />
-              </Button>
-            </motion.div>
+            <div className="flex items-center gap-2">
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Button 
+                  onClick={() => router.push("/welcome")} 
+                  variant="ghost"
+                  size="icon"
+                  className="h-10 w-10 rounded-full text-muted-foreground hover:text-cyan-500 hover:bg-cyan-500/10 transition-colors"
+                >
+                  <HelpCircle className="h-5 w-5" />
+                </Button>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.05, rotate: 90 }} whileTap={{ scale: 0.95 }}>
+                <Button 
+                  onClick={() => setShowAddDialog(true)} 
+                  size="icon"
+                  className="h-12 w-12 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 shadow-xl shadow-indigo-500/30 hover:shadow-2xl hover:shadow-indigo-500/40 transition-all duration-300"
+                >
+                  <Plus className="h-5 w-5" />
+                </Button>
+              </motion.div>
+            </div>
           </motion.div>
 
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
