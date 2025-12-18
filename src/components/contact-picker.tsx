@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { Contact as AppContact } from "@/lib/types";
 import { Contacts } from "@capacitor-community/contacts";
+import { Capacitor } from "@capacitor/core";
 import {
   Drawer,
   DrawerContent,
@@ -57,12 +58,26 @@ export function ContactPicker({
     }
   }, [open]);
 
-  const loadDeviceContacts = async () => {
-    setLoading(true);
-    setError(null);
-    
-    try {
-      const permission = await Contacts.getPermissions();
+    const loadDeviceContacts = async () => {
+      setLoading(true);
+      setError(null);
+      
+      try {
+        if (Capacitor.getPlatform() === "web") {
+          // Provide mock data for web to allow testing the UI
+          const mockContacts: ParsedContact[] = [
+            { id: "1", name: "Alice Smith", phone: "+1234567890", initials: "AS" },
+            { id: "2", name: "Bob Johnson", phone: "+1987654321", initials: "BJ" },
+            { id: "3", name: "Charlie Brown", phone: "+1122334455", initials: "CB" },
+            { id: "4", name: "David Wilson", phone: "+1555666777", initials: "DW" },
+            { id: "5", name: "Eva Green", phone: "+1444333222", initials: "EG" },
+          ];
+          setDeviceContacts(mockContacts);
+          setLoading(false);
+          return;
+        }
+
+        const permission = await Contacts.getPermissions();
       if (permission.contacts !== "granted") {
         const request = await Contacts.requestPermissions();
         if (request.contacts !== "granted") {

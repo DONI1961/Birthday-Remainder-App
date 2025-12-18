@@ -36,6 +36,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { motion } from "framer-motion";
 import { Contacts } from "@capacitor-community/contacts";
+import { Capacitor } from "@capacitor/core";
 
 interface AddContactDialogProps {
   open: boolean;
@@ -135,6 +136,18 @@ export function AddContactDialog({
 
   const handleImportContact = async () => {
     try {
+      if (Capacitor.getPlatform() === "web") {
+        toast.info("Individual contact picking is not supported on web. Using mock data.");
+        setFormData((prev) => ({
+          ...prev,
+          name: "Sample Contact",
+          whatsappNumber: "+1234567890",
+          birthdayDay: 15,
+          birthdayMonth: 6,
+        }));
+        return;
+      }
+
       const permission = await Contacts.getPermissions();
       if (permission.contacts !== "granted") {
         const request = await Contacts.requestPermissions();
