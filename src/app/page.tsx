@@ -6,6 +6,7 @@ import { ContactCard } from "@/components/contact-card";
 import { MessagePreviewDialog } from "@/components/message-preview-dialog";
 import { AddContactDialog } from "@/components/add-contact-dialog";
 import { ImmersiveBackground } from "@/components/immersive-background";
+import { LoadingScreen } from "@/components/loading-screen";
 import { Card3D, FloatingCard3D } from "@/components/card-3d";
 import { Contact } from "@/lib/types";
 import {
@@ -27,6 +28,7 @@ import { motion } from "framer-motion";
 export default function Dashboard() {
   const router = useRouter();
   const { theme, setTheme } = useTheme();
+  const [loading, setLoading] = useState(true);
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [upcomingBirthdays, setUpcomingBirthdays] = useState<Contact[]>([]);
   const [todaysBirthdays, setTodaysBirthdays] = useState<Contact[]>([]);
@@ -42,6 +44,11 @@ export default function Dashboard() {
 
   useEffect(() => {
     loadData();
+    // Simulate initial app loading
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
   }, []);
 
   const handlePreview = (contact: Contact) => {
@@ -100,6 +107,10 @@ export default function Dashboard() {
     );
     return diff === 365 || diff === 366 ? 0 : diff;
   };
+
+  if (loading) {
+    return <LoadingScreen />;
+  }
 
   const statCards = [
     {
