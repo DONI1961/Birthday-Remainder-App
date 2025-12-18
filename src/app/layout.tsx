@@ -4,6 +4,7 @@ import { VisualEditsMessenger } from "orchids-visual-edits";
 import { Toaster } from "@/components/ui/sonner";
 import { OnboardingProvider } from "@/components/onboarding-provider";
 import { ThemeProvider } from "@/components/theme-provider";
+import { AutoSendProvider } from "@/components/auto-send-provider";
 
 export const metadata: Metadata = {
   title: "Birthday Wishes",
@@ -37,18 +38,20 @@ export default function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body className="antialiased overscroll-none">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <OnboardingProvider>
-            {children}
-          </OnboardingProvider>
-          <Toaster position="top-center" />
-          <VisualEditsMessenger />
-        </ThemeProvider>
+<ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <AutoSendProvider>
+              <OnboardingProvider>
+                {children}
+              </OnboardingProvider>
+            </AutoSendProvider>
+            <Toaster position="top-center" />
+            <VisualEditsMessenger />
+          </ThemeProvider>
       </body>
     </html>
   );
