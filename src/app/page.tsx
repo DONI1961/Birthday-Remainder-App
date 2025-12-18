@@ -34,11 +34,13 @@ export default function Dashboard() {
   const [previewContact, setPreviewContact] = useState<Contact | null>(null);
   const [showPreview, setShowPreview] = useState(false);
   const [showAddDialog, setShowAddDialog] = useState(false);
+  const [isOnboardingDone, setIsOnboardingDone] = useState(true);
 
   const loadData = () => {
     setContacts(getContacts());
     setUpcomingBirthdays(getUpcomingBirthdays(30));
     setTodaysBirthdays(getTodaysBirthdays());
+    setIsOnboardingDone(!!localStorage.getItem("onboarding_completed"));
   };
 
   useEffect(() => {
@@ -178,15 +180,6 @@ export default function Dashboard() {
                 transition={{ delay: 0.3 }}
                 className="flex items-center gap-4"
               >
-                <Button 
-                  onClick={() => router.push("/welcome")} 
-                  variant="ghost"
-                  size="icon"
-                  className="h-12 w-12 rounded-full text-zinc-500 hover:text-white hover:bg-white/5 transition-colors"
-                  title="Onboarding"
-                >
-                  <HelpCircle className="h-5 w-5" />
-                </Button>
                 <motion.div whileHover={{ scale: 1.05, rotate: 90 }} whileTap={{ scale: 0.95 }}>
                   <Button 
                     onClick={() => setShowAddDialog(true)} 
@@ -199,6 +192,51 @@ export default function Dashboard() {
               </motion.div>
             </div>
           </header>
+
+          {/* Onboarding Reminder */}
+          {!isOnboardingDone && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mb-12"
+            >
+              <Card3D 
+                className="p-8 rounded-[40px] border border-indigo-500/20 bg-indigo-500/5 backdrop-blur-xl relative overflow-hidden group" 
+                tiltAmount={4}
+              >
+                <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                  <Sparkles className="h-24 w-24 text-indigo-400" />
+                </div>
+                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="space-y-2">
+                    <h3 className="font-serif text-2xl text-white">New to Birthday Wishes?</h3>
+                    <p className="text-zinc-400 font-light max-w-md">
+                      Take a quick tour to see how AI-powered messages and auto-send can help you never miss a celebration.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Button 
+                      onClick={() => {
+                        localStorage.setItem("onboarding_completed", "true");
+                        setIsOnboardingDone(true);
+                      }}
+                      variant="ghost"
+                      className="text-zinc-500 hover:text-white"
+                    >
+                      Dismiss
+                    </Button>
+                    <Button 
+                      onClick={() => router.push("/welcome")}
+                      className="rounded-full px-8 bg-indigo-500 hover:bg-indigo-600 text-white shadow-lg shadow-indigo-500/20"
+                    >
+                      Start Tour
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              </Card3D>
+            </motion.div>
+          )}
 
           {/* Stats Grid */}
           <motion.div 
