@@ -3,6 +3,7 @@ import "./globals.css";
 import { VisualEditsMessenger } from "orchids-visual-edits";
 import { Toaster } from "@/components/ui/sonner";
 import { OnboardingProvider } from "@/components/onboarding-provider";
+import { ThemeProvider } from "@/components/theme-provider";
 
 export const metadata: Metadata = {
   title: "Birthday Wishes",
@@ -30,18 +31,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="apple-touch-icon" href="/icon-192.png" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
-<body className="antialiased overscroll-none">
+      <body className="antialiased overscroll-none">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
           <OnboardingProvider>
             {children}
           </OnboardingProvider>
           <Toaster position="top-center" />
           <VisualEditsMessenger />
-        </body>
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

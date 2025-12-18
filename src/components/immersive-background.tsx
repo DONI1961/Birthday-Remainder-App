@@ -10,20 +10,21 @@ export function ImmersiveBackground() {
 
   useEffect(() => {
     setMounted(true);
-    const newParticles = Array.from({ length: 30 }).map(() => ({
+    // Increased particle count for stars
+    const newParticles = Array.from({ length: 80 }).map(() => ({
       left: `${Math.random() * 100}%`,
       top: `${Math.random() * 100}%`,
-      z: `${-50 - Math.random() * 100}px`,
-      duration: 3 + Math.random() * 4,
-      delay: Math.random() * 2,
+      z: `${-20 - Math.random() * 200}px`,
+      duration: 2 + Math.random() * 6,
+      delay: Math.random() * 5,
     }));
     setParticles(newParticles);
 
     const handleMouseMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
       const { clientX, clientY } = e;
-      const x = (clientX / window.innerWidth - 0.5) * 20;
-      const y = (clientY / window.innerHeight - 0.5) * 20;
+      const x = (clientX / window.innerWidth - 0.5) * 15;
+      const y = (clientY / window.innerHeight - 0.5) * 15;
       containerRef.current.style.setProperty("--mouse-x", `${x}deg`);
       containerRef.current.style.setProperty("--mouse-y", `${y}deg`);
     };
@@ -32,125 +33,88 @@ export function ImmersiveBackground() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  if (!mounted) return <div className="fixed inset-0 -z-10 bg-[#0a0f1a]" />;
+  if (!mounted) return <div className="fixed inset-0 -z-10 bg-[#02040a]" />;
 
   return (
     <div
       ref={containerRef}
       className="fixed inset-0 -z-10 overflow-hidden"
-      style={{ perspective: "1000px" }}
+      style={{ perspective: "1200px" }}
     >
       <div
-        className="absolute inset-0 transition-transform duration-300 ease-out"
+        className="absolute inset-0 transition-transform duration-500 ease-out"
         style={{
           transform: "rotateX(var(--mouse-y, 0deg)) rotateY(var(--mouse-x, 0deg))",
           transformStyle: "preserve-3d",
         }}
       >
-        {/* Deep ocean night base */}
-        <div className="absolute inset-0 bg-[#0a0f1a]" />
+        {/* Deep space base */}
+        <div className="absolute inset-0 bg-[#02040a]" />
         
-        {/* Layered gradient overlays */}
-        <div className="absolute inset-0 bg-gradient-to-br from-cyan-950/60 via-slate-950 to-indigo-950/50" />
-        <div className="absolute inset-0 bg-gradient-to-tl from-emerald-950/30 via-transparent to-sky-950/40" />
+        {/* Galactic dust and nebula clouds */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(124,58,237,0.15)_0%,transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(219,39,119,0.12)_0%,transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(30,58,138,0.2)_0%,transparent_70%)]" />
         
-        {/* Cyan orb - top left */}
+        {/* Purple nebula orb */}
         <motion.div
-          className="absolute -top-20 -left-20 w-[500px] h-[500px] rounded-full opacity-40 blur-[100px]"
+          className="absolute top-[-10%] left-[-10%] w-[800px] h-[800px] rounded-full opacity-30 blur-[120px]"
           style={{
-            background: "radial-gradient(circle, rgba(6,182,212,0.8) 0%, rgba(6,182,212,0) 70%)",
-            transform: "translateZ(-100px)",
-          }}
-          animate={{
-            x: [0, 80, 0],
-            y: [0, 60, 0],
-            scale: [1, 1.2, 1],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-
-        {/* Indigo orb - right */}
-        <motion.div
-          className="absolute top-1/3 -right-20 w-[450px] h-[450px] rounded-full opacity-35 blur-[100px]"
-          style={{
-            background: "radial-gradient(circle, rgba(99,102,241,0.8) 0%, rgba(99,102,241,0) 70%)",
-            transform: "translateZ(-50px)",
-          }}
-          animate={{
-            x: [0, -60, 0],
-            y: [0, -80, 0],
-            scale: [1, 1.3, 1],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-
-        {/* Emerald/teal orb - bottom */}
-        <motion.div
-          className="absolute -bottom-20 left-1/4 w-[400px] h-[400px] rounded-full opacity-30 blur-[100px]"
-          style={{
-            background: "radial-gradient(circle, rgba(20,184,166,0.7) 0%, rgba(20,184,166,0) 70%)",
+            background: "radial-gradient(circle, rgba(139,92,246,0.6) 0%, rgba(139,92,246,0) 70%)",
             transform: "translateZ(-150px)",
           }}
           animate={{
-            x: [0, 50, 0],
-            y: [0, -60, 0],
-            scale: [1, 1.25, 1],
-          }}
-          transition={{
-            duration: 14,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-
-        {/* Sky blue accent orb - center */}
-        <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-15 blur-[120px]"
-          style={{
-            background: "radial-gradient(circle, rgba(56,189,248,0.6) 0%, rgba(56,189,248,0) 70%)",
-            transform: "translateZ(-80px)",
-          }}
-          animate={{
+            x: [0, 40, 0],
+            y: [0, 30, 0],
             scale: [1, 1.1, 1],
           }}
           transition={{
-            duration: 8,
+            duration: 20,
             repeat: Infinity,
             ease: "easeInOut",
           }}
         />
 
-        {/* Floating particles */}
+        {/* Deep blue deep space orb */}
+        <motion.div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] rounded-full opacity-10 blur-[150px]"
+          style={{
+            background: "radial-gradient(circle, rgba(30,58,138,0.5) 0%, rgba(30,58,138,0) 70%)",
+            transform: "translateZ(-100px)",
+          }}
+          animate={{
+            scale: [1, 1.2, 1],
+          }}
+          transition={{
+            duration: 15,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+
+        {/* Floating stars (particles) */}
         {particles.map((p, i) => (
           <motion.div
             key={i}
-            className="absolute w-1.5 h-1.5 rounded-full"
+            className="absolute rounded-full"
             style={{
               left: p.left,
               top: p.top,
+              width: i % 10 === 0 ? "2px" : "1px",
+              height: i % 10 === 0 ? "2px" : "1px",
               transform: `translateZ(${p.z})`,
-              background: i % 3 === 0 
-                ? "rgba(6,182,212,0.6)" 
-                : i % 3 === 1 
-                  ? "rgba(99,102,241,0.6)" 
-                  : "rgba(20,184,166,0.6)",
-              boxShadow: i % 3 === 0 
-                ? "0 0 10px rgba(6,182,212,0.4)" 
-                : i % 3 === 1 
-                  ? "0 0 10px rgba(99,102,241,0.4)" 
-                  : "0 0 10px rgba(20,184,166,0.4)",
+              background: i % 20 === 0 
+                ? "#fff7ed" // Warm star
+                : i % 15 === 0 
+                  ? "#bae6fd" // Blue star
+                  : "#ffffff", // White star
+              boxShadow: i % 10 === 0 
+                ? "0 0 8px 1px rgba(255,255,255,0.4)" 
+                : "none",
             }}
             animate={{
-              y: [0, -40, 0],
-              opacity: [0.3, 0.7, 0.3],
+              opacity: [0.2, 0.8, 0.2],
+              scale: i % 5 === 0 ? [1, 1.2, 1] : [1, 1, 1],
             }}
             transition={{
               duration: p.duration,
@@ -161,18 +125,11 @@ export function ImmersiveBackground() {
           />
         ))}
 
-        {/* Subtle grid pattern */}
-        <svg className="absolute inset-0 w-full h-full opacity-[0.04]" style={{ transform: "translateZ(-200px)" }}>
-          <defs>
-            <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
-              <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(6,182,212,0.5)" strokeWidth="0.5" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
-        </svg>
+        {/* Space dust/noise overlay */}
+        <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
 
-        {/* Vignette effect */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(10,15,26,0.4)_100%)]" />
+        {/* Final space vignette */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(2,4,10,0.6)_100%)]" />
       </div>
     </div>
   );
