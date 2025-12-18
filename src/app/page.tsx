@@ -19,7 +19,7 @@ import {
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 import { addMessageLog } from "@/lib/storage";
 import { Button } from "@/components/ui/button";
-import { Plus, Cake, Users, CalendarDays, Sparkles, PartyPopper, HelpCircle, ArrowRight } from "lucide-react";
+import { Plus, Cake, Users, CalendarDays, Sparkles, PartyPopper, ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { motion } from "framer-motion";

@@ -122,7 +122,7 @@ export function generateMessage(name: string, relationship: Relationship, vibe: 
     t => t.relationship === relationship && t.vibe === vibe
   );
   
-  let selectedTemplates = matchingTemplates?.templates || fallbackTemplates[vibe];
+  const selectedTemplates = matchingTemplates?.templates || fallbackTemplates[vibe];
   const randomIndex = Math.floor(Math.random() * selectedTemplates.length);
   return selectedTemplates[randomIndex].replace(/{name}/g, name);
 }
