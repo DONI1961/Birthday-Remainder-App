@@ -171,35 +171,35 @@ export default function CalendarPage() {
                 <div className="absolute -bottom-10 -right-10 md:-bottom-20 md:-right-20 w-48 h-48 md:w-64 md:h-64 bg-rose-600/10 blur-[80px] md:blur-[120px] rounded-full pointer-events-none" />
 
                 <Card3D 
-                  className="rounded-[32px] md:rounded-[40px] border border-white/5 bg-zinc-900/40 backdrop-blur-3xl p-4 sm:p-8 overflow-hidden shadow-2xl" 
+                  className="rounded-[32px] md:rounded-[40px] border border-white/5 bg-zinc-900/40 backdrop-blur-3xl p-4 sm:p-8 md:p-12 overflow-hidden shadow-2xl" 
                   tiltAmount={5}
                 >
                     <div className="relative z-10">
-                    <div className="flex items-center justify-between mb-6 md:mb-8 px-2">
-                      <div className="flex items-center gap-3 md:gap-4">
+                    <div className="flex items-center justify-between md:justify-center mb-6 md:mb-12 px-2">
+                      <div className="flex items-center gap-3 md:gap-12">
                         <div className="flex items-center gap-2">
-                          <CalendarIcon className="h-4 w-4 md:h-5 md:w-5 text-indigo-500" />
-                          <span className="font-serif text-lg md:text-xl text-white">{format(currentMonth, "MMMM yyyy")}</span>
+                          <CalendarIcon className="h-4 w-4 md:h-6 md:w-6 text-indigo-500 md:hidden" />
+                          <span className="font-serif text-lg md:text-3xl text-white tracking-tight">{format(currentMonth, "MMMM yyyy")}</span>
                         </div>
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-2 md:gap-4">
                           <button 
                             onClick={() => setCurrentMonth(prev => subMonths(prev, 1))}
-                            className="p-1 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
+                            className="p-1 md:p-2 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
                           >
-                            <ChevronLeft className="h-4 w-4" />
+                            <ChevronLeft className="h-4 w-4 md:h-6 md:w-6" />
                           </button>
                           <button 
                             onClick={() => setCurrentMonth(prev => addMonths(prev, 1))}
-                            className="p-1 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
+                            className="p-1 md:p-2 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
                           >
-                            <ChevronRight className="h-4 w-4" />
+                            <ChevronRight className="h-4 w-4 md:h-6 md:w-6" />
                           </button>
                         </div>
                       </div>
-                      <div className="flex gap-1">
-                        <div className="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-zinc-800" />
-                        <div className="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-zinc-800" />
-                        <div className="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-indigo-500" />
+                      <div className="flex gap-1 md:hidden">
+                        <div className="h-1.5 w-1.5 rounded-full bg-zinc-800" />
+                        <div className="h-1.5 w-1.5 rounded-full bg-zinc-800" />
+                        <div className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
                       </div>
                     </div>
 
@@ -212,16 +212,16 @@ export default function CalendarPage() {
                       className="w-full"
                       classNames={{
                         months: "w-full",
-                        month: "w-full space-y-6 md:space-y-8",
+                        month: "w-full space-y-6 md:space-y-12",
                         caption: "hidden", // We use our custom header
                         nav: "hidden",
                         table: "w-full border-collapse",
-                        head_row: "flex w-full mb-4 md:mb-6",
-                        head_cell: "text-zinc-600 flex-1 font-mono text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-center",
-                        row: "flex w-full mt-2",
+                        head_row: "flex w-full mb-4 md:mb-8",
+                        head_cell: "text-zinc-600 flex-1 font-mono text-[9px] md:text-sm uppercase tracking-[0.2em] text-center",
+                        row: "flex w-full mt-2 md:mt-4",
                         cell: "relative p-0 text-center flex-1 aspect-square flex items-center justify-center",
                         day: cn(
-                          "h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 p-0 font-light text-sm transition-all rounded-full flex items-center justify-center hover:bg-white/5 hover:text-white"
+                          "h-10 w-10 sm:h-12 sm:w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 p-0 font-light text-sm md:text-xl transition-all rounded-full flex items-center justify-center hover:bg-white/5 hover:text-white"
                         ),
                         day_selected: "bg-white text-black font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)] md:shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:bg-white hover:text-black",
                         day_today: "border border-indigo-500/50 text-indigo-400",
