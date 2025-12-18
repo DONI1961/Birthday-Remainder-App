@@ -45,10 +45,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     loadData();
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1500);
-    return () => clearTimeout(timer);
+    setLoading(false);
   }, []);
 
   const handlePreview = (contact: Contact) => {
