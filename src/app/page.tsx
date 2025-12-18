@@ -18,13 +18,15 @@ import {
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 import { addMessageLog } from "@/lib/storage";
 import { Button } from "@/components/ui/button";
-import { Plus, Cake, Users, CalendarDays, Sparkles, PartyPopper, HelpCircle } from "lucide-react";
+import { Plus, Cake, Users, CalendarDays, Sparkles, PartyPopper, HelpCircle, Sun, Moon } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useTheme } from "next-themes";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
 
 export default function Dashboard() {
   const router = useRouter();
+  const { theme, setTheme } = useTheme();
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [upcomingBirthdays, setUpcomingBirthdays] = useState<Contact[]>([]);
   const [todaysBirthdays, setTodaysBirthdays] = useState<Contact[]>([]);
@@ -156,6 +158,17 @@ export default function Dashboard() {
               </p>
             </div>
             <div className="flex items-center gap-2">
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="md:hidden">
+                <Button 
+                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                  variant="ghost"
+                  size="icon"
+                  className="h-10 w-10 rounded-full text-muted-foreground hover:text-cyan-500 hover:bg-cyan-500/10 transition-colors"
+                >
+                  <Sun className="h-5 w-5 rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0" />
+                  <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100" />
+                </Button>
+              </motion.div>
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Button 
                   onClick={() => router.push("/welcome")} 
