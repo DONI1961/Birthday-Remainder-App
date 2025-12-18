@@ -1,5 +1,5 @@
-import { LoadingScreen } from "@/components/loading-screen";
+import { NavigationLoader } from "@/components/navigation-loader";
 
 export default function Loading() {
-  return <LoadingScreen />;
+  return <NavigationLoader />;
 }
