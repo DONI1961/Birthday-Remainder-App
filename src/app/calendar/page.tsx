@@ -14,6 +14,7 @@ import {
   Cake, 
   Search, 
   Sparkles,
+  ChevronLeft,
   ChevronRight,
   Gift,
   ArrowRight,
@@ -21,13 +22,14 @@ import {
   Star
 } from "lucide-react";
 import { toast } from "sonner";
-import { format, isSameDay } from "date-fns";
+import { format, isSameDay, addMonths, subMonths } from "date-fns";
 import { Input } from "@/components/ui/input";
 import { Card3D } from "@/components/card-3d";
 import { cn } from "@/lib/utils";
 
 export default function CalendarPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
+  const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [previewContact, setPreviewContact] = useState<Contact | null>(null);
   const [showPreview, setShowPreview] = useState(false);
@@ -80,10 +82,9 @@ export default function CalendarPage() {
   }), [contacts, date]);
 
   const currentMonthBirthdays = useMemo(() => {
-    if (!date) return [];
-    return contacts.filter(c => c.birthdayMonth === date.getMonth() + 1)
+    return contacts.filter(c => c.birthdayMonth === currentMonth.getMonth() + 1)
       .sort((a, b) => a.birthdayDay - b.birthdayDay);
-  }, [contacts, date]);
+  }, [contacts, currentMonth]);
 
   const getDaysUntil = (contact: Contact) => {
     const today = new Date();
@@ -173,11 +174,27 @@ export default function CalendarPage() {
                   className="rounded-[40px] border border-white/5 bg-zinc-900/40 backdrop-blur-3xl p-8 overflow-hidden shadow-2xl" 
                   tiltAmount={5}
                 >
-                  <div className="relative z-10">
+                    <div className="relative z-10">
                     <div className="flex items-center justify-between mb-8 px-2">
-                      <div className="flex items-center gap-2">
-                        <CalendarIcon className="h-5 w-5 text-indigo-500" />
-                        <span className="font-serif text-xl text-white">{date ? format(date, "MMMM yyyy") : ""}</span>
+                      <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-2">
+                          <CalendarIcon className="h-5 w-5 text-indigo-500" />
+                          <span className="font-serif text-xl text-white">{format(currentMonth, "MMMM yyyy")}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <button 
+                            onClick={() => setCurrentMonth(prev => subMonths(prev, 1))}
+                            className="p-1 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
+                          >
+                            <ChevronLeft className="h-4 w-4" />
+                          </button>
+                          <button 
+                            onClick={() => setCurrentMonth(prev => addMonths(prev, 1))}
+                            className="p-1 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
+                          >
+                            <ChevronRight className="h-4 w-4" />
+                          </button>
+                        </div>
                       </div>
                       <div className="flex gap-1">
                         <div className="h-2 w-2 rounded-full bg-zinc-800" />
@@ -190,6 +207,8 @@ export default function CalendarPage() {
                       mode="single"
                       selected={date}
                       onSelect={setDate}
+                      month={currentMonth}
+                      onMonthChange={setCurrentMonth}
                       className="w-full"
                       classNames={{
                         months: "w-full",
