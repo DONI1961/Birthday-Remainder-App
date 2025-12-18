@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Cake, Users, History, ImageIcon, HelpCircle } from "lucide-react";
+import { Cake, Users, History, ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useRouter } from "next/navigation";
 
 const navItems = [
   { href: "/", label: "Home", icon: Cake },
@@ -15,12 +14,6 @@ const navItems = [
 
 export function Navigation() {
   const pathname = usePathname();
-  const router = useRouter();
-
-  const handleRestartTour = () => {
-    localStorage.removeItem("onboarding_completed");
-    router.push("/welcome");
-  };
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border/50 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60 md:relative md:bottom-auto md:border-t-0 md:border-r md:bg-card safe-area-bottom">
@@ -50,18 +43,9 @@ export function Navigation() {
                   <Icon className={cn("h-5 w-5 md:h-5 md:w-5", isActive && "animate-pulse")} />
                   <span className="leading-tight">{item.label}</span>
                 </Link>
-              );
-            })}
-            
-            <button
-              onClick={handleRestartTour}
-              className="flex flex-col items-center justify-center gap-0.5 rounded-2xl px-5 py-2 text-[10px] font-medium transition-all active:scale-95 min-w-[64px] min-h-[52px] md:flex-row md:gap-3 md:px-4 md:py-3 md:text-sm md:min-h-0 md:justify-start text-muted-foreground hover:bg-primary/10 hover:text-primary active:bg-primary/20 md:mt-auto"
-            >
-              <HelpCircle className="h-5 w-5 md:h-5 md:w-5" />
-              <span className="leading-tight">Tour</span>
-            </button>
-
-      </div>
-    </nav>
+                );
+              })}
+        </div>
+      </nav>
   );
 }
