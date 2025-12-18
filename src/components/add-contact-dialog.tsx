@@ -117,10 +117,10 @@ export function AddContactDialog({
       relationship: formData.relationship as Relationship,
       messageVibe: formData.messageVibe as MessageVibe,
       photos: formData.photos || [],
-        autoSendEnabled: formData.autoSendEnabled ?? true,
-        sendTime: formData.sendTime || "09:00",
-        customMessage: formData.customMessage,
-        createdAt: editContact?.createdAt || new Date().toISOString(),
+      autoSendEnabled: formData.autoSendEnabled ?? true,
+      sendTime: formData.sendTime || "09:00",
+      customMessage: formData.customMessage,
+      createdAt: editContact?.createdAt || new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
 
@@ -152,37 +152,37 @@ export function AddContactDialog({
         className="space-y-2"
       >
         <Label htmlFor="name" className="text-xs font-medium">Name</Label>
-        <Input
-          id="name"
-          value={formData.name}
-          onChange={(e) =>
-            setFormData((prev) => ({ ...prev, name: e.target.value }))
-          }
-          placeholder="John Doe"
-          className="h-11 rounded-xl border-cyan-200/50 focus:border-cyan-500 focus:ring-cyan-500/20"
-        />
-      </motion.div>
-      
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-        className="space-y-2"
-      >
-        <Label htmlFor="phone" className="text-xs font-medium">WhatsApp Number</Label>
-        <Input
-          id="phone"
-          value={formData.whatsappNumber}
-          onChange={(e) =>
-            setFormData((prev) => ({
-              ...prev,
-              whatsappNumber: e.target.value,
-            }))
-          }
-          placeholder="+1234567890"
-          className="h-11 rounded-xl border-cyan-200/50 focus:border-cyan-500 focus:ring-cyan-500/20"
-          type="tel"
-        />
+          <Input
+            id="name"
+            value={formData.name}
+            onChange={(e) =>
+              setFormData((prev) => ({ ...prev, name: e.target.value }))
+            }
+            placeholder="John Doe"
+            className="h-11 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
+          />
+        </motion.div>
+        
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="space-y-2"
+        >
+          <Label htmlFor="phone" className="text-xs font-medium">WhatsApp Number</Label>
+          <Input
+            id="phone"
+            value={formData.whatsappNumber}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                whatsappNumber: e.target.value,
+              }))
+            }
+            placeholder="+1234567890"
+            className="h-11 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
+            type="tel"
+          />
       </motion.div>
 
       <motion.div
@@ -308,145 +308,145 @@ export function AddContactDialog({
           Custom Message
           <span className="text-[10px] text-muted-foreground font-normal">(Optional)</span>
         </Label>
-        <Textarea
-          id="customMessage"
-          value={formData.customMessage || ""}
-          onChange={(e) =>
-            setFormData((prev) => ({ ...prev, customMessage: e.target.value }))
-          }
-          placeholder="Enter a custom birthday wish..."
-          className="min-h-[80px] rounded-xl resize-none border-cyan-200/50 focus:border-cyan-500 focus:ring-cyan-500/20 text-sm"
-        />
-        <p className="text-[10px] text-muted-foreground">
-          Leave empty to use AI-generated messages
-        </p>
-      </motion.div>
+          <Textarea
+            id="customMessage"
+            value={formData.customMessage || ""}
+            onChange={(e) =>
+              setFormData((prev) => ({ ...prev, customMessage: e.target.value }))
+            }
+            placeholder="Enter a custom birthday wish..."
+            className="min-h-[80px] rounded-xl resize-none border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20 text-sm"
+          />
+          <p className="text-[10px] text-muted-foreground">
+            Leave empty to use AI-generated messages
+          </p>
+        </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-        className="space-y-2"
-      >
-        <Label className="text-xs font-medium">Photos</Label>
-        <div className="flex flex-wrap gap-2">
-          {formData.photos?.map((photo, index) => (
-            <motion.div
-              key={index}
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              className="relative h-16 w-16 overflow-hidden rounded-xl shadow-lg"
-            >
-              <img
-                src={photo}
-                alt=""
-                className="h-full w-full object-cover"
-              />
-              <button
-                onClick={() => removePhoto(index)}
-                className="absolute right-1 top-1 rounded-full bg-black/50 p-1 text-white active:bg-black/70"
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="space-y-2"
+        >
+          <Label className="text-xs font-medium">Photos</Label>
+          <div className="flex flex-wrap gap-2">
+            {formData.photos?.map((photo, index) => (
+              <motion.div
+                key={index}
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                className="relative h-16 w-16 overflow-hidden rounded-xl shadow-lg"
               >
-                <X className="h-3 w-3" />
-              </button>
-            </motion.div>
-          ))}
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setShowGallery(!showGallery)}
-            className="flex h-16 w-16 items-center justify-center rounded-xl border-2 border-dashed border-cyan-300/50 hover:border-cyan-500/50 hover:bg-cyan-50/50 transition-colors"
-          >
-            <Plus className="h-5 w-5 text-cyan-500" />
-          </motion.button>
-        </div>
-        {showGallery && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            className="rounded-xl border bg-gradient-to-br from-cyan-50/50 to-indigo-50/50 dark:from-cyan-950/20 dark:to-indigo-950/20 p-3 space-y-3 mt-2"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium flex items-center gap-2">
-                <ImageIcon className="h-4 w-4 text-cyan-500" />
-                Select from Gallery
-              </span>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-8 w-8 p-0"
-                onClick={() => setShowGallery(false)}
-              >
-                <X className="h-4 w-4" />
-              </Button>
-            </div>
-            <div className="grid grid-cols-4 gap-2">
-              {birthdayCards.slice(0, 8).map((card) => (
-                <motion.button
-                  key={card.id}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => addPhoto(card.url)}
-                  className="aspect-square overflow-hidden rounded-lg ring-offset-2 hover:ring-2 hover:ring-cyan-500 transition-all"
+                <img
+                  src={photo}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+                <button
+                  onClick={() => removePhoto(index)}
+                  className="absolute right-1 top-1 rounded-full bg-black/50 p-1 text-white active:bg-black/70"
                 >
-                  <img
-                    src={card.url}
-                    alt={card.name}
-                    className="h-full w-full object-cover"
-                  />
-                </motion.button>
-              ))}
-            </div>
-            <div className="flex gap-2">
-              <Input
-                placeholder="Or paste image URL..."
-                id="customUrl"
-                className="text-sm h-10 rounded-xl"
-              />
-              <Button
-                size="sm"
-                className="h-10 rounded-xl px-4 bg-gradient-to-r from-cyan-500 to-indigo-600"
-                onClick={() => {
-                  const input = document.getElementById(
-                    "customUrl"
-                  ) as HTMLInputElement;
-                  if (input.value) {
-                    addPhoto(input.value);
-                    input.value = "";
-                  }
-                }}
-              >
-                Add
-              </Button>
-            </div>
-          </motion.div>
-        )}
-      </motion.div>
+                  <X className="h-3 w-3" />
+                </button>
+              </motion.div>
+            ))}
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setShowGallery(!showGallery)}
+              className="flex h-16 w-16 items-center justify-center rounded-xl border-2 border-dashed border-indigo-300/50 hover:border-indigo-500/50 hover:bg-indigo-50/50 transition-colors"
+            >
+              <Plus className="h-5 w-5 text-indigo-500" />
+            </motion.button>
+          </div>
+          {showGallery && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              className="rounded-xl border bg-gradient-to-br from-indigo-50/50 to-indigo-50/50 dark:from-indigo-950/20 dark:to-indigo-950/20 p-3 space-y-3 mt-2"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-medium flex items-center gap-2">
+                  <ImageIcon className="h-4 w-4 text-indigo-500" />
+                  Select from Gallery
+                </span>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-8 w-8 p-0"
+                  onClick={() => setShowGallery(false)}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+              <div className="grid grid-cols-4 gap-2">
+                {birthdayCards.slice(0, 8).map((card) => (
+                  <motion.button
+                    key={card.id}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => addPhoto(card.url)}
+                    className="aspect-square overflow-hidden rounded-lg ring-offset-2 hover:ring-2 hover:ring-indigo-500 transition-all"
+                  >
+                    <img
+                      src={card.url}
+                      alt={card.name}
+                      className="h-full w-full object-cover"
+                    />
+                  </motion.button>
+                ))}
+              </div>
+              <div className="flex gap-2">
+                <Input
+                  placeholder="Or paste image URL..."
+                  id="customUrl"
+                  className="text-sm h-10 rounded-xl"
+                />
+                <Button
+                  size="sm"
+                  className="h-10 rounded-xl px-4 bg-indigo-600 hover:bg-indigo-700 text-white"
+                  onClick={() => {
+                    const input = document.getElementById(
+                      "customUrl"
+                    ) as HTMLInputElement;
+                    if (input.value) {
+                      addPhoto(input.value);
+                      input.value = "";
+                    }
+                  }}
+                >
+                  Add
+                </Button>
+              </div>
+            </motion.div>
+          )}
+        </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.35 }}
-        className="flex items-center justify-between rounded-xl bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 p-4"
-      >
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-indigo-600 shadow-lg">
-            <Sparkles className="h-4 w-4 text-white" />
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35 }}
+          className="flex items-center justify-between rounded-xl bg-indigo-500/10 p-4"
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 shadow-lg">
+              <Sparkles className="h-4 w-4 text-white" />
+            </div>
+            <div className="space-y-0.5">
+              <Label className="text-sm font-medium">Auto-send</Label>
+              <p className="text-[11px] text-muted-foreground">
+                Send message automatically
+              </p>
+            </div>
           </div>
-          <div className="space-y-0.5">
-            <Label className="text-sm font-medium">Auto-send</Label>
-            <p className="text-[11px] text-muted-foreground">
-              Send message automatically
-            </p>
-          </div>
-        </div>
-        <Switch
-          checked={formData.autoSendEnabled}
-          onCheckedChange={(checked) =>
-            setFormData((prev) => ({ ...prev, autoSendEnabled: checked }))
-          }
-          className="data-[state=checked]:bg-gradient-to-r data-[state=checked]:from-cyan-500 data-[state=checked]:to-indigo-600"
-        />
-      </motion.div>
+          <Switch
+            checked={formData.autoSendEnabled}
+            onCheckedChange={(checked) =>
+              setFormData((prev) => ({ ...prev, autoSendEnabled: checked }))
+            }
+            className="data-[state=checked]:bg-indigo-600"
+          />
+        </motion.div>
 
       <motion.div
         initial={{ opacity: 0, y: 10 }}
@@ -477,7 +477,7 @@ export function AddContactDialog({
             className="flex flex-col h-full"
           >
             <DialogHeader>
-              <DialogTitle className="text-xl bg-gradient-to-r from-violet-600 to-rose-600 bg-clip-text text-transparent">
+              <DialogTitle className="text-xl text-indigo-500">
                 {editContact ? "Edit Contact" : "Add New Contact"}
               </DialogTitle>
             </DialogHeader>
@@ -491,7 +491,7 @@ export function AddContactDialog({
               <motion.div className="flex-1" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                 <Button 
                   onClick={handleSubmit} 
-                  className="w-full rounded-xl bg-gradient-to-r from-violet-500 to-rose-500 shadow-lg shadow-violet-500/30"
+                  className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white"
                 >
                   Save Contact
                 </Button>
@@ -507,7 +507,7 @@ export function AddContactDialog({
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="max-h-[92vh]">
         <DrawerHeader className="pb-2">
-          <DrawerTitle className="text-xl bg-gradient-to-r from-violet-600 to-rose-600 bg-clip-text text-transparent">
+          <DrawerTitle className="text-xl text-indigo-500">
             {editContact ? "Edit Contact" : "Add New Contact"}
           </DrawerTitle>
         </DrawerHeader>
@@ -518,7 +518,7 @@ export function AddContactDialog({
           <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
             <Button 
               onClick={handleSubmit} 
-              className="h-12 rounded-xl w-full bg-gradient-to-r from-violet-500 to-rose-500 shadow-lg shadow-violet-500/30"
+              className="h-12 rounded-xl w-full bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white"
             >
               Save Contact
             </Button>
