@@ -1,12 +1,13 @@
 "use client";
 
 import { Contact } from "@/lib/types";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Send, Calendar, Sparkles, ChevronRight } from "lucide-react";
 import { format } from "date-fns";
+import { Card3D } from "@/components/card-3d";
+import { motion } from "framer-motion";
 
 interface ContactCardProps {
   contact: Contact;
@@ -47,44 +48,58 @@ export function ContactCard({
   const isToday = daysUntil === 0;
   
   return (
-    <Card className={`overflow-hidden transition-all active:scale-[0.99] ${isToday ? 'ring-2 ring-primary/50 bg-primary/5' : ''}`}>
-      <CardContent className="p-0">
-        <div className="flex items-center gap-3 p-3">
-          <div 
-            className="relative shrink-0 cursor-pointer"
-            onClick={() => onPreview(contact)}
-          >
+    <Card3D
+      className={`overflow-hidden ${isToday ? 'ring-2 ring-primary/50' : ''}`}
+      tiltAmount={8}
+      onClick={() => onPreview(contact)}
+    >
+      <div className={`${isToday ? 'bg-gradient-to-br from-primary/10 via-rose-50/50 to-amber-50/30 dark:from-primary/20 dark:via-rose-950/20 dark:to-amber-950/10' : ''}`}>
+        <div className="flex items-center gap-3 p-4">
+          <div className="relative shrink-0">
             {contact.photos[0] ? (
-              <div className="h-14 w-14 rounded-2xl overflow-hidden bg-muted">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="h-14 w-14 rounded-2xl overflow-hidden bg-muted shadow-lg"
+              >
                 <img
                   src={contact.photos[0]}
                   alt={contact.name}
                   className="h-full w-full object-cover"
                 />
-              </div>
+              </motion.div>
             ) : (
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-accent">
-                <span className="text-xl font-serif font-bold text-primary/60">
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-400 to-violet-500 shadow-lg"
+              >
+                <span className="text-xl font-serif font-bold text-white">
                   {contact.name.charAt(0)}
                 </span>
-              </div>
+              </motion.div>
             )}
             {isToday && (
-              <div className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] animate-bounce">
+              <motion.div
+                animate={{ scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] }}
+                transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 2 }}
+                className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-xs shadow-lg"
+              >
                 🎉
-              </div>
+              </motion.div>
             )}
           </div>
           
-          <div className="flex-1 min-w-0" onClick={() => onPreview(contact)}>
+          <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
-              <h3 className="font-semibold truncate">{contact.name}</h3>
+              <h3 className="font-semibold truncate text-foreground">{contact.name}</h3>
               <span className="text-sm shrink-0" title={`Vibe: ${contact.messageVibe}`}>
                 {vibeEmojis[contact.messageVibe]}
               </span>
             </div>
-            <div className="flex items-center gap-2 mt-0.5">
-              <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-5">
+            <div className="flex items-center gap-2 mt-1">
+              <Badge 
+                variant="outline" 
+                className="text-[10px] px-2 py-0.5 h-5 bg-gradient-to-r from-violet-500/10 to-rose-500/10 border-violet-200/50 dark:border-violet-800/50"
+              >
                 {relationshipLabels[contact.relationship]}
               </Badge>
               <div className="flex items-center gap-1 text-xs text-muted-foreground">
@@ -96,46 +111,70 @@ export function ContactCard({
 
           <div className="flex items-center gap-2 shrink-0">
             {daysUntil !== undefined && (
-              <Badge
-                variant={isToday ? "default" : "secondary"}
-                className={`text-xs ${isToday ? "animate-pulse" : ""}`}
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 500, delay: 0.1 }}
               >
-                {isToday ? "Today!" : `${daysUntil}d`}
-              </Badge>
+                <Badge
+                  variant={isToday ? "default" : "secondary"}
+                  className={`text-xs font-bold ${
+                    isToday 
+                      ? "bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-lg shadow-orange-500/30" 
+                      : "bg-gradient-to-r from-slate-100 to-slate-50 dark:from-slate-800 dark:to-slate-700"
+                  }`}
+                >
+                  {isToday ? "Today! 🎂" : `${daysUntil}d`}
+                </Badge>
+              </motion.div>
             )}
-            <Button 
-              size="icon" 
-              variant={isToday ? "default" : "ghost"}
-              className={`h-10 w-10 rounded-xl ${isToday ? 'shadow-lg shadow-primary/30' : ''}`}
-              onClick={() => onSend(contact)}
-            >
-              <Send className="h-4 w-4" />
-            </Button>
+            <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+              <Button 
+                size="icon" 
+                variant={isToday ? "default" : "ghost"}
+                className={`h-10 w-10 rounded-xl ${
+                  isToday 
+                    ? 'bg-gradient-to-r from-green-500 to-emerald-600 shadow-lg shadow-green-500/30 hover:shadow-xl hover:shadow-green-500/40' 
+                    : 'hover:bg-primary/10'
+                }`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSend(contact);
+                }}
+              >
+                <Send className="h-4 w-4" />
+              </Button>
+            </motion.div>
           </div>
         </div>
         
-        <div className="flex items-center justify-between px-3 py-2 bg-muted/30 border-t">
+        <div className="flex items-center justify-between px-4 py-2.5 bg-gradient-to-r from-muted/50 to-muted/30 border-t border-border/50">
           <div 
             className="flex items-center gap-2"
             onClick={(e) => e.stopPropagation()}
           >
-            <Sparkles className="h-3.5 w-3.5 text-muted-foreground" />
-            <span className="text-xs text-muted-foreground">Auto-send</span>
+            <div className="flex h-5 w-5 items-center justify-center rounded-md bg-gradient-to-br from-violet-500/20 to-rose-500/20">
+              <Sparkles className="h-3 w-3 text-violet-600 dark:text-violet-400" />
+            </div>
+            <span className="text-xs text-muted-foreground font-medium">Auto-send</span>
             <Switch
               checked={contact.autoSendEnabled}
               onCheckedChange={(checked) => onToggleAutoSend(contact, checked)}
-              className="scale-90"
+              className="scale-90 data-[state=checked]:bg-gradient-to-r data-[state=checked]:from-violet-500 data-[state=checked]:to-rose-500"
             />
           </div>
           <button 
-            className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
-            onClick={() => onPreview(contact)}
+            className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors group"
+            onClick={(e) => {
+              e.stopPropagation();
+              onPreview(contact);
+            }}
           >
-            Preview
-            <ChevronRight className="h-3.5 w-3.5" />
+            <span className="group-hover:underline">Preview</span>
+            <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
           </button>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </Card3D>
   );
 }

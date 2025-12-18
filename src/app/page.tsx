@@ -5,6 +5,8 @@ import { Navigation } from "@/components/navigation";
 import { ContactCard } from "@/components/contact-card";
 import { MessagePreviewDialog } from "@/components/message-preview-dialog";
 import { AddContactDialog } from "@/components/add-contact-dialog";
+import { ImmersiveBackground } from "@/components/immersive-background";
+import { Card3D, FloatingCard3D } from "@/components/card-3d";
 import { Contact } from "@/lib/types";
 import {
   getContacts,
@@ -16,7 +18,6 @@ import {
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 import { addMessageLog } from "@/lib/storage";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Plus, Cake, Users, CalendarDays, Sparkles, PartyPopper } from "lucide-react";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
@@ -96,8 +97,44 @@ export default function Dashboard() {
     return diff === 365 || diff === 366 ? 0 : diff;
   };
 
+  const statCards = [
+    {
+      icon: Cake,
+      label: "Today",
+      value: todaysBirthdays.length,
+      gradient: "from-rose-500 to-pink-600",
+      bgGradient: "from-rose-500/20 to-pink-500/10",
+      shadow: "shadow-rose-500/20",
+    },
+    {
+      icon: CalendarDays,
+      label: "This Month",
+      value: upcomingBirthdays.filter(c => getDaysUntil(c) <= 30).length,
+      gradient: "from-violet-500 to-purple-600",
+      bgGradient: "from-violet-500/20 to-purple-500/10",
+      shadow: "shadow-violet-500/20",
+    },
+    {
+      icon: Users,
+      label: "Contacts",
+      value: contacts.length,
+      gradient: "from-amber-500 to-orange-600",
+      bgGradient: "from-amber-500/20 to-orange-500/10",
+      shadow: "shadow-amber-500/20",
+    },
+    {
+      icon: Sparkles,
+      label: "Auto-Send",
+      value: contacts.filter((c) => c.autoSendEnabled).length,
+      gradient: "from-emerald-500 to-teal-600",
+      bgGradient: "from-emerald-500/20 to-teal-500/10",
+      shadow: "shadow-emerald-500/20",
+    },
+  ];
+
   return (
     <div className="flex min-h-[100dvh] flex-col md:flex-row">
+      <ImmersiveBackground />
       <Navigation />
       <main className="flex-1 pb-28 md:pb-0 overflow-y-auto">
         <div className="mx-auto max-w-6xl px-4 py-6 space-y-6">
@@ -107,108 +144,46 @@ export default function Dashboard() {
             className="flex items-center justify-between"
           >
             <div>
-              <h1 className="font-serif text-2xl font-bold tracking-tight">
-                Birthday Wishes
+              <h1 className="font-serif text-3xl font-bold tracking-tight">
+                <span className="bg-gradient-to-r from-rose-600 via-violet-600 to-amber-600 bg-clip-text text-transparent">
+                  Birthday Wishes
+                </span>
               </h1>
-              <p className="text-muted-foreground text-sm mt-0.5">
+              <p className="text-muted-foreground text-sm mt-1">
                 Never miss a birthday again
               </p>
             </div>
-            <Button 
-              onClick={() => setShowAddDialog(true)} 
-              size="icon"
-              className="h-11 w-11 rounded-full shadow-lg shadow-primary/30"
-            >
-              <Plus className="h-5 w-5" />
-            </Button>
+            <motion.div whileHover={{ scale: 1.05, rotate: 90 }} whileTap={{ scale: 0.95 }}>
+              <Button 
+                onClick={() => setShowAddDialog(true)} 
+                size="icon"
+                className="h-12 w-12 rounded-full bg-gradient-to-r from-rose-500 to-violet-600 shadow-xl shadow-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/40 transition-all duration-300"
+              >
+                <Plus className="h-5 w-5" />
+              </Button>
+            </motion.div>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-            >
-              <Card className="bg-gradient-to-br from-primary/15 to-primary/5 border-primary/20 active:scale-[0.98] transition-transform">
-                <CardContent className="p-3 md:p-4">
-                  <div className="flex flex-col gap-1.5 md:gap-2">
-                    <div className="flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-lg md:rounded-xl bg-primary/20">
-                      <Cake className="h-4 w-4 md:h-5 md:w-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium">Today</p>
-                      <p className="text-lg md:text-xl font-bold">
-                        {todaysBirthdays.length}
-                      </p>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {statCards.map((stat, index) => (
+              <FloatingCard3D key={stat.label} delay={0.1 + index * 0.05}>
+                <Card3D className={`p-0 ${stat.shadow}`} tiltAmount={12}>
+                  <div className={`p-3 md:p-4 bg-gradient-to-br ${stat.bgGradient} rounded-2xl`}>
+                    <div className="flex flex-col gap-2 md:gap-3">
+                      <div className={`flex h-9 w-9 md:h-11 md:w-11 items-center justify-center rounded-xl bg-gradient-to-br ${stat.gradient} shadow-lg`}>
+                        <stat.icon className="h-4 w-4 md:h-5 md:w-5 text-white" />
+                      </div>
+                      <div>
+                        <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium">{stat.label}</p>
+                        <p className="text-xl md:text-2xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
+                          {stat.value}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 }}
-            >
-              <Card className="active:scale-[0.98] transition-transform">
-                <CardContent className="p-3 md:p-4">
-                  <div className="flex flex-col gap-1.5 md:gap-2">
-                    <div className="flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-lg md:rounded-xl bg-accent">
-                      <CalendarDays className="h-4 w-4 md:h-5 md:w-5 text-accent-foreground" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium">This Month</p>
-                      <p className="text-lg md:text-xl font-bold">
-                        {upcomingBirthdays.filter(c => getDaysUntil(c) <= 30).length}
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-            >
-              <Card className="active:scale-[0.98] transition-transform">
-                <CardContent className="p-3 md:p-4">
-                  <div className="flex flex-col gap-1.5 md:gap-2">
-                    <div className="flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-lg md:rounded-xl bg-secondary">
-                      <Users className="h-4 w-4 md:h-5 md:w-5 text-secondary-foreground" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium">Contacts</p>
-                      <p className="text-lg md:text-xl font-bold">{contacts.length}</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25 }}
-            >
-              <Card className="active:scale-[0.98] transition-transform">
-                <CardContent className="p-3 md:p-4">
-                  <div className="flex flex-col gap-1.5 md:gap-2">
-                    <div className="flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-lg md:rounded-xl bg-muted">
-                      <Sparkles className="h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium">Auto-Send</p>
-                      <p className="text-lg md:text-xl font-bold">
-                        {contacts.filter((c) => c.autoSendEnabled).length}
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+                </Card3D>
+              </FloatingCard3D>
+            ))}
           </div>
 
           {todaysBirthdays.length > 0 && (
@@ -217,24 +192,37 @@ export default function Dashboard() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
             >
-              <div className="flex items-center gap-2 mb-3">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary">
-                  <PartyPopper className="h-4 w-4 text-primary-foreground" />
+              <div className="flex items-center gap-3 mb-4">
+                <motion.div
+                  animate={{ scale: [1, 1.1, 1], rotate: [0, 5, -5, 0] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 shadow-lg shadow-rose-500/30"
+                >
+                  <PartyPopper className="h-5 w-5 text-white" />
+                </motion.div>
+                <div>
+                  <h2 className="font-semibold text-lg bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">
+                    Today&apos;s Birthdays
+                  </h2>
+                  <p className="text-xs text-muted-foreground">Don&apos;t forget to wish them!</p>
                 </div>
-                <h2 className="font-semibold text-base">
-                  Today&apos;s Birthdays
-                </h2>
               </div>
               <div className="space-y-3">
-                {todaysBirthdays.map((contact) => (
-                  <ContactCard
+                {todaysBirthdays.map((contact, index) => (
+                  <motion.div
                     key={contact.id}
-                    contact={contact}
-                    daysUntil={0}
-                    onPreview={handlePreview}
-                    onSend={(c) => handlePreview(c)}
-                    onToggleAutoSend={handleToggleAutoSend}
-                  />
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.1 * index }}
+                  >
+                    <ContactCard
+                      contact={contact}
+                      daysUntil={0}
+                      onPreview={handlePreview}
+                      onSend={(c) => handlePreview(c)}
+                      onToggleAutoSend={handleToggleAutoSend}
+                    />
+                  </motion.div>
                 ))}
               </div>
             </motion.section>
@@ -245,41 +233,60 @@ export default function Dashboard() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
           >
-            <div className="flex items-center gap-2 mb-3">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent">
-                <CalendarDays className="h-4 w-4 text-accent-foreground" />
+            <div className="flex items-center gap-3 mb-4">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 shadow-lg shadow-violet-500/30">
+                <CalendarDays className="h-5 w-5 text-white" />
               </div>
-              <h2 className="font-semibold text-base">
-                Upcoming Birthdays
-              </h2>
+              <div>
+                <h2 className="font-semibold text-lg bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">
+                  Upcoming Birthdays
+                </h2>
+                <p className="text-xs text-muted-foreground">Plan ahead for your loved ones</p>
+              </div>
             </div>
             {upcomingBirthdays.length === 0 ? (
-              <Card className="border-dashed">
-                <CardContent className="flex flex-col items-center justify-center py-10 text-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-muted mb-3">
-                    <Users className="h-7 w-7 text-muted-foreground" />
-                  </div>
-                  <h3 className="font-semibold mb-1">No contacts yet</h3>
-                  <p className="text-muted-foreground text-sm mb-4 max-w-xs">
+              <Card3D className="border-dashed border-2" tiltAmount={5}>
+                <div className="flex flex-col items-center justify-center py-12 text-center">
+                  <motion.div
+                    animate={{ y: [0, -10, 0] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                    className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500/20 to-rose-500/20 mb-4"
+                  >
+                    <Users className="h-8 w-8 text-violet-500" />
+                  </motion.div>
+                  <h3 className="font-semibold text-lg mb-1">No contacts yet</h3>
+                  <p className="text-muted-foreground text-sm mb-5 max-w-xs">
                     Add friends and family to never miss their birthdays
                   </p>
-                  <Button onClick={() => setShowAddDialog(true)} size="lg" className="gap-2 rounded-full px-6">
-                    <Plus className="h-4 w-4" />
-                    Add Contact
-                  </Button>
-                </CardContent>
-              </Card>
+                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                    <Button 
+                      onClick={() => setShowAddDialog(true)} 
+                      size="lg" 
+                      className="gap-2 rounded-full px-8 bg-gradient-to-r from-violet-500 to-rose-500 shadow-lg shadow-violet-500/30 hover:shadow-xl"
+                    >
+                      <Plus className="h-4 w-4" />
+                      Add Contact
+                    </Button>
+                  </motion.div>
+                </div>
+              </Card3D>
             ) : (
               <div className="space-y-3">
-                {upcomingBirthdays.slice(0, 6).map((contact) => (
-                  <ContactCard
+                {upcomingBirthdays.slice(0, 6).map((contact, index) => (
+                  <motion.div
                     key={contact.id}
-                    contact={contact}
-                    daysUntil={getDaysUntil(contact)}
-                    onPreview={handlePreview}
-                    onSend={(c) => handlePreview(c)}
-                    onToggleAutoSend={handleToggleAutoSend}
-                  />
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.05 * index }}
+                  >
+                    <ContactCard
+                      contact={contact}
+                      daysUntil={getDaysUntil(contact)}
+                      onPreview={handlePreview}
+                      onSend={(c) => handlePreview(c)}
+                      onToggleAutoSend={handleToggleAutoSend}
+                    />
+                  </motion.div>
                 ))}
               </div>
             )}

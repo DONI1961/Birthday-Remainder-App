@@ -30,10 +30,11 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { birthdayCards } from "@/lib/birthday-cards";
-import { Plus, X, ImageIcon } from "lucide-react";
+import { Plus, X, ImageIcon, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { motion } from "framer-motion";
 
 interface AddContactDialogProps {
   open: boolean;
@@ -144,7 +145,12 @@ export function AddContactDialog({
 
   const formContent = (
     <div className="space-y-5 py-2">
-      <div className="space-y-2">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.05 }}
+        className="space-y-2"
+      >
         <Label htmlFor="name" className="text-xs font-medium">Name</Label>
         <Input
           id="name"
@@ -153,11 +159,16 @@ export function AddContactDialog({
             setFormData((prev) => ({ ...prev, name: e.target.value }))
           }
           placeholder="John Doe"
-          className="h-11 rounded-xl"
+          className="h-11 rounded-xl border-violet-200/50 focus:border-violet-500 focus:ring-violet-500/20"
         />
-      </div>
+      </motion.div>
       
-      <div className="space-y-2">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+        className="space-y-2"
+      >
         <Label htmlFor="phone" className="text-xs font-medium">WhatsApp Number</Label>
         <Input
           id="phone"
@@ -169,12 +180,17 @@ export function AddContactDialog({
             }))
           }
           placeholder="+1234567890"
-          className="h-11 rounded-xl"
+          className="h-11 rounded-xl border-violet-200/50 focus:border-violet-500 focus:ring-violet-500/20"
           type="tel"
         />
-      </div>
+      </motion.div>
 
-      <div className="space-y-2">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.15 }}
+        className="space-y-2"
+      >
         <Label className="text-xs font-medium">Birthday</Label>
         <div className="grid grid-cols-3 gap-2">
           <Select
@@ -226,9 +242,14 @@ export function AddContactDialog({
             className="h-11 rounded-xl"
           />
         </div>
-      </div>
+      </motion.div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="grid grid-cols-2 gap-3"
+      >
         <div className="space-y-2">
           <Label className="text-xs font-medium">Relationship</Label>
           <Select
@@ -275,31 +296,46 @@ export function AddContactDialog({
             </SelectContent>
           </Select>
         </div>
-      </div>
+      </motion.div>
 
-      <div className="space-y-2">
-        <Label htmlFor="customMessage" className="text-xs font-medium">Custom Message (Optional)</Label>
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.25 }}
+        className="space-y-2"
+      >
+        <Label htmlFor="customMessage" className="text-xs font-medium flex items-center gap-2">
+          Custom Message
+          <span className="text-[10px] text-muted-foreground font-normal">(Optional)</span>
+        </Label>
         <Textarea
           id="customMessage"
           value={formData.customMessage || ""}
           onChange={(e) =>
             setFormData((prev) => ({ ...prev, customMessage: e.target.value }))
           }
-          placeholder="Enter a custom birthday wish... (Leaves empty to use auto-generated)"
-          className="min-h-[100px] rounded-xl resize-none"
+          placeholder="Enter a custom birthday wish..."
+          className="min-h-[80px] rounded-xl resize-none border-violet-200/50 focus:border-violet-500 focus:ring-violet-500/20 text-sm"
         />
         <p className="text-[10px] text-muted-foreground">
-          If provided, this message will be used instead of the generated one.
+          Leave empty to use AI-generated messages
         </p>
-      </div>
+      </motion.div>
 
-      <div className="space-y-2">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="space-y-2"
+      >
         <Label className="text-xs font-medium">Photos</Label>
         <div className="flex flex-wrap gap-2">
           {formData.photos?.map((photo, index) => (
-            <div
+            <motion.div
               key={index}
-              className="relative h-16 w-16 overflow-hidden rounded-xl"
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              className="relative h-16 w-16 overflow-hidden rounded-xl shadow-lg"
             >
               <img
                 src={photo}
@@ -312,20 +348,26 @@ export function AddContactDialog({
               >
                 <X className="h-3 w-3" />
               </button>
-            </div>
+            </motion.div>
           ))}
-          <button
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             onClick={() => setShowGallery(!showGallery)}
-            className="flex h-16 w-16 items-center justify-center rounded-xl border-2 border-dashed border-muted-foreground/30 active:border-primary/50 transition-colors"
+            className="flex h-16 w-16 items-center justify-center rounded-xl border-2 border-dashed border-violet-300/50 hover:border-violet-500/50 hover:bg-violet-50/50 transition-colors"
           >
-            <Plus className="h-5 w-5 text-muted-foreground" />
-          </button>
+            <Plus className="h-5 w-5 text-violet-500" />
+          </motion.button>
         </div>
         {showGallery && (
-          <div className="rounded-xl border bg-muted/30 p-3 space-y-3 mt-2">
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            className="rounded-xl border bg-gradient-to-br from-violet-50/50 to-rose-50/50 dark:from-violet-950/20 dark:to-rose-950/20 p-3 space-y-3 mt-2"
+          >
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium flex items-center gap-2">
-                <ImageIcon className="h-4 w-4" />
+                <ImageIcon className="h-4 w-4 text-violet-500" />
                 Select from Gallery
               </span>
               <Button
@@ -339,17 +381,19 @@ export function AddContactDialog({
             </div>
             <div className="grid grid-cols-4 gap-2">
               {birthdayCards.slice(0, 8).map((card) => (
-                <button
+                <motion.button
                   key={card.id}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={() => addPhoto(card.url)}
-                  className="aspect-square overflow-hidden rounded-lg active:ring-2 active:ring-primary transition-all"
+                  className="aspect-square overflow-hidden rounded-lg ring-offset-2 hover:ring-2 hover:ring-violet-500 transition-all"
                 >
                   <img
                     src={card.url}
                     alt={card.name}
                     className="h-full w-full object-cover"
                   />
-                </button>
+                </motion.button>
               ))}
             </div>
             <div className="flex gap-2">
@@ -360,7 +404,7 @@ export function AddContactDialog({
               />
               <Button
                 size="sm"
-                className="h-10 rounded-xl px-4"
+                className="h-10 rounded-xl px-4 bg-gradient-to-r from-violet-500 to-rose-500"
                 onClick={() => {
                   const input = document.getElementById(
                     "customUrl"
@@ -374,26 +418,42 @@ export function AddContactDialog({
                 Add
               </Button>
             </div>
-          </div>
+          </motion.div>
         )}
-      </div>
+      </motion.div>
 
-      <div className="flex items-center justify-between rounded-xl bg-muted/50 p-3">
-        <div className="space-y-0.5">
-          <Label className="text-sm">Auto-send</Label>
-          <p className="text-[11px] text-muted-foreground">
-            Send message automatically
-          </p>
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.35 }}
+        className="flex items-center justify-between rounded-xl bg-gradient-to-r from-violet-500/10 to-rose-500/10 p-4"
+      >
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-rose-500 shadow-lg">
+            <Sparkles className="h-4 w-4 text-white" />
+          </div>
+          <div className="space-y-0.5">
+            <Label className="text-sm font-medium">Auto-send</Label>
+            <p className="text-[11px] text-muted-foreground">
+              Send message automatically
+            </p>
+          </div>
         </div>
         <Switch
           checked={formData.autoSendEnabled}
           onCheckedChange={(checked) =>
             setFormData((prev) => ({ ...prev, autoSendEnabled: checked }))
           }
+          className="data-[state=checked]:bg-gradient-to-r data-[state=checked]:from-violet-500 data-[state=checked]:to-rose-500"
         />
-      </div>
+      </motion.div>
 
-      <div className="space-y-2">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4 }}
+        className="space-y-2"
+      >
         <Label className="text-xs font-medium">Send Time</Label>
         <Input
           type="time"
@@ -403,30 +463,41 @@ export function AddContactDialog({
           }
           className="h-11 rounded-xl"
         />
-      </div>
+      </motion.div>
     </div>
   );
 
   if (isDesktop) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="sm:max-w-md max-h-[90vh] overflow-hidden flex flex-col">
-          <DialogHeader>
-            <DialogTitle>
-              {editContact ? "Edit Contact" : "Add New Contact"}
-            </DialogTitle>
-          </DialogHeader>
-          <ScrollArea className="flex-1 pr-4 -mr-4">
-            {formContent}
-          </ScrollArea>
-          <DialogFooter className="pt-4 border-t gap-2">
-            <Button variant="outline" onClick={() => onOpenChange(false)} className="flex-1">
-              Cancel
-            </Button>
-            <Button onClick={handleSubmit} className="flex-1">
-              Save Contact
-            </Button>
-          </DialogFooter>
+        <DialogContent className="sm:max-w-md max-h-[90vh] overflow-hidden flex flex-col border-0 shadow-2xl bg-gradient-to-b from-card to-card/95">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="flex flex-col h-full"
+          >
+            <DialogHeader>
+              <DialogTitle className="text-xl bg-gradient-to-r from-violet-600 to-rose-600 bg-clip-text text-transparent">
+                {editContact ? "Edit Contact" : "Add New Contact"}
+              </DialogTitle>
+            </DialogHeader>
+            <ScrollArea className="flex-1 pr-4 -mr-4">
+              {formContent}
+            </ScrollArea>
+            <DialogFooter className="pt-4 border-t gap-2">
+              <Button variant="outline" onClick={() => onOpenChange(false)} className="flex-1 rounded-xl">
+                Cancel
+              </Button>
+              <motion.div className="flex-1" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <Button 
+                  onClick={handleSubmit} 
+                  className="w-full rounded-xl bg-gradient-to-r from-violet-500 to-rose-500 shadow-lg shadow-violet-500/30"
+                >
+                  Save Contact
+                </Button>
+              </motion.div>
+            </DialogFooter>
+          </motion.div>
         </DialogContent>
       </Dialog>
     );
@@ -436,7 +507,7 @@ export function AddContactDialog({
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="max-h-[92vh]">
         <DrawerHeader className="pb-2">
-          <DrawerTitle>
+          <DrawerTitle className="text-xl bg-gradient-to-r from-violet-600 to-rose-600 bg-clip-text text-transparent">
             {editContact ? "Edit Contact" : "Add New Contact"}
           </DrawerTitle>
         </DrawerHeader>
@@ -444,9 +515,14 @@ export function AddContactDialog({
           {formContent}
         </ScrollArea>
         <DrawerFooter className="pt-4 pb-8 border-t">
-          <Button onClick={handleSubmit} className="h-12 rounded-xl">
-            Save Contact
-          </Button>
+          <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
+            <Button 
+              onClick={handleSubmit} 
+              className="h-12 rounded-xl w-full bg-gradient-to-r from-violet-500 to-rose-500 shadow-lg shadow-violet-500/30"
+            >
+              Save Contact
+            </Button>
+          </motion.div>
           <DrawerClose asChild>
             <Button variant="outline" className="h-12 rounded-xl">Cancel</Button>
           </DrawerClose>
