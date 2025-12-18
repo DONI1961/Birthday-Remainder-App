@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Birthday Wishes</string>
+    <string name="title_activity_main">Birthday Wishes</string>
+    <string name="package_name">com.birthdaywishes.app</string>
+    <string name="custom_url_scheme">com.birthdaywishes.app</string>
+</resources>
