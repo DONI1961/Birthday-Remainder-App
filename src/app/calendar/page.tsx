@@ -158,7 +158,7 @@ export default function CalendarPage() {
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 lg:gap-12 items-start">
             
             {/* Left side: The Calendar Unit */}
-            <div className="xl:col-span-5 space-y-10 md:space-y-12">
+            <div className="xl:col-span-4 space-y-8 md:space-y-10">
               <motion.div
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -170,35 +170,35 @@ export default function CalendarPage() {
                 <div className="absolute -bottom-10 -right-10 md:-bottom-20 md:-right-20 w-48 h-48 md:w-64 md:h-64 bg-rose-600/10 blur-[80px] md:blur-[120px] rounded-full pointer-events-none" />
 
                 <Card3D 
-                  className="rounded-[32px] md:rounded-[40px] border border-white/5 bg-zinc-900/40 backdrop-blur-3xl p-4 sm:p-6 md:p-8 overflow-hidden shadow-2xl" 
+                  className="rounded-[24px] md:rounded-[32px] border border-white/5 bg-zinc-900/40 backdrop-blur-3xl p-3 sm:p-4 md:p-6 overflow-hidden shadow-2xl" 
                   tiltAmount={5}
                 >
                     <div className="relative z-10">
-                    <div className="flex items-center justify-between md:justify-center mb-6 md:mb-10 px-2">
-                      <div className="flex items-center gap-3 md:gap-8">
+                    <div className="flex items-center justify-between md:justify-center mb-4 md:mb-6 px-1">
+                      <div className="flex items-center gap-3 md:gap-6">
                         <div className="flex items-center gap-2">
                           <CalendarIcon className="h-4 w-4 md:h-5 md:w-5 text-indigo-500 md:hidden" />
-                          <span className="font-serif text-lg md:text-2xl text-white tracking-tight">{format(currentMonth, "MMMM yyyy")}</span>
+                          <span className="font-serif text-base md:text-xl text-white tracking-tight">{format(currentMonth, "MMMM yyyy")}</span>
                         </div>
-                        <div className="flex items-center gap-2 md:gap-3">
+                        <div className="flex items-center gap-2 md:gap-2.5">
                           <button 
                             onClick={() => setCurrentMonth(prev => subMonths(prev, 1))}
-                            className="p-1 md:p-1.5 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
+                            className="p-1 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
                           >
-                            <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
+                            <ChevronLeft className="h-3.5 w-3.5 md:h-4 md:w-4" />
                           </button>
                           <button 
                             onClick={() => setCurrentMonth(prev => addMonths(prev, 1))}
-                            className="p-1 md:p-1.5 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
+                            className="p-1 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
                           >
-                            <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
+                            <ChevronRight className="h-3.5 w-3.5 md:h-4 md:w-4" />
                           </button>
                         </div>
                       </div>
                       <div className="flex gap-1 md:hidden">
-                        <div className="h-1.5 w-1.5 rounded-full bg-zinc-800" />
-                        <div className="h-1.5 w-1.5 rounded-full bg-zinc-800" />
-                        <div className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+                        <div className="h-1 w-1 rounded-full bg-zinc-800" />
+                        <div className="h-1 w-1 rounded-full bg-zinc-800" />
+                        <div className="h-1 w-1 rounded-full bg-indigo-500" />
                       </div>
                     </div>
 
@@ -211,18 +211,18 @@ export default function CalendarPage() {
                       className="w-full"
                       classNames={{
                         months: "w-full",
-                        month: "w-full space-y-4 md:space-y-8",
+                        month: "w-full space-y-3 md:space-y-6",
                         caption: "hidden", // We use our custom header
                         nav: "hidden",
                         month_grid: "w-full border-collapse",
-                        weekdays: "flex w-full mb-3 md:mb-6",
-                        weekday: "text-zinc-600 flex-1 font-mono text-[9px] md:text-xs uppercase tracking-[0.2em] text-center",
-                        week: "flex w-full mt-1.5 md:mt-3",
+                        weekdays: "flex w-full mb-2 md:mb-4",
+                        weekday: "text-zinc-600 flex-1 font-mono text-[8px] md:text-[10px] uppercase tracking-[0.2em] text-center",
+                        week: "flex w-full mt-1 md:mt-2",
                         day: "relative p-0 text-center flex-1 aspect-square flex items-center justify-center",
                         day_button: cn(
-                          "h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 p-0 font-light text-xs md:text-lg transition-all rounded-full flex items-center justify-center hover:bg-white/5 hover:text-white"
+                          "h-7 w-7 sm:h-8 sm:w-8 md:h-9 md:w-9 lg:h-10 lg:w-10 p-0 font-light text-[10px] md:text-base transition-all rounded-full flex items-center justify-center hover:bg-white/5 hover:text-white"
                         ),
-                        day_selected: "bg-white text-black font-bold shadow-[0_0_15px_rgba(255,255,255,0.2)] md:shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:bg-white hover:text-black",
+                        day_selected: "bg-white text-black font-bold shadow-[0_0_10px_rgba(255,255,255,0.2)] md:shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:bg-white hover:text-black",
                         day_today: "border border-indigo-500/50 text-indigo-400",
                         day_outside: "text-zinc-800 opacity-20",
                       }}
@@ -230,7 +230,7 @@ export default function CalendarPage() {
                         birthday: (date) => contacts.some(c => c.birthdayDay === date.getDate() && c.birthdayMonth === date.getMonth() + 1)
                       }}
                       modifiersClassNames={{
-                        birthday: "before:absolute before:inset-0 before:rounded-full before:ring-1 before:ring-indigo-500/30 after:absolute after:bottom-1.5 after:h-1 after:w-1 after:rounded-full after:bg-indigo-500"
+                        birthday: "before:absolute before:inset-0 before:rounded-full before:ring-1 before:ring-indigo-500/20 after:absolute after:bottom-1 after:h-0.5 after:w-0.5 after:rounded-full after:bg-indigo-500"
                       }}
                     />
                   </div>
@@ -238,41 +238,41 @@ export default function CalendarPage() {
               </motion.div>
 
               {/* Monthly Summary Horizontal Scroller */}
-              <div className="space-y-6">
+              <div className="space-y-4 md:space-y-6">
                 <div className="flex items-center justify-between px-2">
-                  <h3 className="font-serif text-xl md:text-2xl text-white">Monthly <span className="text-zinc-500">Recap</span></h3>
-                  <div className="flex items-center gap-2 text-indigo-400 text-[10px] md:text-xs font-mono uppercase tracking-widest cursor-pointer group">
+                  <h3 className="font-serif text-lg md:text-xl text-white">Monthly <span className="text-zinc-500">Recap</span></h3>
+                  <div className="flex items-center gap-2 text-indigo-400 text-[9px] md:text-[10px] font-mono uppercase tracking-widest cursor-pointer group">
                     <span>View all</span>
                     <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
 
-                <div className="flex gap-4 overflow-x-auto pb-4 custom-scrollbar snap-x no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
+                <div className="flex gap-3 overflow-x-auto pb-4 custom-scrollbar snap-x no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
                   {currentMonthBirthdays.map((c) => (
                     <motion.div
                       key={c.id}
-                      whileHover={{ y: -5 }}
+                      whileHover={{ y: -3 }}
                       onClick={() => setDate(new Date(new Date().getFullYear(), c.birthdayMonth - 1, c.birthdayDay))}
                       className={cn(
-                        "flex-shrink-0 w-32 md:w-40 p-4 md:p-5 rounded-[24px] md:rounded-[28px] cursor-pointer transition-all snap-start",
+                        "flex-shrink-0 w-28 md:w-32 p-3 md:p-4 rounded-[20px] md:rounded-[24px] cursor-pointer transition-all snap-start",
                         date?.getDate() === c.birthdayDay 
-                          ? "bg-indigo-600 text-white shadow-xl shadow-indigo-600/20" 
+                          ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/20" 
                           : "bg-zinc-900/50 border border-white/5 hover:border-white/10"
                       )}
                     >
-                      <p className={cn("text-2xl md:text-3xl font-serif mb-2", date?.getDate() === c.birthdayDay ? "text-white" : "text-zinc-400")}>
+                      <p className={cn("text-xl md:text-2xl font-serif mb-1.5", date?.getDate() === c.birthdayDay ? "text-white" : "text-zinc-400")}>
                         {c.birthdayDay.toString().padStart(2, '0')}
                       </p>
-                      <p className="font-medium text-[10px] md:text-xs truncate mb-1">{c.name}</p>
+                      <p className="font-medium text-[9px] md:text-[10px] truncate mb-1">{c.name}</p>
                       <div className="flex items-center gap-1 opacity-60">
                         <Star className="h-2 w-2 md:h-2.5 md:w-2.5 fill-current" />
-                        <span className="text-[8px] md:text-[9px] uppercase tracking-widest font-bold">Event</span>
+                        <span className="text-[7px] md:text-[8px] uppercase tracking-widest font-bold">Event</span>
                       </div>
                     </motion.div>
                   ))}
                   {currentMonthBirthdays.length === 0 && (
-                    <div className="w-full py-10 md:py-12 text-center text-zinc-600 font-light italic bg-zinc-900/30 rounded-[28px] md:rounded-[32px] border border-dashed border-white/5">
-                      No events registered for this month
+                    <div className="w-full py-8 md:py-10 text-center text-zinc-600 font-light italic bg-zinc-900/30 rounded-[24px] md:rounded-[28px] border border-dashed border-white/5 text-sm">
+                      No events this month
                     </div>
                   )}
                 </div>
@@ -280,7 +280,7 @@ export default function CalendarPage() {
             </div>
 
             {/* Right side: Active Events Detail */}
-            <div className="xl:col-span-7 space-y-8 md:space-y-10">
+            <div className="xl:col-span-8 space-y-8 md:space-y-10">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
                 <div className="space-y-2">
                   <motion.div 
