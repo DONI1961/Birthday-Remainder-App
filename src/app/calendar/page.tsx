@@ -110,7 +110,7 @@ export default function CalendarPage() {
         <div className="mx-auto max-w-[1400px] px-4 py-8 md:px-12 md:py-12 lg:py-20">
           
           {/* Minimalist Premium Header */}
-          <header className="mb-12 md:mb-20 space-y-4">
+          <header className="mb-10 md:mb-16 space-y-4">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -127,11 +127,11 @@ export default function CalendarPage() {
                 transition={{ delay: 0.1 }}
                 className="space-y-4"
               >
-                <h1 className="font-serif text-4xl sm:text-6xl md:text-8xl font-light tracking-tight text-white leading-[0.9]">
+                <h1 className="font-serif text-3xl sm:text-5xl md:text-7xl font-light tracking-tight text-white leading-[0.9]">
                   Birthday<br />
                   <span className="italic font-normal text-indigo-500">Calendar</span>
                 </h1>
-                <p className="text-zinc-500 text-lg md:text-xl font-light max-w-lg leading-relaxed">
+                <p className="text-zinc-500 text-base md:text-lg font-light max-w-lg leading-relaxed">
                   A sophisticated overview of all upcoming celebrations and special moments.
                 </p>
               </motion.div>
@@ -140,22 +140,22 @@ export default function CalendarPage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
-                className="flex items-center gap-8 md:gap-12"
+                className="flex items-center gap-6 md:gap-10"
               >
                 <div className="space-y-1">
                   <p className="text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Total Network</p>
-                  <p className="text-3xl md:text-4xl font-serif text-white">{contacts.length}</p>
+                  <p className="text-2xl md:text-3xl font-serif text-white">{contacts.length}</p>
                 </div>
-                <div className="h-10 md:h-12 w-[1px] bg-zinc-800" />
+                <div className="h-8 md:h-10 w-[1px] bg-zinc-800" />
                 <div className="space-y-1">
                   <p className="text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Monthly Events</p>
-                  <p className="text-3xl md:text-4xl font-serif text-white">{currentMonthBirthdays.length}</p>
+                  <p className="text-2xl md:text-3xl font-serif text-white">{currentMonthBirthdays.length}</p>
                 </div>
               </motion.div>
             </div>
           </header>
 
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 lg:gap-12 items-start">
             
             {/* Left side: The Calendar Unit */}
             <div className="xl:col-span-5 space-y-10 md:space-y-12">
@@ -170,28 +170,28 @@ export default function CalendarPage() {
                 <div className="absolute -bottom-10 -right-10 md:-bottom-20 md:-right-20 w-48 h-48 md:w-64 md:h-64 bg-rose-600/10 blur-[80px] md:blur-[120px] rounded-full pointer-events-none" />
 
                 <Card3D 
-                  className="rounded-[32px] md:rounded-[40px] border border-white/5 bg-zinc-900/40 backdrop-blur-3xl p-4 sm:p-8 md:p-12 overflow-hidden shadow-2xl" 
+                  className="rounded-[32px] md:rounded-[40px] border border-white/5 bg-zinc-900/40 backdrop-blur-3xl p-4 sm:p-6 md:p-8 overflow-hidden shadow-2xl" 
                   tiltAmount={5}
                 >
                     <div className="relative z-10">
-                    <div className="flex items-center justify-between md:justify-center mb-6 md:mb-12 px-2">
-                      <div className="flex items-center gap-3 md:gap-12">
+                    <div className="flex items-center justify-between md:justify-center mb-6 md:mb-10 px-2">
+                      <div className="flex items-center gap-3 md:gap-8">
                         <div className="flex items-center gap-2">
-                          <CalendarIcon className="h-4 w-4 md:h-6 md:w-6 text-indigo-500 md:hidden" />
-                          <span className="font-serif text-lg md:text-3xl text-white tracking-tight">{format(currentMonth, "MMMM yyyy")}</span>
+                          <CalendarIcon className="h-4 w-4 md:h-5 md:w-5 text-indigo-500 md:hidden" />
+                          <span className="font-serif text-lg md:text-2xl text-white tracking-tight">{format(currentMonth, "MMMM yyyy")}</span>
                         </div>
-                        <div className="flex items-center gap-2 md:gap-4">
+                        <div className="flex items-center gap-2 md:gap-3">
                           <button 
                             onClick={() => setCurrentMonth(prev => subMonths(prev, 1))}
-                            className="p-1 md:p-2 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
+                            className="p-1 md:p-1.5 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
                           >
-                            <ChevronLeft className="h-4 w-4 md:h-6 md:w-6" />
+                            <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
                           </button>
                           <button 
                             onClick={() => setCurrentMonth(prev => addMonths(prev, 1))}
-                            className="p-1 md:p-2 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
+                            className="p-1 md:p-1.5 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
                           >
-                            <ChevronRight className="h-4 w-4 md:h-6 md:w-6" />
+                            <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
                           </button>
                         </div>
                       </div>
@@ -211,18 +211,18 @@ export default function CalendarPage() {
                       className="w-full"
                       classNames={{
                         months: "w-full",
-                        month: "w-full space-y-6 md:space-y-12",
+                        month: "w-full space-y-4 md:space-y-8",
                         caption: "hidden", // We use our custom header
                         nav: "hidden",
                         month_grid: "w-full border-collapse",
-                        weekdays: "flex w-full mb-4 md:mb-8",
-                        weekday: "text-zinc-600 flex-1 font-mono text-[9px] md:text-sm uppercase tracking-[0.2em] text-center",
-                        week: "flex w-full mt-2 md:mt-4",
+                        weekdays: "flex w-full mb-3 md:mb-6",
+                        weekday: "text-zinc-600 flex-1 font-mono text-[9px] md:text-xs uppercase tracking-[0.2em] text-center",
+                        week: "flex w-full mt-1.5 md:mt-3",
                         day: "relative p-0 text-center flex-1 aspect-square flex items-center justify-center",
                         day_button: cn(
-                          "h-10 w-10 sm:h-12 sm:w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 p-0 font-light text-sm md:text-xl transition-all rounded-full flex items-center justify-center hover:bg-white/5 hover:text-white"
+                          "h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 p-0 font-light text-xs md:text-lg transition-all rounded-full flex items-center justify-center hover:bg-white/5 hover:text-white"
                         ),
-                        day_selected: "bg-white text-black font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)] md:shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:bg-white hover:text-black",
+                        day_selected: "bg-white text-black font-bold shadow-[0_0_15px_rgba(255,255,255,0.2)] md:shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:bg-white hover:text-black",
                         day_today: "border border-indigo-500/50 text-indigo-400",
                         day_outside: "text-zinc-800 opacity-20",
                       }}
@@ -254,19 +254,19 @@ export default function CalendarPage() {
                       whileHover={{ y: -5 }}
                       onClick={() => setDate(new Date(new Date().getFullYear(), c.birthdayMonth - 1, c.birthdayDay))}
                       className={cn(
-                        "flex-shrink-0 w-40 md:w-48 p-5 md:p-6 rounded-[28px] md:rounded-[32px] cursor-pointer transition-all snap-start",
+                        "flex-shrink-0 w-32 md:w-40 p-4 md:p-5 rounded-[24px] md:rounded-[28px] cursor-pointer transition-all snap-start",
                         date?.getDate() === c.birthdayDay 
                           ? "bg-indigo-600 text-white shadow-xl shadow-indigo-600/20" 
                           : "bg-zinc-900/50 border border-white/5 hover:border-white/10"
                       )}
                     >
-                      <p className={cn("text-3xl md:text-4xl font-serif mb-2", date?.getDate() === c.birthdayDay ? "text-white" : "text-zinc-400")}>
+                      <p className={cn("text-2xl md:text-3xl font-serif mb-2", date?.getDate() === c.birthdayDay ? "text-white" : "text-zinc-400")}>
                         {c.birthdayDay.toString().padStart(2, '0')}
                       </p>
-                      <p className="font-medium text-xs md:text-sm truncate mb-1">{c.name}</p>
-                      <div className="flex items-center gap-1.5 opacity-60">
-                        <Star className="h-2.5 w-2.5 md:h-3 md:w-3 fill-current" />
-                        <span className="text-[9px] md:text-[10px] uppercase tracking-widest font-bold">Event</span>
+                      <p className="font-medium text-[10px] md:text-xs truncate mb-1">{c.name}</p>
+                      <div className="flex items-center gap-1 opacity-60">
+                        <Star className="h-2 w-2 md:h-2.5 md:w-2.5 fill-current" />
+                        <span className="text-[8px] md:text-[9px] uppercase tracking-widest font-bold">Event</span>
                       </div>
                     </motion.div>
                   ))}
@@ -301,7 +301,7 @@ export default function CalendarPage() {
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-600 group-focus-within:text-indigo-400 transition-colors" />
                   <Input
                     placeholder="Search birthdays..."
-                    className="pl-12 h-12 md:h-14 w-full md:w-[300px] rounded-full bg-zinc-900/50 border-white/5 focus:bg-zinc-900 focus:border-indigo-500/50 transition-all text-sm"
+                    className="pl-12 h-10 md:h-12 w-full md:w-[260px] rounded-full bg-zinc-900/50 border-white/5 focus:bg-zinc-900 focus:border-indigo-500/50 transition-all text-xs"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                   />

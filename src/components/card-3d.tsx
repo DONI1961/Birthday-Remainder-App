@@ -61,37 +61,37 @@ export function Card3D({
       className={cn("relative", containerClassName)}
       style={{ perspective: 1000 }}
     >
-      <motion.div
-        ref={cardRef}
-        className={cn(
-          "relative bg-card text-card-foreground rounded-2xl border shadow-lg transition-shadow duration-300",
-          isHovered && "shadow-2xl shadow-primary/20",
-          className
-        )}
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: "preserve-3d",
-        }}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={handleMouseLeave}
-        onClick={onClick}
-        whileTap={{ scale: 0.98 }}
-      >
-        {children}
-
-        {glareEnabled && isHovered && (
-          <motion.div
-            className="pointer-events-none absolute inset-0 rounded-2xl overflow-hidden"
-            style={{
-              background: `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.25) 0%, transparent 50%)`,
-            }}
-          />
-        )}
-
         <motion.div
-          className="absolute -inset-px rounded-2xl pointer-events-none"
+          ref={cardRef}
+          className={cn(
+            "relative bg-card text-card-foreground rounded-xl border shadow-lg transition-shadow duration-300",
+            isHovered && "shadow-2xl shadow-primary/20",
+            className
+          )}
+          style={{
+            rotateX,
+            rotateY,
+            transformStyle: "preserve-3d",
+          }}
+          onMouseMove={handleMouseMove}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={handleMouseLeave}
+          onClick={onClick}
+          whileTap={{ scale: 0.98 }}
+        >
+          {children}
+  
+          {glareEnabled && isHovered && (
+            <motion.div
+              className="pointer-events-none absolute inset-0 rounded-xl overflow-hidden"
+              style={{
+                background: `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.25) 0%, transparent 50%)`,
+              }}
+            />
+          )}
+  
+          <motion.div
+            className="absolute -inset-px rounded-xl pointer-events-none"
           style={{
             background: isHovered
               ? "linear-gradient(135deg, rgba(251,113,133,0.3) 0%, rgba(167,139,250,0.3) 50%, rgba(251,191,36,0.3) 100%)"

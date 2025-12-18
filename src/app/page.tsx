@@ -190,91 +190,93 @@ export default function Dashboard() {
             </div>
           </header>
 
-          {/* Onboarding Reminder */}
-          {!isOnboardingDone && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mb-12"
-            >
-              <Card3D 
-                className="p-8 rounded-[40px] border border-indigo-500/20 bg-indigo-500/5 backdrop-blur-xl relative overflow-hidden group" 
-                tiltAmount={4}
-              >
-                <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
-                  <Sparkles className="h-24 w-24 text-indigo-400" />
-                </div>
-                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                  <div className="space-y-2">
-                    <h3 className="font-serif text-2xl text-white">New to Birthday Wishes?</h3>
-                    <p className="text-zinc-400 font-light max-w-md">
-                      Take a quick tour to see how AI-powered messages and auto-send can help you never miss a celebration.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Button 
-                      onClick={() => {
-                        localStorage.setItem("onboarding_completed", "true");
-                        setIsOnboardingDone(true);
-                      }}
-                      variant="ghost"
-                      className="text-zinc-500 hover:text-white"
-                    >
-                      Dismiss
-                    </Button>
-                    <Button 
-                      onClick={() => router.push("/welcome")}
-                      className="rounded-full px-8 bg-indigo-500 hover:bg-indigo-600 text-white shadow-lg shadow-indigo-500/20"
-                    >
-                      Start Tour
-                      <ArrowRight className="h-4 w-4 ml-2" />
-                    </Button>
-                  </div>
-                </div>
-              </Card3D>
-            </motion.div>
-          )}
-
-          {/* Stats Grid */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16"
-          >
-            {statCards.map((stat, index) => (
+            {/* Onboarding Reminder */}
+            {!isOnboardingDone && (
               <motion.div
-                key={stat.label}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 + index * 0.05 }}
+                className="mb-10"
               >
                 <Card3D 
-                  className={cn(
-                    "p-6 rounded-[32px] border border-white/5 bg-zinc-900/30 backdrop-blur-xl",
-                    "hover:border-white/10 transition-all duration-500"
-                  )} 
-                  tiltAmount={8}
+                  className="p-6 rounded-3xl border border-indigo-500/20 bg-indigo-500/5 backdrop-blur-xl relative overflow-hidden group" 
+                  tiltAmount={4}
                 >
-                  <div className="flex flex-col gap-4">
-                    <div className={cn(
-                      "h-12 w-12 rounded-2xl flex items-center justify-center",
-                      stat.accent === "indigo" && "bg-indigo-500/10 text-indigo-400",
-                      stat.accent === "rose" && "bg-rose-500/10 text-rose-400",
-                      stat.accent === "emerald" && "bg-emerald-500/10 text-emerald-400",
-                      stat.accent === "amber" && "bg-amber-500/10 text-amber-400",
-                    )}>
-                      <stat.icon className="h-5 w-5" />
+                  <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <Sparkles className="h-20 w-20 text-indigo-400" />
+                  </div>
+                  <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div className="space-y-2">
+                      <h3 className="font-serif text-xl text-white">New to Birthday Wishes?</h3>
+                      <p className="text-zinc-400 text-sm font-light max-w-md">
+                        Take a quick tour to see how AI-powered messages and auto-send can help you never miss a celebration.
+                      </p>
                     </div>
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-600 font-bold mb-1">{stat.label}</p>
-                      <p className="text-4xl font-serif text-white">{stat.value}</p>
+                    <div className="flex items-center gap-3">
+                      <Button 
+                        onClick={() => {
+                          localStorage.setItem("onboarding_completed", "true");
+                          setIsOnboardingDone(true);
+                        }}
+                        variant="ghost"
+                        size="sm"
+                        className="text-zinc-500 hover:text-white"
+                      >
+                        Dismiss
+                      </Button>
+                      <Button 
+                        onClick={() => router.push("/welcome")}
+                        size="sm"
+                        className="rounded-full px-6 bg-indigo-500 hover:bg-indigo-600 text-white shadow-lg shadow-indigo-500/20"
+                      >
+                        Start Tour
+                        <ArrowRight className="h-3.5 w-3.5 ml-2" />
+                      </Button>
                     </div>
                   </div>
                 </Card3D>
               </motion.div>
-            ))}
-          </motion.div>
+            )}
+
+            {/* Stats Grid */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12"
+            >
+              {statCards.map((stat, index) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 + index * 0.05 }}
+                >
+                  <Card3D 
+                    className={cn(
+                      "p-5 rounded-2xl border border-white/5 bg-zinc-900/30 backdrop-blur-xl",
+                      "hover:border-white/10 transition-all duration-500"
+                    )} 
+                    tiltAmount={8}
+                  >
+                    <div className="flex flex-col gap-3">
+                      <div className={cn(
+                        "h-10 w-10 rounded-xl flex items-center justify-center",
+                        stat.accent === "indigo" && "bg-indigo-500/10 text-indigo-400",
+                        stat.accent === "rose" && "bg-rose-500/10 text-rose-400",
+                        stat.accent === "emerald" && "bg-emerald-500/10 text-emerald-400",
+                        stat.accent === "amber" && "bg-amber-500/10 text-amber-400",
+                      )}>
+                        <stat.icon className="h-4.5 w-4.5" />
+                      </div>
+                      <div>
+                        <p className="text-[9px] uppercase tracking-[0.2em] text-zinc-600 font-bold mb-0.5">{stat.label}</p>
+                        <p className="text-3xl font-serif text-white">{stat.value}</p>
+                      </div>
+                    </div>
+                  </Card3D>
+                </motion.div>
+              ))}
+            </motion.div>
 
           {/* Today's Birthdays */}
           {todaysBirthdays.length > 0 && (
