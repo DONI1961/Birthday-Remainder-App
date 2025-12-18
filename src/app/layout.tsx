@@ -1,11 +1,26 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { VisualEditsMessenger } from "orchids-visual-edits";
 import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
-  title: "Birthday Wishes - Never Miss a Birthday",
+  title: "Birthday Wishes",
   description: "Automatically send personalized WhatsApp birthday messages with images",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Birthday Wishes",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: "cover",
+  themeColor: "#d97706",
 };
 
 export default function RootLayout({
@@ -15,9 +30,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">
+      <head>
+        <link rel="apple-touch-icon" href="/icon-192.png" />
+        <meta name="mobile-web-app-capable" content="yes" />
+      </head>
+      <body className="antialiased overscroll-none">
         {children}
-        <Toaster position="top-right" />
+        <Toaster position="top-center" />
         <VisualEditsMessenger />
       </body>
     </html>

@@ -40,10 +40,9 @@ import {
   MoreVertical,
   Edit,
   Trash2,
-  Eye,
   Send,
   Calendar,
-  Phone,
+  Sparkles,
 } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -135,26 +134,29 @@ export default function ContactsPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col md:flex-row">
+    <div className="flex min-h-[100dvh] flex-col md:flex-row">
       <Navigation />
-      <main className="flex-1 pb-24 md:pb-0">
-        <div className="mx-auto max-w-6xl px-4 py-8 space-y-6">
+      <main className="flex-1 pb-28 md:pb-0 overflow-y-auto">
+        <div className="mx-auto max-w-6xl px-4 py-6 space-y-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+            className="flex items-center justify-between"
           >
             <div>
-              <h1 className="font-serif text-3xl font-bold tracking-tight">
+              <h1 className="font-serif text-2xl font-bold tracking-tight">
                 Contacts
               </h1>
-              <p className="text-muted-foreground mt-1">
-                Manage your birthday contacts
+              <p className="text-muted-foreground text-sm mt-0.5">
+                {contacts.length} people
               </p>
             </div>
-            <Button onClick={() => setShowAddDialog(true)} className="gap-2">
-              <Plus className="h-4 w-4" />
-              Add Contact
+            <Button 
+              onClick={() => setShowAddDialog(true)} 
+              size="icon"
+              className="h-11 w-11 rounded-full shadow-lg shadow-primary/30"
+            >
+              <Plus className="h-5 w-5" />
             </Button>
           </motion.div>
 
@@ -166,10 +168,10 @@ export default function ContactsPage() {
           >
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Search contacts..."
+              placeholder="Search by name or number..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
+              className="pl-10 h-12 rounded-xl bg-card"
             />
           </motion.div>
 
@@ -177,16 +179,25 @@ export default function ContactsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
-            className="space-y-3"
+            className="space-y-2"
           >
             {filteredContacts.length === 0 ? (
               <Card className="border-dashed">
-                <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-                  <p className="text-muted-foreground">
+                <CardContent className="flex flex-col items-center justify-center py-10 text-center">
+                  <p className="text-muted-foreground text-sm">
                     {searchQuery
                       ? "No contacts match your search"
-                      : "No contacts yet. Add your first contact!"}
+                      : "No contacts yet"}
                   </p>
+                  {!searchQuery && (
+                    <Button 
+                      onClick={() => setShowAddDialog(true)} 
+                      className="mt-4 gap-2 rounded-full"
+                    >
+                      <Plus className="h-4 w-4" />
+                      Add Contact
+                    </Button>
+                  )}
                 </CardContent>
               </Card>
             ) : (
@@ -201,12 +212,18 @@ export default function ContactsPage() {
                     key={contact.id}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.05 }}
+                    transition={{ delay: index * 0.03 }}
                   >
-                    <Card className="hover:shadow-md transition-shadow">
-                      <CardContent className="p-4">
-                        <div className="flex items-center gap-4">
-                          <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl">
+                    <Card className="active:scale-[0.99] transition-transform">
+                      <CardContent className="p-3">
+                        <div className="flex items-center gap-3">
+                          <div 
+                            className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl cursor-pointer"
+                            onClick={() => {
+                              setPreviewContact(contact);
+                              setShowPreview(true);
+                            }}
+                          >
                             {contact.photos[0] ? (
                               <img
                                 src={contact.photos[0]}
@@ -221,54 +238,56 @@ export default function ContactsPage() {
                               </div>
                             )}
                           </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2">
-                              <h3 className="font-semibold truncate">
+                          <div 
+                            className="flex-1 min-w-0 cursor-pointer"
+                            onClick={() => {
+                              setPreviewContact(contact);
+                              setShowPreview(true);
+                            }}
+                          >
+                            <div className="flex items-center gap-1.5">
+                              <h3 className="font-semibold text-sm truncate">
                                 {contact.name}
                               </h3>
-                              <Badge variant="outline" className="text-xs shrink-0">
-                                {relationshipLabels[contact.relationship]}
-                              </Badge>
-                              <span className="shrink-0" title={contact.messageVibe}>
+                              <span className="shrink-0 text-sm" title={contact.messageVibe}>
                                 {vibeEmojis[contact.messageVibe]}
                               </span>
                             </div>
-                            <div className="flex items-center gap-4 mt-1 text-sm text-muted-foreground">
-                              <span className="flex items-center gap-1">
-                                <Calendar className="h-3.5 w-3.5" />
+                            <div className="flex items-center gap-2 mt-0.5">
+                              <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-5">
+                                {relationshipLabels[contact.relationship]}
+                              </Badge>
+                              <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                                <Calendar className="h-3 w-3" />
                                 {format(birthdayDate, "MMM d")}
-                              </span>
-                              <span className="flex items-center gap-1">
-                                <Phone className="h-3.5 w-3.5" />
-                                {contact.whatsappNumber}
                               </span>
                             </div>
                           </div>
-                          <div className="flex items-center gap-3">
-                            <div className="hidden sm:flex items-center gap-2">
-                              <span className="text-xs text-muted-foreground">
-                                Auto
-                              </span>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <div className="flex items-center gap-1.5">
+                              <Sparkles className="h-3 w-3 text-muted-foreground" />
                               <Switch
                                 checked={contact.autoSendEnabled}
                                 onCheckedChange={(checked) =>
                                   handleToggleAutoSend(contact, checked)
                                 }
+                                className="scale-75"
                               />
                             </div>
                             <Button
-                              size="sm"
+                              size="icon"
                               variant="ghost"
+                              className="h-9 w-9 rounded-lg"
                               onClick={() => {
                                 setPreviewContact(contact);
                                 setShowPreview(true);
                               }}
                             >
-                              <Eye className="h-4 w-4" />
+                              <Send className="h-4 w-4" />
                             </Button>
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
-                                <Button size="sm" variant="ghost">
+                                <Button size="icon" variant="ghost" className="h-9 w-9 rounded-lg">
                                   <MoreVertical className="h-4 w-4" />
                                 </Button>
                               </DropdownMenuTrigger>
@@ -281,15 +300,6 @@ export default function ContactsPage() {
                                 >
                                   <Edit className="h-4 w-4 mr-2" />
                                   Edit
-                                </DropdownMenuItem>
-                                <DropdownMenuItem
-                                  onClick={() => {
-                                    setPreviewContact(contact);
-                                    setShowPreview(true);
-                                  }}
-                                >
-                                  <Send className="h-4 w-4 mr-2" />
-                                  Send Message
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
                                   className="text-destructive"
@@ -330,18 +340,18 @@ export default function ContactsPage() {
       />
 
       <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
-        <AlertDialogContent>
+        <AlertDialogContent className="max-w-[90vw] rounded-2xl">
           <AlertDialogHeader>
             <AlertDialogTitle>Delete Contact?</AlertDialogTitle>
             <AlertDialogDescription>
-              This will permanently delete this contact and all their settings.
+              This will permanently delete this contact.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogFooter className="flex-row gap-2">
+            <AlertDialogCancel className="flex-1 m-0">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              className="flex-1 bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               Delete
             </AlertDialogAction>

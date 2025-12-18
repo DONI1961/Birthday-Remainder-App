@@ -6,7 +6,6 @@ import { MessageLog } from "@/lib/types";
 import { getMessageLogs } from "@/lib/storage";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -14,7 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { CheckCircle, XCircle, Clock, History, Filter } from "lucide-react";
+import { CheckCircle, XCircle, Clock, History } from "lucide-react";
 import { format } from "date-fns";
 import { motion } from "framer-motion";
 
@@ -47,60 +46,57 @@ export default function HistoryPage() {
       pending: "secondary",
     };
     return (
-      <Badge variant={variants[status]} className="capitalize">
+      <Badge variant={variants[status]} className="capitalize text-[10px] px-1.5 py-0 h-5">
         {status}
       </Badge>
     );
   };
 
   return (
-    <div className="flex min-h-screen flex-col md:flex-row">
+    <div className="flex min-h-[100dvh] flex-col md:flex-row">
       <Navigation />
-      <main className="flex-1 pb-24 md:pb-0">
-        <div className="mx-auto max-w-6xl px-4 py-8 space-y-6">
+      <main className="flex-1 pb-28 md:pb-0 overflow-y-auto">
+        <div className="mx-auto max-w-6xl px-4 py-6 space-y-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+            className="flex items-center justify-between"
           >
             <div>
-              <h1 className="font-serif text-3xl font-bold tracking-tight">
-                Message History
+              <h1 className="font-serif text-2xl font-bold tracking-tight">
+                History
               </h1>
-              <p className="text-muted-foreground mt-1">
-                Track all your birthday messages
+              <p className="text-muted-foreground text-sm mt-0.5">
+                {logs.length} messages
               </p>
             </div>
-            <div className="flex items-center gap-2">
-              <Filter className="h-4 w-4 text-muted-foreground" />
-              <Select value={filter} onValueChange={setFilter}>
-                <SelectTrigger className="w-32">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All</SelectItem>
-                  <SelectItem value="sent">Sent</SelectItem>
-                  <SelectItem value="failed">Failed</SelectItem>
-                  <SelectItem value="pending">Pending</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+            <Select value={filter} onValueChange={setFilter}>
+              <SelectTrigger className="w-28 h-10 rounded-xl">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All</SelectItem>
+                <SelectItem value="sent">Sent</SelectItem>
+                <SelectItem value="failed">Failed</SelectItem>
+                <SelectItem value="pending">Pending</SelectItem>
+              </SelectContent>
+            </Select>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="space-y-3"
+            className="space-y-2"
           >
             {filteredLogs.length === 0 ? (
               <Card className="border-dashed">
-                <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted mb-4">
-                    <History className="h-8 w-8 text-muted-foreground" />
+                <CardContent className="flex flex-col items-center justify-center py-10 text-center">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-muted mb-3">
+                    <History className="h-7 w-7 text-muted-foreground" />
                   </div>
-                  <h3 className="font-semibold text-lg mb-2">No messages yet</h3>
-                  <p className="text-muted-foreground max-w-sm">
+                  <h3 className="font-semibold mb-1">No messages yet</h3>
+                  <p className="text-muted-foreground text-sm max-w-xs">
                     {filter === "all"
                       ? "Your sent birthday messages will appear here"
                       : `No ${filter} messages found`}
@@ -113,13 +109,13 @@ export default function HistoryPage() {
                   key={log.id}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05 }}
+                  transition={{ delay: index * 0.03 }}
                 >
-                  <Card>
-                    <CardContent className="p-4">
-                      <div className="flex items-start gap-4">
+                  <Card className="active:scale-[0.99] transition-transform">
+                    <CardContent className="p-3">
+                      <div className="flex items-start gap-3">
                         {log.imageUsed && (
-                          <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg">
+                          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl">
                             <img
                               src={log.imageUsed}
                               alt=""
@@ -127,24 +123,28 @@ export default function HistoryPage() {
                             />
                           </div>
                         )}
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-1">
+                        {!log.imageUsed && (
+                          <div className="h-12 w-12 shrink-0 flex items-center justify-center rounded-xl bg-muted">
                             {getStatusIcon(log.status)}
-                            <h3 className="font-semibold">{log.contactName}</h3>
+                          </div>
+                        )}
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-0.5">
+                            <h3 className="font-semibold text-sm truncate">{log.contactName}</h3>
                             {getStatusBadge(log.status)}
                           </div>
-                          <p className="text-sm text-muted-foreground mb-2">
+                          <p className="text-xs text-muted-foreground mb-2">
                             {format(
                               new Date(log.sentAt),
                               "MMM d, yyyy 'at' h:mm a"
                             )}
                           </p>
-                          <p className="text-sm text-muted-foreground line-clamp-2 bg-muted/50 rounded-lg p-3">
+                          <p className="text-xs text-muted-foreground line-clamp-2 bg-muted/50 rounded-lg p-2">
                             {log.messagePreview}
                           </p>
                           {log.errorMessage && (
-                            <p className="text-sm text-destructive mt-2">
-                              Error: {log.errorMessage}
+                            <p className="text-xs text-destructive mt-1">
+                              {log.errorMessage}
                             </p>
                           )}
                         </div>

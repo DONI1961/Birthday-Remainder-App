@@ -3,6 +3,14 @@
 import { useState, useEffect } from "react";
 import { Contact, Relationship, MessageVibe } from "@/lib/types";
 import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerFooter,
+  DrawerClose,
+} from "@/components/ui/drawer";
+import {
   Dialog,
   DialogContent,
   DialogHeader,
@@ -24,6 +32,7 @@ import { birthdayCards } from "@/lib/birthday-cards";
 import { Plus, X, ImageIcon } from "lucide-react";
 import { toast } from "sonner";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useMediaQuery } from "@/hooks/use-media-query";
 
 interface AddContactDialogProps {
   open: boolean;
@@ -53,8 +62,8 @@ const vibes: { value: MessageVibe; label: string; emoji: string }[] = [
 ];
 
 const months = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December"
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
 ];
 
 const defaultFormData: Partial<Contact> = {
@@ -77,6 +86,7 @@ export function AddContactDialog({
 }: AddContactDialogProps) {
   const [showGallery, setShowGallery] = useState(false);
   const [formData, setFormData] = useState<Partial<Contact>>(defaultFormData);
+  const isDesktop = useMediaQuery("(min-width: 768px)");
   
   useEffect(() => {
     if (open) {
@@ -130,274 +140,300 @@ export function AddContactDialog({
     }));
   };
 
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-hidden flex flex-col">
-        <DialogHeader>
-          <DialogTitle>
-            {editContact ? "Edit Contact" : "Add New Contact"}
-          </DialogTitle>
-        </DialogHeader>
-        <ScrollArea className="flex-1 pr-4">
-          <div className="space-y-6 py-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label htmlFor="name">Name</Label>
-                <Input
-                  id="name"
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData((prev) => ({ ...prev, name: e.target.value }))
-                  }
-                  placeholder="John Doe"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="phone">WhatsApp Number</Label>
-                <Input
-                  id="phone"
-                  value={formData.whatsappNumber}
-                  onChange={(e) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      whatsappNumber: e.target.value,
-                    }))
-                  }
-                  placeholder="+1234567890"
-                />
-              </div>
-            </div>
+  const formContent = (
+    <div className="space-y-5 py-2">
+      <div className="space-y-2">
+        <Label htmlFor="name" className="text-xs font-medium">Name</Label>
+        <Input
+          id="name"
+          value={formData.name}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, name: e.target.value }))
+          }
+          placeholder="John Doe"
+          className="h-11 rounded-xl"
+        />
+      </div>
+      
+      <div className="space-y-2">
+        <Label htmlFor="phone" className="text-xs font-medium">WhatsApp Number</Label>
+        <Input
+          id="phone"
+          value={formData.whatsappNumber}
+          onChange={(e) =>
+            setFormData((prev) => ({
+              ...prev,
+              whatsappNumber: e.target.value,
+            }))
+          }
+          placeholder="+1234567890"
+          className="h-11 rounded-xl"
+          type="tel"
+        />
+      </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div className="space-y-2">
-                <Label>Day</Label>
-                <Select
-                  value={String(formData.birthdayDay)}
-                  onValueChange={(v) =>
-                    setFormData((prev) => ({ ...prev, birthdayDay: parseInt(v) }))
-                  }
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {Array.from({ length: 31 }, (_, i) => (
-                      <SelectItem key={i + 1} value={String(i + 1)}>
-                        {i + 1}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label>Month</Label>
-                <Select
-                  value={String(formData.birthdayMonth)}
-                  onValueChange={(v) =>
-                    setFormData((prev) => ({ ...prev, birthdayMonth: parseInt(v) }))
-                  }
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {months.map((month, i) => (
-                      <SelectItem key={i + 1} value={String(i + 1)}>
-                        {month}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label>Year (optional)</Label>
-                <Input
-                  type="number"
-                  placeholder="1990"
-                  value={formData.birthdayYear || ""}
-                  onChange={(e) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      birthdayYear: e.target.value
-                        ? parseInt(e.target.value)
-                        : undefined,
-                    }))
-                  }
-                />
-              </div>
-            </div>
+      <div className="space-y-2">
+        <Label className="text-xs font-medium">Birthday</Label>
+        <div className="grid grid-cols-3 gap-2">
+          <Select
+            value={String(formData.birthdayDay)}
+            onValueChange={(v) =>
+              setFormData((prev) => ({ ...prev, birthdayDay: parseInt(v) }))
+            }
+          >
+            <SelectTrigger className="h-11 rounded-xl">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {Array.from({ length: 31 }, (_, i) => (
+                <SelectItem key={i + 1} value={String(i + 1)}>
+                  {i + 1}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select
+            value={String(formData.birthdayMonth)}
+            onValueChange={(v) =>
+              setFormData((prev) => ({ ...prev, birthdayMonth: parseInt(v) }))
+            }
+          >
+            <SelectTrigger className="h-11 rounded-xl">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {months.map((month, i) => (
+                <SelectItem key={i + 1} value={String(i + 1)}>
+                  {month}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Input
+            type="number"
+            placeholder="Year"
+            value={formData.birthdayYear || ""}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                birthdayYear: e.target.value
+                  ? parseInt(e.target.value)
+                  : undefined,
+              }))
+            }
+            className="h-11 rounded-xl"
+          />
+        </div>
+      </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label>Relationship</Label>
-                <Select
-                  value={formData.relationship}
-                  onValueChange={(v) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      relationship: v as Relationship,
-                    }))
-                  }
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {relationships.map((rel) => (
-                      <SelectItem key={rel.value} value={rel.value}>
-                        {rel.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label>Message Vibe</Label>
-                <Select
-                  value={formData.messageVibe}
-                  onValueChange={(v) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      messageVibe: v as MessageVibe,
-                    }))
-                  }
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {vibes.map((vibe) => (
-                      <SelectItem key={vibe.value} value={vibe.value}>
-                        {vibe.emoji} {vibe.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
+      <div className="grid grid-cols-2 gap-3">
+        <div className="space-y-2">
+          <Label className="text-xs font-medium">Relationship</Label>
+          <Select
+            value={formData.relationship}
+            onValueChange={(v) =>
+              setFormData((prev) => ({
+                ...prev,
+                relationship: v as Relationship,
+              }))
+            }
+          >
+            <SelectTrigger className="h-11 rounded-xl">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {relationships.map((rel) => (
+                <SelectItem key={rel.value} value={rel.value}>
+                  {rel.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-2">
+          <Label className="text-xs font-medium">Message Vibe</Label>
+          <Select
+            value={formData.messageVibe}
+            onValueChange={(v) =>
+              setFormData((prev) => ({
+                ...prev,
+                messageVibe: v as MessageVibe,
+              }))
+            }
+          >
+            <SelectTrigger className="h-11 rounded-xl">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {vibes.map((vibe) => (
+                <SelectItem key={vibe.value} value={vibe.value}>
+                  {vibe.emoji} {vibe.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
 
-            <div className="space-y-3">
-              <Label>Photos</Label>
-              <div className="flex flex-wrap gap-3">
-                {formData.photos?.map((photo, index) => (
-                  <div
-                    key={index}
-                    className="relative h-20 w-20 overflow-hidden rounded-lg"
-                  >
-                    <img
-                      src={photo}
-                      alt=""
-                      className="h-full w-full object-cover"
-                    />
-                    <button
-                      onClick={() => removePhoto(index)}
-                      className="absolute right-1 top-1 rounded-full bg-black/50 p-1 text-white hover:bg-black/70"
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
-                  </div>
-                ))}
+      <div className="space-y-2">
+        <Label className="text-xs font-medium">Photos</Label>
+        <div className="flex flex-wrap gap-2">
+          {formData.photos?.map((photo, index) => (
+            <div
+              key={index}
+              className="relative h-16 w-16 overflow-hidden rounded-xl"
+            >
+              <img
+                src={photo}
+                alt=""
+                className="h-full w-full object-cover"
+              />
+              <button
+                onClick={() => removePhoto(index)}
+                className="absolute right-1 top-1 rounded-full bg-black/50 p-1 text-white active:bg-black/70"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            </div>
+          ))}
+          <button
+            onClick={() => setShowGallery(!showGallery)}
+            className="flex h-16 w-16 items-center justify-center rounded-xl border-2 border-dashed border-muted-foreground/30 active:border-primary/50 transition-colors"
+          >
+            <Plus className="h-5 w-5 text-muted-foreground" />
+          </button>
+        </div>
+        {showGallery && (
+          <div className="rounded-xl border bg-muted/30 p-3 space-y-3 mt-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium flex items-center gap-2">
+                <ImageIcon className="h-4 w-4" />
+                Select from Gallery
+              </span>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-8 w-8 p-0"
+                onClick={() => setShowGallery(false)}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+            <div className="grid grid-cols-4 gap-2">
+              {birthdayCards.slice(0, 8).map((card) => (
                 <button
-                  onClick={() => setShowGallery(!showGallery)}
-                  className="flex h-20 w-20 items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 hover:border-primary/50 transition-colors"
+                  key={card.id}
+                  onClick={() => addPhoto(card.url)}
+                  className="aspect-square overflow-hidden rounded-lg active:ring-2 active:ring-primary transition-all"
                 >
-                  <Plus className="h-6 w-6 text-muted-foreground" />
+                  <img
+                    src={card.url}
+                    alt={card.name}
+                    className="h-full w-full object-cover"
+                  />
                 </button>
-              </div>
-              {showGallery && (
-                <div className="rounded-xl border bg-muted/30 p-4 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium flex items-center gap-2">
-                      <ImageIcon className="h-4 w-4" />
-                      Select from Gallery
-                    </span>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setShowGallery(false)}
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  </div>
-                  <div className="grid grid-cols-4 gap-2">
-                    {birthdayCards.map((card) => (
-                      <button
-                        key={card.id}
-                        onClick={() => addPhoto(card.url)}
-                        className="aspect-square overflow-hidden rounded-lg hover:ring-2 hover:ring-primary transition-all"
-                      >
-                        <img
-                          src={card.url}
-                          alt={card.name}
-                          className="h-full w-full object-cover"
-                        />
-                      </button>
-                    ))}
-                  </div>
-                  <div className="space-y-2">
-                    <Label className="text-xs">Or paste image URL</Label>
-                    <div className="flex gap-2">
-                      <Input
-                        placeholder="https://..."
-                        id="customUrl"
-                        className="text-sm"
-                      />
-                      <Button
-                        size="sm"
-                        onClick={() => {
-                          const input = document.getElementById(
-                            "customUrl"
-                          ) as HTMLInputElement;
-                          if (input.value) {
-                            addPhoto(input.value);
-                            input.value = "";
-                          }
-                        }}
-                      >
-                        Add
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              )}
+              ))}
             </div>
-
-            <div className="flex items-center justify-between rounded-xl bg-muted/50 p-4">
-              <div className="space-y-1">
-                <Label>Auto-send enabled</Label>
-                <p className="text-xs text-muted-foreground">
-                  Automatically send birthday message
-                </p>
-              </div>
-              <Switch
-                checked={formData.autoSendEnabled}
-                onCheckedChange={(checked) =>
-                  setFormData((prev) => ({ ...prev, autoSendEnabled: checked }))
-                }
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label>Send Time</Label>
+            <div className="flex gap-2">
               <Input
-                type="time"
-                value={formData.sendTime}
-                onChange={(e) =>
-                  setFormData((prev) => ({ ...prev, sendTime: e.target.value }))
-                }
+                placeholder="Or paste image URL..."
+                id="customUrl"
+                className="text-sm h-10 rounded-xl"
               />
+              <Button
+                size="sm"
+                className="h-10 rounded-xl px-4"
+                onClick={() => {
+                  const input = document.getElementById(
+                    "customUrl"
+                  ) as HTMLInputElement;
+                  if (input.value) {
+                    addPhoto(input.value);
+                    input.value = "";
+                  }
+                }}
+              >
+                Add
+              </Button>
             </div>
           </div>
+        )}
+      </div>
+
+      <div className="flex items-center justify-between rounded-xl bg-muted/50 p-3">
+        <div className="space-y-0.5">
+          <Label className="text-sm">Auto-send</Label>
+          <p className="text-[11px] text-muted-foreground">
+            Send message automatically
+          </p>
+        </div>
+        <Switch
+          checked={formData.autoSendEnabled}
+          onCheckedChange={(checked) =>
+            setFormData((prev) => ({ ...prev, autoSendEnabled: checked }))
+          }
+        />
+      </div>
+
+      <div className="space-y-2">
+        <Label className="text-xs font-medium">Send Time</Label>
+        <Input
+          type="time"
+          value={formData.sendTime}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, sendTime: e.target.value }))
+          }
+          className="h-11 rounded-xl"
+        />
+      </div>
+    </div>
+  );
+
+  if (isDesktop) {
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="sm:max-w-md max-h-[90vh] overflow-hidden flex flex-col">
+          <DialogHeader>
+            <DialogTitle>
+              {editContact ? "Edit Contact" : "Add New Contact"}
+            </DialogTitle>
+          </DialogHeader>
+          <ScrollArea className="flex-1 pr-4 -mr-4">
+            {formContent}
+          </ScrollArea>
+          <DialogFooter className="pt-4 border-t gap-2">
+            <Button variant="outline" onClick={() => onOpenChange(false)} className="flex-1">
+              Cancel
+            </Button>
+            <Button onClick={handleSubmit} className="flex-1">
+              Save Contact
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
+  return (
+    <Drawer open={open} onOpenChange={onOpenChange}>
+      <DrawerContent className="max-h-[92vh]">
+        <DrawerHeader className="pb-2">
+          <DrawerTitle>
+            {editContact ? "Edit Contact" : "Add New Contact"}
+          </DrawerTitle>
+        </DrawerHeader>
+        <ScrollArea className="flex-1 px-4 overflow-y-auto">
+          {formContent}
         </ScrollArea>
-        <DialogFooter className="pt-4 border-t">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+        <DrawerFooter className="pt-4 pb-8 border-t">
+          <Button onClick={handleSubmit} className="h-12 rounded-xl">
+            Save Contact
           </Button>
-          <Button onClick={handleSubmit}>
-            {editContact ? "Save Changes" : "Add Contact"}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          <DrawerClose asChild>
+            <Button variant="outline" className="h-12 rounded-xl">Cancel</Button>
+          </DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
   );
 }
