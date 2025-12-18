@@ -30,11 +30,12 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { birthdayCards } from "@/lib/birthday-cards";
-import { Plus, X, ImageIcon, Sparkles } from "lucide-react";
+import { Plus, X, ImageIcon, Sparkles, BookUser } from "lucide-react";
 import { toast } from "sonner";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { motion } from "framer-motion";
+import { Contacts } from "@capacitor-community/contacts";
 
 interface AddContactDialogProps {
   open: boolean;
@@ -128,6 +129,42 @@ export function AddContactDialog({
     onOpenChange(false);
   };
 
+  const handleImportContact = async () => {
+    try {
+      const permission = await Contacts.getPermissions();
+      if (permission.contacts !== "granted") {
+        const request = await Contacts.requestPermissions();
+        if (request.contacts !== "granted") {
+          toast.error("Contacts permission denied");
+          return;
+        }
+      }
+
+      const result = await Contacts.pickContact();
+      if (result.contact) {
+        const { contact } = result;
+        const name = contact.displayName || `${contact.name?.given || ""} ${contact.name?.family || ""}`.trim();
+        const phone = contact.phoneNumbers?.[0]?.number?.replace(/[\s\-\(\)]/g, "") || "";
+        
+        const birthday = contact.birthday;
+        
+        setFormData((prev) => ({
+          ...prev,
+          name: name || prev.name,
+          whatsappNumber: phone || prev.whatsappNumber,
+          birthdayDay: birthday?.day || prev.birthdayDay,
+          birthdayMonth: birthday?.month || prev.birthdayMonth,
+          birthdayYear: birthday?.year || prev.birthdayYear,
+        }));
+        
+        toast.success("Contact imported!");
+      }
+    } catch (error) {
+      console.error("Error importing contact:", error);
+      toast.error("Could not import contact. This feature is available on mobile devices.");
+    }
+  };
+
   const addPhoto = (url: string) => {
     setFormData((prev) => ({
       ...prev,
@@ -145,15 +182,27 @@ export function AddContactDialog({
 
   const formContent = (
     <div className="space-y-5 py-2">
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.05 }}
-        className="space-y-2"
-      >
-        <Label htmlFor="name" className="text-xs font-medium">Name</Label>
-          <Input
-            id="name"
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.05 }}
+          className="space-y-2"
+        >
+          <div className="flex items-center justify-between">
+            <Label htmlFor="name" className="text-xs font-medium">Name</Label>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleImportContact}
+              className="h-7 px-2 text-[10px] text-indigo-500 hover:text-indigo-600 hover:bg-indigo-50 gap-1.5 font-medium rounded-lg"
+            >
+              <BookUser className="h-3 w-3" />
+              Import from Contacts
+            </Button>
+          </div>
+            <Input
+              id="name"
+
             value={formData.name}
             onChange={(e) =>
               setFormData((prev) => ({ ...prev, name: e.target.value }))
