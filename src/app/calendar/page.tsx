@@ -214,10 +214,10 @@ export default function CalendarPage() {
                         month: "w-full space-y-6 md:space-y-12",
                         caption: "hidden", // We use our custom header
                         nav: "hidden",
-                        table: "w-full border-collapse",
-                        head_row: "flex w-full mb-4 md:mb-8",
-                        head_cell: "text-zinc-600 flex-1 font-mono text-[9px] md:text-sm uppercase tracking-[0.2em] text-center",
-                        row: "flex w-full mt-2 md:mt-4",
+                        month_grid: "w-full border-collapse",
+                        weekdays: "flex w-full mb-4 md:mb-8",
+                        weekday: "text-zinc-600 flex-1 font-mono text-[9px] md:text-sm uppercase tracking-[0.2em] text-center",
+                        week: "flex w-full mt-2 md:mt-4",
                         day: "relative p-0 text-center flex-1 aspect-square flex items-center justify-center",
                         day_button: cn(
                           "h-10 w-10 sm:h-12 sm:w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 p-0 font-light text-sm md:text-xl transition-all rounded-full flex items-center justify-center hover:bg-white/5 hover:text-white"
