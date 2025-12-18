@@ -108,31 +108,31 @@ export default function CalendarPage() {
       <Navigation />
       
       <main className="flex-1 pb-32 md:pb-12 overflow-y-auto selection:bg-indigo-500/30">
-        <div className="mx-auto max-w-[1400px] px-6 py-12 md:px-12 lg:py-20">
+        <div className="mx-auto max-w-[1400px] px-4 py-8 md:px-12 md:py-12 lg:py-20">
           
           {/* Minimalist Premium Header */}
-          <header className="mb-20 space-y-4">
+          <header className="mb-12 md:mb-20 space-y-4">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="flex items-center gap-3 text-indigo-400 font-mono text-xs uppercase tracking-[0.3em]"
+              className="flex items-center gap-3 text-indigo-400 font-mono text-[10px] md:text-xs uppercase tracking-[0.3em]"
             >
-              <div className="h-[1px] w-12 bg-indigo-500/50" />
+              <div className="h-[1px] w-8 md:w-12 bg-indigo-500/50" />
               <span>Celebration Management</span>
             </motion.div>
             
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 md:gap-10">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
                 className="space-y-4"
               >
-                <h1 className="font-serif text-6xl md:text-8xl font-light tracking-tight text-white leading-[0.9]">
+                <h1 className="font-serif text-4xl sm:text-6xl md:text-8xl font-light tracking-tight text-white leading-[0.9]">
                   Birthday<br />
                   <span className="italic font-normal text-indigo-500">Calendar</span>
                 </h1>
-                <p className="text-zinc-500 text-xl font-light max-w-lg leading-relaxed">
+                <p className="text-zinc-500 text-lg md:text-xl font-light max-w-lg leading-relaxed">
                   A sophisticated overview of all upcoming celebrations and special moments.
                 </p>
               </motion.div>
@@ -141,25 +141,25 @@ export default function CalendarPage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
-                className="flex items-center gap-12"
+                className="flex items-center gap-8 md:gap-12"
               >
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Total Network</p>
-                  <p className="text-4xl font-serif text-white">{contacts.length}</p>
+                  <p className="text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Total Network</p>
+                  <p className="text-3xl md:text-4xl font-serif text-white">{contacts.length}</p>
                 </div>
-                <div className="h-12 w-[1px] bg-zinc-800" />
+                <div className="h-10 md:h-12 w-[1px] bg-zinc-800" />
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Monthly Events</p>
-                  <p className="text-4xl font-serif text-white">{currentMonthBirthdays.length}</p>
+                  <p className="text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Monthly Events</p>
+                  <p className="text-3xl md:text-4xl font-serif text-white">{currentMonthBirthdays.length}</p>
                 </div>
               </motion.div>
             </div>
           </header>
 
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-16 items-start">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-10 lg:gap-16 items-start">
             
             {/* Left side: The Calendar Unit */}
-            <div className="xl:col-span-5 space-y-12">
+            <div className="xl:col-span-5 space-y-10 md:space-y-12">
               <motion.div
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -167,19 +167,19 @@ export default function CalendarPage() {
                 className="relative"
               >
                 {/* Decorative glows */}
-                <div className="absolute -top-20 -left-20 w-64 h-64 bg-indigo-600/20 blur-[120px] rounded-full pointer-events-none" />
-                <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-rose-600/10 blur-[120px] rounded-full pointer-events-none" />
+                <div className="absolute -top-10 -left-10 md:-top-20 md:-left-20 w-48 h-48 md:w-64 md:h-64 bg-indigo-600/20 blur-[80px] md:blur-[120px] rounded-full pointer-events-none" />
+                <div className="absolute -bottom-10 -right-10 md:-bottom-20 md:-right-20 w-48 h-48 md:w-64 md:h-64 bg-rose-600/10 blur-[80px] md:blur-[120px] rounded-full pointer-events-none" />
 
                 <Card3D 
-                  className="rounded-[40px] border border-white/5 bg-zinc-900/40 backdrop-blur-3xl p-8 overflow-hidden shadow-2xl" 
+                  className="rounded-[32px] md:rounded-[40px] border border-white/5 bg-zinc-900/40 backdrop-blur-3xl p-4 sm:p-8 overflow-hidden shadow-2xl" 
                   tiltAmount={5}
                 >
                     <div className="relative z-10">
-                    <div className="flex items-center justify-between mb-8 px-2">
-                      <div className="flex items-center gap-4">
+                    <div className="flex items-center justify-between mb-6 md:mb-8 px-2">
+                      <div className="flex items-center gap-3 md:gap-4">
                         <div className="flex items-center gap-2">
-                          <CalendarIcon className="h-5 w-5 text-indigo-500" />
-                          <span className="font-serif text-xl text-white">{format(currentMonth, "MMMM yyyy")}</span>
+                          <CalendarIcon className="h-4 w-4 md:h-5 md:w-5 text-indigo-500" />
+                          <span className="font-serif text-lg md:text-xl text-white">{format(currentMonth, "MMMM yyyy")}</span>
                         </div>
                         <div className="flex items-center gap-1">
                           <button 
@@ -197,9 +197,9 @@ export default function CalendarPage() {
                         </div>
                       </div>
                       <div className="flex gap-1">
-                        <div className="h-2 w-2 rounded-full bg-zinc-800" />
-                        <div className="h-2 w-2 rounded-full bg-zinc-800" />
-                        <div className="h-2 w-2 rounded-full bg-indigo-500" />
+                        <div className="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-zinc-800" />
+                        <div className="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-zinc-800" />
+                        <div className="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-indigo-500" />
                       </div>
                     </div>
 
@@ -212,18 +212,18 @@ export default function CalendarPage() {
                       className="w-full"
                       classNames={{
                         months: "w-full",
-                        month: "w-full space-y-8",
+                        month: "w-full space-y-6 md:space-y-8",
                         caption: "hidden", // We use our custom header
                         nav: "hidden",
                         table: "w-full border-collapse",
-                        head_row: "flex w-full mb-6",
-                        head_cell: "text-zinc-600 flex-1 font-mono text-[10px] uppercase tracking-[0.2em] text-center",
+                        head_row: "flex w-full mb-4 md:mb-6",
+                        head_cell: "text-zinc-600 flex-1 font-mono text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-center",
                         row: "flex w-full mt-2",
                         cell: "relative p-0 text-center flex-1 aspect-square flex items-center justify-center",
                         day: cn(
-                          "h-12 w-12 md:h-14 md:w-14 p-0 font-light text-sm transition-all rounded-full flex items-center justify-center hover:bg-white/5 hover:text-white"
+                          "h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 p-0 font-light text-sm transition-all rounded-full flex items-center justify-center hover:bg-white/5 hover:text-white"
                         ),
-                        day_selected: "bg-white text-black font-bold shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:bg-white hover:text-black",
+                        day_selected: "bg-white text-black font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)] md:shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:bg-white hover:text-black",
                         day_today: "border border-indigo-500/50 text-indigo-400",
                         day_outside: "text-zinc-800 opacity-20",
                       }}
@@ -241,38 +241,38 @@ export default function CalendarPage() {
               {/* Monthly Summary Horizontal Scroller */}
               <div className="space-y-6">
                 <div className="flex items-center justify-between px-2">
-                  <h3 className="font-serif text-2xl text-white">Monthly <span className="text-zinc-500">Recap</span></h3>
-                  <div className="flex items-center gap-2 text-indigo-400 text-xs font-mono uppercase tracking-widest cursor-pointer group">
+                  <h3 className="font-serif text-xl md:text-2xl text-white">Monthly <span className="text-zinc-500">Recap</span></h3>
+                  <div className="flex items-center gap-2 text-indigo-400 text-[10px] md:text-xs font-mono uppercase tracking-widest cursor-pointer group">
                     <span>View all</span>
                     <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
 
-                <div className="flex gap-4 overflow-x-auto pb-4 custom-scrollbar snap-x no-scrollbar">
+                <div className="flex gap-4 overflow-x-auto pb-4 custom-scrollbar snap-x no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
                   {currentMonthBirthdays.map((c) => (
                     <motion.div
                       key={c.id}
                       whileHover={{ y: -5 }}
                       onClick={() => setDate(new Date(new Date().getFullYear(), c.birthdayMonth - 1, c.birthdayDay))}
                       className={cn(
-                        "flex-shrink-0 w-48 p-6 rounded-[32px] cursor-pointer transition-all snap-start",
+                        "flex-shrink-0 w-40 md:w-48 p-5 md:p-6 rounded-[28px] md:rounded-[32px] cursor-pointer transition-all snap-start",
                         date?.getDate() === c.birthdayDay 
                           ? "bg-indigo-600 text-white shadow-xl shadow-indigo-600/20" 
                           : "bg-zinc-900/50 border border-white/5 hover:border-white/10"
                       )}
                     >
-                      <p className={cn("text-4xl font-serif mb-2", date?.getDate() === c.birthdayDay ? "text-white" : "text-zinc-400")}>
+                      <p className={cn("text-3xl md:text-4xl font-serif mb-2", date?.getDate() === c.birthdayDay ? "text-white" : "text-zinc-400")}>
                         {c.birthdayDay.toString().padStart(2, '0')}
                       </p>
-                      <p className="font-medium text-sm truncate mb-1">{c.name}</p>
+                      <p className="font-medium text-xs md:text-sm truncate mb-1">{c.name}</p>
                       <div className="flex items-center gap-1.5 opacity-60">
-                        <Star className="h-3 w-3 fill-current" />
-                        <span className="text-[10px] uppercase tracking-widest font-bold">Event</span>
+                        <Star className="h-2.5 w-2.5 md:h-3 md:w-3 fill-current" />
+                        <span className="text-[9px] md:text-[10px] uppercase tracking-widest font-bold">Event</span>
                       </div>
                     </motion.div>
                   ))}
                   {currentMonthBirthdays.length === 0 && (
-                    <div className="w-full py-12 text-center text-zinc-600 font-light italic bg-zinc-900/30 rounded-[32px] border border-dashed border-white/5">
+                    <div className="w-full py-10 md:py-12 text-center text-zinc-600 font-light italic bg-zinc-900/30 rounded-[28px] md:rounded-[32px] border border-dashed border-white/5">
                       No events registered for this month
                     </div>
                   )}
@@ -281,28 +281,28 @@ export default function CalendarPage() {
             </div>
 
             {/* Right side: Active Events Detail */}
-            <div className="xl:col-span-7 space-y-10">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="xl:col-span-7 space-y-8 md:space-y-10">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
                 <div className="space-y-2">
                   <motion.div 
                     key={date?.toISOString()}
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    className="font-serif text-5xl text-white flex items-center gap-4"
+                    className="font-serif text-3xl sm:text-4xl md:text-5xl text-white flex items-center gap-4"
                   >
                     {date ? format(date, "do MMMM") : "Select Date"}
                     <div className="h-px flex-1 bg-zinc-800 hidden md:block min-w-[100px]" />
                   </motion.div>
-                  <p className="text-zinc-500 font-light">
+                  <p className="text-zinc-500 text-sm md:text-base font-light">
                     Showing <span className="text-white font-normal">{selectedDateBirthdays.length}</span> celebrations for this day
                   </p>
                 </div>
 
-                <div className="relative group">
+                <div className="relative group w-full sm:w-auto">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-600 group-focus-within:text-indigo-400 transition-colors" />
                   <Input
                     placeholder="Search birthdays..."
-                    className="pl-12 h-14 w-full md:w-[300px] rounded-full bg-zinc-900/50 border-white/5 focus:bg-zinc-900 focus:border-indigo-500/50 transition-all text-sm"
+                    className="pl-12 h-12 md:h-14 w-full md:w-[300px] rounded-full bg-zinc-900/50 border-white/5 focus:bg-zinc-900 focus:border-indigo-500/50 transition-all text-sm"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                   />
@@ -316,19 +316,19 @@ export default function CalendarPage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.5 }}
-                  className="grid grid-cols-1 md:grid-cols-2 gap-6"
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6"
                 >
                   {selectedDateBirthdays.length === 0 ? (
-                    <div className="col-span-full py-32 flex flex-col items-center justify-center text-center space-y-6">
+                    <div className="col-span-full py-20 md:py-32 flex flex-col items-center justify-center text-center space-y-6">
                       <div className="relative">
-                        <div className="h-32 w-32 rounded-full border border-dashed border-zinc-800 flex items-center justify-center">
-                          <Cake className="h-12 w-12 text-zinc-800" />
+                        <div className="h-24 w-24 md:h-32 md:w-32 rounded-full border border-dashed border-zinc-800 flex items-center justify-center">
+                          <Cake className="h-10 w-10 md:h-12 md:w-12 text-zinc-800" />
                         </div>
                         <div className="absolute inset-0 bg-indigo-500/5 blur-3xl rounded-full" />
                       </div>
                       <div className="space-y-1">
-                        <h3 className="font-serif text-2xl text-zinc-400">A quiet day</h3>
-                        <p className="text-zinc-600 font-light max-w-xs">There are no birthdays scheduled for this specific date in your records.</p>
+                        <h3 className="font-serif text-xl md:text-2xl text-zinc-400">A quiet day</h3>
+                        <p className="text-zinc-600 text-sm md:text-base font-light max-w-xs px-4">There are no birthdays scheduled for this specific date in your records.</p>
                       </div>
                     </div>
                   ) : (
@@ -359,18 +359,18 @@ export default function CalendarPage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1 }}
-                className="p-8 rounded-[40px] bg-indigo-500/5 border border-indigo-500/10 flex flex-col md:flex-row items-center gap-8"
+                className="p-6 md:p-8 rounded-[32px] md:rounded-[40px] bg-indigo-500/5 border border-indigo-500/10 flex flex-col md:flex-row items-center gap-6 md:gap-8"
               >
-                <div className="h-16 w-16 rounded-3xl bg-indigo-600/20 flex items-center justify-center flex-shrink-0 border border-indigo-500/20">
-                  <Sparkles className="h-8 w-8 text-indigo-400" />
+                <div className="h-14 w-14 md:h-16 md:w-16 rounded-2xl md:rounded-3xl bg-indigo-600/20 flex items-center justify-center flex-shrink-0 border border-indigo-500/20">
+                  <Sparkles className="h-6 w-6 md:h-8 md:w-8 text-indigo-400" />
                 </div>
                 <div className="flex-1 text-center md:text-left space-y-1">
-                  <h4 className="font-serif text-xl text-white">Automated Wishes</h4>
-                  <p className="text-zinc-500 font-light leading-relaxed">
+                  <h4 className="font-serif text-lg md:text-xl text-white">Automated Wishes</h4>
+                  <p className="text-zinc-500 text-sm md:text-base font-light leading-relaxed">
                     Our intelligent system can automatically deliver personalized messages at the perfect moment. Ensure auto-send is enabled for your closest contacts.
                   </p>
                 </div>
-                <div className="flex-shrink-0 h-4 w-4 rounded-full bg-indigo-500 animate-pulse" />
+                <div className="hidden md:block flex-shrink-0 h-4 w-4 rounded-full bg-indigo-500 animate-pulse" />
               </motion.div>
             </div>
           </div>
