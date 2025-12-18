@@ -53,12 +53,18 @@ export function MessagePreviewDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            Preview Message for {contact.name}
-            <Badge variant="outline" className="font-normal">
-              {contact.messageVibe}
-            </Badge>
-          </DialogTitle>
+            <DialogTitle className="flex items-center gap-2">
+              Preview Message for {contact.name}
+              {contact.customMessage ? (
+                <Badge variant="secondary" className="font-normal bg-blue-100 text-blue-700 hover:bg-blue-100 border-none">
+                  Custom Message
+                </Badge>
+              ) : (
+                <Badge variant="outline" className="font-normal">
+                  {contact.messageVibe}
+                </Badge>
+              )}
+            </DialogTitle>
         </DialogHeader>
         <div className="space-y-4">
           {contact.photos[0] && (

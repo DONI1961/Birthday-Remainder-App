@@ -28,6 +28,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
 import { birthdayCards } from "@/lib/birthday-cards";
 import { Plus, X, ImageIcon } from "lucide-react";
 import { toast } from "sonner";
@@ -115,9 +116,10 @@ export function AddContactDialog({
       relationship: formData.relationship as Relationship,
       messageVibe: formData.messageVibe as MessageVibe,
       photos: formData.photos || [],
-      autoSendEnabled: formData.autoSendEnabled ?? true,
-      sendTime: formData.sendTime || "09:00",
-      createdAt: editContact?.createdAt || new Date().toISOString(),
+        autoSendEnabled: formData.autoSendEnabled ?? true,
+        sendTime: formData.sendTime || "09:00",
+        customMessage: formData.customMessage,
+        createdAt: editContact?.createdAt || new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
 
@@ -273,6 +275,22 @@ export function AddContactDialog({
             </SelectContent>
           </Select>
         </div>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="customMessage" className="text-xs font-medium">Custom Message (Optional)</Label>
+        <Textarea
+          id="customMessage"
+          value={formData.customMessage || ""}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, customMessage: e.target.value }))
+          }
+          placeholder="Enter a custom birthday wish... (Leaves empty to use auto-generated)"
+          className="min-h-[100px] rounded-xl resize-none"
+        />
+        <p className="text-[10px] text-muted-foreground">
+          If provided, this message will be used instead of the generated one.
+        </p>
       </div>
 
       <div className="space-y-2">

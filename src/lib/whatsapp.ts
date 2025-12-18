@@ -36,5 +36,8 @@ export function sendBirthdayMessage(contact: Contact): MessageLog {
 }
 
 export function getMessagePreview(contact: Contact): string {
+  if (contact.customMessage && contact.customMessage.trim().length > 0) {
+    return contact.customMessage;
+  }
   return generateMessage(contact.name, contact.relationship, contact.messageVibe);
 }

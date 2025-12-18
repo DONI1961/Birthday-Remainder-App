@@ -123,21 +123,21 @@ export default function Dashboard() {
             </Button>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-4">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
             >
               <Card className="bg-gradient-to-br from-primary/15 to-primary/5 border-primary/20 active:scale-[0.98] transition-transform">
-                <CardContent className="p-4">
-                  <div className="flex flex-col gap-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/20">
-                      <Cake className="h-5 w-5 text-primary" />
+                <CardContent className="p-3 md:p-4">
+                  <div className="flex flex-col gap-1.5 md:gap-2">
+                    <div className="flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-lg md:rounded-xl bg-primary/20">
+                      <Cake className="h-4 w-4 md:h-5 md:w-5 text-primary" />
                     </div>
                     <div>
-                      <p className="text-xs text-muted-foreground">Today</p>
-                      <p className="text-xl font-bold">
+                      <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium">Today</p>
+                      <p className="text-lg md:text-xl font-bold">
                         {todaysBirthdays.length}
                       </p>
                     </div>
@@ -152,14 +152,14 @@ export default function Dashboard() {
               transition={{ delay: 0.15 }}
             >
               <Card className="active:scale-[0.98] transition-transform">
-                <CardContent className="p-4">
-                  <div className="flex flex-col gap-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent">
-                      <CalendarDays className="h-5 w-5 text-accent-foreground" />
+                <CardContent className="p-3 md:p-4">
+                  <div className="flex flex-col gap-1.5 md:gap-2">
+                    <div className="flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-lg md:rounded-xl bg-accent">
+                      <CalendarDays className="h-4 w-4 md:h-5 md:w-5 text-accent-foreground" />
                     </div>
                     <div>
-                      <p className="text-xs text-muted-foreground">This Month</p>
-                      <p className="text-xl font-bold">
+                      <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium">This Month</p>
+                      <p className="text-lg md:text-xl font-bold">
                         {upcomingBirthdays.filter(c => getDaysUntil(c) <= 30).length}
                       </p>
                     </div>
@@ -174,14 +174,14 @@ export default function Dashboard() {
               transition={{ delay: 0.2 }}
             >
               <Card className="active:scale-[0.98] transition-transform">
-                <CardContent className="p-4">
-                  <div className="flex flex-col gap-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary">
-                      <Users className="h-5 w-5 text-secondary-foreground" />
+                <CardContent className="p-3 md:p-4">
+                  <div className="flex flex-col gap-1.5 md:gap-2">
+                    <div className="flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-lg md:rounded-xl bg-secondary">
+                      <Users className="h-4 w-4 md:h-5 md:w-5 text-secondary-foreground" />
                     </div>
                     <div>
-                      <p className="text-xs text-muted-foreground">Contacts</p>
-                      <p className="text-xl font-bold">{contacts.length}</p>
+                      <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium">Contacts</p>
+                      <p className="text-lg md:text-xl font-bold">{contacts.length}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -194,14 +194,14 @@ export default function Dashboard() {
               transition={{ delay: 0.25 }}
             >
               <Card className="active:scale-[0.98] transition-transform">
-                <CardContent className="p-4">
-                  <div className="flex flex-col gap-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
-                      <Sparkles className="h-5 w-5 text-muted-foreground" />
+                <CardContent className="p-3 md:p-4">
+                  <div className="flex flex-col gap-1.5 md:gap-2">
+                    <div className="flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-lg md:rounded-xl bg-muted">
+                      <Sparkles className="h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
                     </div>
                     <div>
-                      <p className="text-xs text-muted-foreground">Auto-Send</p>
-                      <p className="text-xl font-bold">
+                      <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium">Auto-Send</p>
+                      <p className="text-lg md:text-xl font-bold">
                         {contacts.filter((c) => c.autoSendEnabled).length}
                       </p>
                     </div>

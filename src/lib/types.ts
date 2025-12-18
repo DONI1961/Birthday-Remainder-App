@@ -28,6 +28,7 @@ export interface Contact {
   photos: string[];
   autoSendEnabled: boolean;
   sendTime: string;
+  customMessage?: string;
   createdAt: string;
   updatedAt: string;
 }
