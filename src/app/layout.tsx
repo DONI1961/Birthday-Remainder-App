@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { VisualEditsMessenger } from "orchids-visual-edits";
 import { Toaster } from "@/components/ui/sonner";
+import { OnboardingProvider } from "@/components/onboarding-provider";
 
 export const metadata: Metadata = {
   title: "Birthday Wishes",
@@ -34,11 +35,13 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icon-192.png" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
-      <body className="antialiased overscroll-none">
-        {children}
-        <Toaster position="top-center" />
-        <VisualEditsMessenger />
-      </body>
+<body className="antialiased overscroll-none">
+          <OnboardingProvider>
+            {children}
+          </OnboardingProvider>
+          <Toaster position="top-center" />
+          <VisualEditsMessenger />
+        </body>
     </html>
   );
 }

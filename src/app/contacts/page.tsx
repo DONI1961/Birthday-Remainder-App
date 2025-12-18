@@ -37,6 +37,7 @@ import {
 import {
   Plus,
   Search,
+  Users,
   MoreVertical,
   Edit,
   Trash2,

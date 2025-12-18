@@ -62,14 +62,16 @@ export default function HistoryPage() {
             animate={{ opacity: 1, y: 0 }}
             className="flex items-center justify-between"
           >
-            <div>
-              <h1 className="font-serif text-2xl font-bold tracking-tight">
-                History
-              </h1>
-              <p className="text-muted-foreground text-sm mt-0.5">
-                {logs.length} messages
-              </p>
-            </div>
+              <div>
+                <h1 className="font-serif text-2xl font-bold tracking-tight">
+                  <span className="bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text text-transparent">
+                    History
+                  </span>
+                </h1>
+                <p className="text-muted-foreground text-sm mt-0.5">
+                  {logs.length} messages
+                </p>
+              </div>
             <Select value={filter} onValueChange={setFilter}>
               <SelectTrigger className="w-28 h-10 rounded-xl">
                 <SelectValue />
