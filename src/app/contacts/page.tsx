@@ -84,8 +84,9 @@ export default function ContactsPage() {
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [prefillData, setPrefillData] = useState<Partial<Contact> | null>(null);
 
-  const loadContacts = () => {
-    setContacts(getContacts());
+  const loadContacts = async () => {
+    const data = await getContacts();
+    setContacts(data);
   };
 
   useEffect(() => {
@@ -98,30 +99,30 @@ export default function ContactsPage() {
       c.whatsappNumber.includes(searchQuery)
   );
 
-  const handleSaveContact = (contact: Contact) => {
+  const handleSaveContact = async (contact: Contact) => {
     if (editingContact) {
-      updateContact(contact);
+      await updateContact(contact);
       toast.success("Contact updated!");
     } else {
-      addContact(contact);
+      await addContact(contact);
       toast.success("Contact added!");
     }
-    loadContacts();
+    await loadContacts();
     setEditingContact(null);
   };
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
     if (deleteId) {
-      deleteContact(deleteId);
-      loadContacts();
+      await deleteContact(deleteId);
+      await loadContacts();
       toast.success("Contact deleted");
       setDeleteId(null);
     }
   };
 
-  const handleToggleAutoSend = (contact: Contact, enabled: boolean) => {
-    updateContact({ ...contact, autoSendEnabled: enabled });
-    loadContacts();
+  const handleToggleAutoSend = async (contact: Contact, enabled: boolean) => {
+    await updateContact({ ...contact, autoSendEnabled: enabled });
+    await loadContacts();
   };
 
   const handleImportSelect = (contactData: Partial<Contact>) => {
@@ -129,10 +130,10 @@ export default function ContactsPage() {
     setShowAddDialog(true);
   };
 
-  const handleSend = (contact: Contact, message: string) => {
+  const handleSend = async (contact: Contact, message: string) => {
     const url = generateWhatsAppUrl(contact.whatsappNumber, message);
     window.open(url, "_blank");
-    addMessageLog({
+    await addMessageLog({
       id: crypto.randomUUID(),
       contactId: contact.id,
       contactName: contact.name,

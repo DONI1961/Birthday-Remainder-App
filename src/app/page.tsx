@@ -36,16 +36,20 @@ export default function Dashboard() {
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [isOnboardingDone, setIsOnboardingDone] = useState(true);
 
-  const loadData = () => {
-    setContacts(getContacts());
-    setUpcomingBirthdays(getUpcomingBirthdays(30));
-    setTodaysBirthdays(getTodaysBirthdays());
+  const loadData = async () => {
+    const [contactsData, upcomingData, todaysData] = await Promise.all([
+      getContacts(),
+      getUpcomingBirthdays(30),
+      getTodaysBirthdays(),
+    ]);
+    setContacts(contactsData);
+    setUpcomingBirthdays(upcomingData);
+    setTodaysBirthdays(todaysData);
     setIsOnboardingDone(!!localStorage.getItem("onboarding_completed"));
   };
 
   useEffect(() => {
-    loadData();
-    setLoading(false);
+    loadData().then(() => setLoading(false));
   }, []);
 
   const handlePreview = (contact: Contact) => {
@@ -53,11 +57,11 @@ export default function Dashboard() {
     setShowPreview(true);
   };
 
-  const handleSend = (contact: Contact, message: string) => {
+  const handleSend = async (contact: Contact, message: string) => {
     const url = generateWhatsAppUrl(contact.whatsappNumber, message);
     window.open(url, "_blank");
     
-    addMessageLog({
+    await addMessageLog({
       id: crypto.randomUUID(),
       contactId: contact.id,
       contactName: contact.name,
@@ -71,21 +75,21 @@ export default function Dashboard() {
     setShowPreview(false);
   };
 
-  const handleToggleAutoSend = (contact: Contact, enabled: boolean) => {
+  const handleToggleAutoSend = async (contact: Contact, enabled: boolean) => {
     const updated = { ...contact, autoSendEnabled: enabled };
-    updateContact(updated);
-    loadData();
+    await updateContact(updated);
+    await loadData();
     toast.success(enabled ? "Auto-send enabled" : "Auto-send disabled");
   };
 
-  const handleSaveContact = (contact: Contact) => {
+  const handleSaveContact = async (contact: Contact) => {
     const existing = contacts.find((c) => c.id === contact.id);
     if (existing) {
-      updateContact(contact);
+      await updateContact(contact);
     } else {
-      addContact(contact);
+      await addContact(contact);
     }
-    loadData();
+    await loadData();
     toast.success("Contact saved!");
   };
 

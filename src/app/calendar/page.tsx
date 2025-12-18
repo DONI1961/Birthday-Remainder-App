@@ -34,24 +34,25 @@ export default function CalendarPage() {
   const [showPreview, setShowPreview] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  useEffect(() => {
-    setContacts(getContacts());
-  }, []);
-
-  const loadData = () => {
-    setContacts(getContacts());
+  const loadData = async () => {
+    const data = await getContacts();
+    setContacts(data);
   };
+
+  useEffect(() => {
+    loadData();
+  }, []);
 
   const handlePreview = (contact: Contact) => {
     setPreviewContact(contact);
     setShowPreview(true);
   };
 
-  const handleSend = (contact: Contact, message: string) => {
+  const handleSend = async (contact: Contact, message: string) => {
     const url = generateWhatsAppUrl(contact.whatsappNumber, message);
     window.open(url, "_blank");
     
-    addMessageLog({
+    await addMessageLog({
       id: crypto.randomUUID(),
       contactId: contact.id,
       contactName: contact.name,
@@ -65,10 +66,10 @@ export default function CalendarPage() {
     setShowPreview(false);
   };
 
-  const handleToggleAutoSend = (contact: Contact, enabled: boolean) => {
+  const handleToggleAutoSend = async (contact: Contact, enabled: boolean) => {
     const updated = { ...contact, autoSendEnabled: enabled };
-    updateContact(updated);
-    loadData();
+    await updateContact(updated);
+    await loadData();
     toast.success(enabled ? "Auto-send enabled" : "Auto-send disabled");
   };
 

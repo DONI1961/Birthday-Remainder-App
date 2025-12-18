@@ -24,7 +24,11 @@ export default function HistoryPage() {
   const [filter, setFilter] = useState<string>("all");
 
   useEffect(() => {
-    setLogs(getMessageLogs());
+    const loadLogs = async () => {
+      const data = await getMessageLogs();
+      setLogs(data);
+    };
+    loadLogs();
   }, []);
 
   const filteredLogs =
