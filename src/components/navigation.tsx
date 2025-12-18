@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Cake, Users, History, ImageIcon, Sun, Moon } from "lucide-react";
+import { Cake, Users, History, ImageIcon, Sun, Moon, CalendarDays } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 const navItems = [
   { href: "/", label: "Home", icon: Cake },
   { href: "/contacts", label: "Contacts", icon: Users },
+  { href: "/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/history", label: "History", icon: History },
   { href: "/gallery", label: "Gallery", icon: ImageIcon },
 ];
