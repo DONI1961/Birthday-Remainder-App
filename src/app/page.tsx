@@ -7,7 +7,7 @@ import { MessagePreviewDialog } from "@/components/message-preview-dialog";
 import { AddContactDialog } from "@/components/add-contact-dialog";
 import { ImmersiveBackground } from "@/components/immersive-background";
 import { LoadingScreen } from "@/components/loading-screen";
-import { Card3D, FloatingCard3D } from "@/components/card-3d";
+import { Card3D } from "@/components/card-3d";
 import { Contact } from "@/lib/types";
 import {
   getContacts,
@@ -19,15 +19,14 @@ import {
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 import { addMessageLog } from "@/lib/storage";
 import { Button } from "@/components/ui/button";
-import { Plus, Cake, Users, CalendarDays, Sparkles, PartyPopper, HelpCircle, Sun, Moon } from "lucide-react";
+import { Plus, Cake, Users, CalendarDays, Sparkles, PartyPopper, HelpCircle, ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 export default function Dashboard() {
   const router = useRouter();
-  const { theme, setTheme } = useTheme();
   const [loading, setLoading] = useState(true);
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [upcomingBirthdays, setUpcomingBirthdays] = useState<Contact[]>([]);
@@ -44,7 +43,6 @@ export default function Dashboard() {
 
   useEffect(() => {
     loadData();
-    // Simulate initial app loading
     const timer = setTimeout(() => {
       setLoading(false);
     }, 1500);
@@ -117,135 +115,158 @@ export default function Dashboard() {
       icon: Cake,
       label: "Today",
       value: todaysBirthdays.length,
-      gradient: "from-cyan-500 to-sky-600",
-      bgGradient: "from-cyan-500/20 to-sky-500/10",
-      shadow: "shadow-cyan-500/20",
+      accent: "indigo",
     },
     {
       icon: CalendarDays,
       label: "This Month",
       value: upcomingBirthdays.filter(c => getDaysUntil(c) <= 30).length,
-      gradient: "from-indigo-500 to-blue-600",
-      bgGradient: "from-indigo-500/20 to-blue-500/10",
-      shadow: "shadow-indigo-500/20",
+      accent: "rose",
     },
     {
       icon: Users,
       label: "Contacts",
       value: contacts.length,
-      gradient: "from-emerald-500 to-teal-600",
-      bgGradient: "from-emerald-500/20 to-teal-500/10",
-      shadow: "shadow-emerald-500/20",
+      accent: "emerald",
     },
     {
       icon: Sparkles,
       label: "Auto-Send",
       value: contacts.filter((c) => c.autoSendEnabled).length,
-      gradient: "from-sky-500 to-indigo-600",
-      bgGradient: "from-sky-500/20 to-indigo-500/10",
-      shadow: "shadow-sky-500/20",
+      accent: "amber",
     },
   ];
 
   return (
-    <div className="flex min-h-[100dvh] flex-col md:flex-row">
+    <div className="flex min-h-[100dvh] flex-col md:flex-row bg-[#02040a]">
       <ImmersiveBackground />
       <Navigation />
-      <main className="flex-1 pb-28 md:pb-0 overflow-y-auto">
-        <div className="mx-auto max-w-6xl px-4 py-6 space-y-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex items-center justify-between"
-          >
-            <div>
-              <h1 className="font-serif text-3xl font-bold tracking-tight">
-                <span className="bg-gradient-to-r from-cyan-600 via-indigo-600 to-emerald-600 bg-clip-text text-transparent">
-                  Birthday Wishes
-                </span>
-              </h1>
-              <p className="text-muted-foreground text-sm mt-1">
-                Never miss a birthday again
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="md:hidden">
-                <Button 
-                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                  variant="ghost"
-                  size="icon"
-                  className="h-10 w-10 rounded-full text-muted-foreground hover:text-cyan-500 hover:bg-cyan-500/10 transition-colors"
-                >
-                  <Sun className="h-5 w-5 rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0" />
-                  <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100" />
-                </Button>
+      
+      <main className="flex-1 pb-32 md:pb-12 overflow-y-auto selection:bg-indigo-500/30">
+        <div className="mx-auto max-w-[1400px] px-6 py-12 md:px-12 lg:py-20">
+          
+          {/* Premium Header */}
+          <header className="mb-16 space-y-4">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="flex items-center gap-3 text-indigo-400 font-mono text-xs uppercase tracking-[0.3em]"
+            >
+              <div className="h-[1px] w-12 bg-indigo-500/50" />
+              <span>Dashboard</span>
+            </motion.div>
+            
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="space-y-4"
+              >
+                <h1 className="font-serif text-5xl md:text-7xl font-light tracking-tight text-white leading-[0.9]">
+                  Birthday<br />
+                  <span className="italic font-normal text-indigo-500">Wishes</span>
+                </h1>
+                <p className="text-zinc-500 text-lg font-light max-w-md leading-relaxed">
+                  Never miss a celebration. Keep your loved ones close.
+                </p>
               </motion.div>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.3 }}
+                className="flex items-center gap-4"
+              >
                 <Button 
                   onClick={() => router.push("/welcome")} 
                   variant="ghost"
                   size="icon"
-                  className="h-10 w-10 rounded-full text-muted-foreground hover:text-cyan-500 hover:bg-cyan-500/10 transition-colors"
+                  className="h-12 w-12 rounded-full text-zinc-500 hover:text-white hover:bg-white/5 transition-colors"
                 >
                   <HelpCircle className="h-5 w-5" />
                 </Button>
-              </motion.div>
-              <motion.div whileHover={{ scale: 1.05, rotate: 90 }} whileTap={{ scale: 0.95 }}>
-                <Button 
-                  onClick={() => setShowAddDialog(true)} 
-                  size="icon"
-                  className="h-12 w-12 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 shadow-xl shadow-indigo-500/30 hover:shadow-2xl hover:shadow-indigo-500/40 transition-all duration-300"
-                >
-                  <Plus className="h-5 w-5" />
-                </Button>
+                <motion.div whileHover={{ scale: 1.05, rotate: 90 }} whileTap={{ scale: 0.95 }}>
+                  <Button 
+                    onClick={() => setShowAddDialog(true)} 
+                    size="icon"
+                    className="h-14 w-14 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)] transition-all duration-500"
+                  >
+                    <Plus className="h-6 w-6" />
+                  </Button>
+                </motion.div>
               </motion.div>
             </div>
-          </motion.div>
+          </header>
 
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          {/* Stats Grid */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16"
+          >
             {statCards.map((stat, index) => (
-              <FloatingCard3D key={stat.label} delay={0.1 + index * 0.05}>
-                <Card3D className={`p-0 ${stat.shadow}`} tiltAmount={12}>
-                  <div className={`p-3 md:p-4 bg-gradient-to-br ${stat.bgGradient} rounded-2xl`}>
-                    <div className="flex flex-col gap-2 md:gap-3">
-                      <div className={`flex h-9 w-9 md:h-11 md:w-11 items-center justify-center rounded-xl bg-gradient-to-br ${stat.gradient} shadow-lg`}>
-                        <stat.icon className="h-4 w-4 md:h-5 md:w-5 text-white" />
-                      </div>
-                      <div>
-                        <p className="text-[10px] md:text-xs text-muted-foreground uppercase tracking-wider font-medium">{stat.label}</p>
-                        <p className="text-xl md:text-2xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
-                          {stat.value}
-                        </p>
-                      </div>
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 + index * 0.05 }}
+              >
+                <Card3D 
+                  className={cn(
+                    "p-6 rounded-[32px] border border-white/5 bg-zinc-900/30 backdrop-blur-xl",
+                    "hover:border-white/10 transition-all duration-500"
+                  )} 
+                  tiltAmount={8}
+                >
+                  <div className="flex flex-col gap-4">
+                    <div className={cn(
+                      "h-12 w-12 rounded-2xl flex items-center justify-center",
+                      stat.accent === "indigo" && "bg-indigo-500/10 text-indigo-400",
+                      stat.accent === "rose" && "bg-rose-500/10 text-rose-400",
+                      stat.accent === "emerald" && "bg-emerald-500/10 text-emerald-400",
+                      stat.accent === "amber" && "bg-amber-500/10 text-amber-400",
+                    )}>
+                      <stat.icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-600 font-bold mb-1">{stat.label}</p>
+                      <p className="text-4xl font-serif text-white">{stat.value}</p>
                     </div>
                   </div>
                 </Card3D>
-              </FloatingCard3D>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
 
+          {/* Today's Birthdays */}
           {todaysBirthdays.length > 0 && (
             <motion.section
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
+              className="mb-16"
             >
-              <div className="flex items-center gap-3 mb-4">
-                <motion.div
-                  animate={{ scale: [1, 1.1, 1], rotate: [0, 5, -5, 0] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-sky-600 shadow-lg shadow-cyan-500/30"
-                >
-                  <PartyPopper className="h-5 w-5 text-white" />
-                </motion.div>
-                <div>
-                  <h2 className="font-semibold text-lg bg-gradient-to-r from-cyan-600 to-sky-600 bg-clip-text text-transparent">
-                    Today&apos;s Birthdays
-                  </h2>
-                  <p className="text-xs text-muted-foreground">Don&apos;t forget to wish them!</p>
+              <div className="flex items-center justify-between mb-8">
+                <div className="flex items-center gap-4">
+                  <motion.div
+                    animate={{ scale: [1, 1.1, 1], rotate: [0, 5, -5, 0] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                    className="h-14 w-14 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center shadow-lg shadow-rose-500/20"
+                  >
+                    <PartyPopper className="h-7 w-7 text-white" />
+                  </motion.div>
+                  <div>
+                    <h2 className="font-serif text-3xl text-white">
+                      Today&apos;s <span className="text-rose-400 italic">Celebrations</span>
+                    </h2>
+                    <p className="text-zinc-500 text-sm font-light">Don&apos;t forget to wish them!</p>
+                  </div>
                 </div>
               </div>
-              <div className="space-y-3">
+              
+              <div className="grid gap-4 md:grid-cols-2">
                 {todaysBirthdays.map((contact, index) => (
                   <motion.div
                     key={contact.id}
@@ -266,41 +287,49 @@ export default function Dashboard() {
             </motion.section>
           )}
 
+          {/* Upcoming Birthdays */}
           <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
           >
-            <div className="flex items-center gap-3 mb-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 shadow-lg shadow-indigo-500/30">
-                <CalendarDays className="h-5 w-5 text-white" />
+            <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center gap-4">
+                <div className="h-14 w-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                  <CalendarDays className="h-7 w-7 text-indigo-400" />
+                </div>
+                <div>
+                  <h2 className="font-serif text-3xl text-white">
+                    Upcoming <span className="text-indigo-400 italic">Events</span>
+                  </h2>
+                  <p className="text-zinc-500 text-sm font-light">Plan ahead for your loved ones</p>
+                </div>
               </div>
-              <div>
-                <h2 className="font-semibold text-lg bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent">
-                  Upcoming Birthdays
-                </h2>
-                <p className="text-xs text-muted-foreground">Plan ahead for your loved ones</p>
+              
+              <div className="hidden md:flex items-center gap-2 text-indigo-400 text-xs font-mono uppercase tracking-widest cursor-pointer group" onClick={() => router.push("/calendar")}>
+                <span>View Calendar</span>
+                <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
+            
             {upcomingBirthdays.length === 0 ? (
-              <Card3D className="border-dashed border-2" tiltAmount={5}>
-                <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <motion.div
-                    animate={{ y: [0, -10, 0] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 mb-4"
-                  >
-                    <Users className="h-8 w-8 text-indigo-500" />
-                  </motion.div>
-                  <h3 className="font-semibold text-lg mb-1">No contacts yet</h3>
-                  <p className="text-muted-foreground text-sm mb-5 max-w-xs">
+              <Card3D className="border border-dashed border-zinc-800 bg-zinc-900/20 rounded-[40px]" tiltAmount={5}>
+                <div className="flex flex-col items-center justify-center py-20 text-center px-6">
+                  <div className="relative mb-6">
+                    <div className="h-24 w-24 rounded-full border border-dashed border-zinc-700 flex items-center justify-center">
+                      <Users className="h-10 w-10 text-zinc-700" />
+                    </div>
+                    <div className="absolute inset-0 bg-indigo-500/5 blur-3xl rounded-full" />
+                  </div>
+                  <h3 className="font-serif text-2xl text-zinc-400 mb-2">No contacts yet</h3>
+                  <p className="text-zinc-600 font-light mb-8 max-w-xs">
                     Add friends and family to never miss their birthdays
                   </p>
                   <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                     <Button 
                       onClick={() => setShowAddDialog(true)} 
                       size="lg" 
-                      className="gap-2 rounded-full px-8 bg-gradient-to-r from-indigo-500 to-cyan-500 shadow-lg shadow-indigo-500/30 hover:shadow-xl"
+                      className="gap-2 rounded-full px-8 h-14 bg-white text-black hover:bg-zinc-200 shadow-lg"
                     >
                       <Plus className="h-4 w-4" />
                       Add Contact
@@ -309,7 +338,7 @@ export default function Dashboard() {
                 </div>
               </Card3D>
             ) : (
-              <div className="space-y-3">
+              <div className="grid gap-4 md:grid-cols-2">
                 {upcomingBirthdays.slice(0, 6).map((contact, index) => (
                   <motion.div
                     key={contact.id}

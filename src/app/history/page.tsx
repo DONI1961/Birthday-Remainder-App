@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { Navigation } from "@/components/navigation";
+import { ImmersiveBackground } from "@/components/immersive-background";
+import { Card3D } from "@/components/card-3d";
 import { MessageLog } from "@/lib/types";
 import { getMessageLogs } from "@/lib/storage";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
   Select,
@@ -13,9 +14,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { CheckCircle, XCircle, Clock, History } from "lucide-react";
+import { CheckCircle, XCircle, Clock, History, MessageCircle } from "lucide-react";
 import { format } from "date-fns";
 import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 export default function HistoryPage() {
   const [logs, setLogs] = useState<MessageLog[]>([]);
@@ -31,80 +33,128 @@ export default function HistoryPage() {
   const getStatusIcon = (status: MessageLog["status"]) => {
     switch (status) {
       case "sent":
-        return <CheckCircle className="h-4 w-4 text-green-500" />;
+        return <CheckCircle className="h-4 w-4 text-emerald-400" />;
       case "failed":
-        return <XCircle className="h-4 w-4 text-destructive" />;
+        return <XCircle className="h-4 w-4 text-rose-400" />;
       case "pending":
-        return <Clock className="h-4 w-4 text-yellow-500" />;
+        return <Clock className="h-4 w-4 text-amber-400" />;
     }
   };
 
   const getStatusBadge = (status: MessageLog["status"]) => {
-    const variants: Record<string, "default" | "destructive" | "secondary"> = {
-      sent: "default",
-      failed: "destructive",
-      pending: "secondary",
+    const styles: Record<string, string> = {
+      sent: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+      failed: "bg-rose-500/10 text-rose-400 border-rose-500/20",
+      pending: "bg-amber-500/10 text-amber-400 border-amber-500/20",
     };
     return (
-      <Badge variant={variants[status]} className="capitalize text-[10px] px-1.5 py-0 h-5">
+      <Badge className={cn("capitalize text-[10px] px-2.5 py-0.5 h-auto font-medium", styles[status])}>
         {status}
       </Badge>
     );
   };
 
+  const sentCount = logs.filter(l => l.status === "sent").length;
+  const failedCount = logs.filter(l => l.status === "failed").length;
+
   return (
-    <div className="flex min-h-[100dvh] flex-col md:flex-row">
+    <div className="flex min-h-[100dvh] flex-col md:flex-row bg-[#02040a]">
+      <ImmersiveBackground />
       <Navigation />
-      <main className="flex-1 pb-28 md:pb-0 overflow-y-auto">
-        <div className="mx-auto max-w-6xl px-4 py-6 space-y-4">
+      
+      <main className="flex-1 pb-32 md:pb-12 overflow-y-auto selection:bg-indigo-500/30">
+        <div className="mx-auto max-w-[1400px] px-6 py-12 md:px-12 lg:py-20">
+          
+          {/* Premium Header */}
+          <header className="mb-12 space-y-4">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="flex items-center gap-3 text-indigo-400 font-mono text-xs uppercase tracking-[0.3em]"
+            >
+              <div className="h-[1px] w-12 bg-indigo-500/50" />
+              <span>Message Archive</span>
+            </motion.div>
+            
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="space-y-4"
+              >
+                <h1 className="font-serif text-5xl md:text-7xl font-light tracking-tight text-white leading-[0.9]">
+                  Message<br />
+                  <span className="italic font-normal text-indigo-500">History</span>
+                </h1>
+                <p className="text-zinc-500 text-lg font-light max-w-md leading-relaxed">
+                  <span className="text-white font-normal">{logs.length}</span> messages in your archive
+                </p>
+              </motion.div>
+
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.3 }}
+                className="flex items-center gap-12"
+              >
+                <div className="space-y-1">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Delivered</p>
+                  <p className="text-4xl font-serif text-emerald-400">{sentCount}</p>
+                </div>
+                <div className="h-12 w-[1px] bg-zinc-800" />
+                <div className="space-y-1">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Failed</p>
+                  <p className="text-4xl font-serif text-rose-400">{failedCount}</p>
+                </div>
+              </motion.div>
+            </div>
+          </header>
+
+          {/* Filter */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex items-center justify-between"
+            transition={{ delay: 0.15 }}
+            className="mb-10"
           >
-              <div>
-                <h1 className="font-serif text-2xl font-bold tracking-tight">
-                  <span className="bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text text-transparent">
-                    History
-                  </span>
-                </h1>
-                <p className="text-muted-foreground text-sm mt-0.5">
-                  {logs.length} messages
-                </p>
-              </div>
             <Select value={filter} onValueChange={setFilter}>
-              <SelectTrigger className="w-28 h-10 rounded-xl">
+              <SelectTrigger className="w-40 h-12 rounded-full bg-zinc-900/50 border-white/5 focus:ring-indigo-500/50 text-white">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All</SelectItem>
-                <SelectItem value="sent">Sent</SelectItem>
-                <SelectItem value="failed">Failed</SelectItem>
-                <SelectItem value="pending">Pending</SelectItem>
+              <SelectContent className="rounded-2xl border-white/10 bg-zinc-900/95 backdrop-blur-xl">
+                <SelectItem value="all" className="rounded-xl text-zinc-300 focus:bg-white/5 focus:text-white">All Messages</SelectItem>
+                <SelectItem value="sent" className="rounded-xl text-zinc-300 focus:bg-white/5 focus:text-white">Sent</SelectItem>
+                <SelectItem value="failed" className="rounded-xl text-zinc-300 focus:bg-white/5 focus:text-white">Failed</SelectItem>
+                <SelectItem value="pending" className="rounded-xl text-zinc-300 focus:bg-white/5 focus:text-white">Pending</SelectItem>
               </SelectContent>
             </Select>
           </motion.div>
 
+          {/* Messages List */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="space-y-2"
+            transition={{ delay: 0.2 }}
+            className="space-y-4"
           >
             {filteredLogs.length === 0 ? (
-              <Card className="border-dashed">
-                <CardContent className="flex flex-col items-center justify-center py-10 text-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-muted mb-3">
-                    <History className="h-7 w-7 text-muted-foreground" />
+              <Card3D className="border border-dashed border-zinc-800 bg-zinc-900/20 rounded-[40px]" tiltAmount={5}>
+                <div className="flex flex-col items-center justify-center py-20 text-center px-6">
+                  <div className="relative mb-6">
+                    <div className="h-24 w-24 rounded-full border border-dashed border-zinc-700 flex items-center justify-center">
+                      <History className="h-10 w-10 text-zinc-700" />
+                    </div>
+                    <div className="absolute inset-0 bg-indigo-500/5 blur-3xl rounded-full" />
                   </div>
-                  <h3 className="font-semibold mb-1">No messages yet</h3>
-                  <p className="text-muted-foreground text-sm max-w-xs">
+                  <h3 className="font-serif text-2xl text-zinc-400 mb-2">No messages yet</h3>
+                  <p className="text-zinc-600 font-light max-w-xs">
                     {filter === "all"
                       ? "Your sent birthday messages will appear here"
                       : `No ${filter} messages found`}
                   </p>
-                </CardContent>
-              </Card>
+                </div>
+              </Card3D>
             ) : (
               filteredLogs.map((log, index) => (
                 <motion.div
@@ -113,46 +163,51 @@ export default function HistoryPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.03 }}
                 >
-                  <Card className="active:scale-[0.99] transition-transform">
-                    <CardContent className="p-3">
-                      <div className="flex items-start gap-3">
-                        {log.imageUsed && (
-                          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl">
-                            <img
-                              src={log.imageUsed}
-                              alt=""
-                              className="h-full w-full object-cover"
-                            />
-                          </div>
-                        )}
-                        {!log.imageUsed && (
-                          <div className="h-12 w-12 shrink-0 flex items-center justify-center rounded-xl bg-muted">
-                            {getStatusIcon(log.status)}
-                          </div>
-                        )}
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-0.5">
-                            <h3 className="font-semibold text-sm truncate">{log.contactName}</h3>
-                            {getStatusBadge(log.status)}
-                          </div>
-                          <p className="text-xs text-muted-foreground mb-2">
-                            {format(
-                              new Date(log.sentAt),
-                              "MMM d, yyyy 'at' h:mm a"
-                            )}
-                          </p>
-                          <p className="text-xs text-muted-foreground line-clamp-2 bg-muted/50 rounded-lg p-2">
+                  <div className={cn(
+                    "p-5 rounded-[28px] border border-white/5 bg-zinc-900/40 backdrop-blur-xl",
+                    "hover:border-white/10 hover:bg-zinc-900/60 transition-all duration-300"
+                  )}>
+                    <div className="flex items-start gap-4">
+                      {log.imageUsed ? (
+                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl ring-2 ring-white/10">
+                          <img
+                            src={log.imageUsed}
+                            alt=""
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div className="h-14 w-14 shrink-0 flex items-center justify-center rounded-2xl bg-zinc-800/50 border border-white/5">
+                          {getStatusIcon(log.status)}
+                        </div>
+                      )}
+                      
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-3 mb-2">
+                          <h3 className="font-medium text-white text-base truncate">{log.contactName}</h3>
+                          {getStatusBadge(log.status)}
+                        </div>
+                        <p className="text-xs text-zinc-500 mb-3 flex items-center gap-1.5">
+                          <MessageCircle className="h-3 w-3" />
+                          {format(
+                            new Date(log.sentAt),
+                            "MMM d, yyyy 'at' h:mm a"
+                          )}
+                        </p>
+                        <div className="p-4 rounded-2xl bg-zinc-800/30 border border-white/5">
+                          <p className="text-sm text-zinc-400 line-clamp-2 leading-relaxed">
                             {log.messagePreview}
                           </p>
-                          {log.errorMessage && (
-                            <p className="text-xs text-destructive mt-1">
-                              {log.errorMessage}
-                            </p>
-                          )}
                         </div>
+                        {log.errorMessage && (
+                          <p className="text-xs text-rose-400 mt-3 flex items-center gap-1.5">
+                            <XCircle className="h-3 w-3" />
+                            {log.errorMessage}
+                          </p>
+                        )}
                       </div>
-                    </CardContent>
-                  </Card>
+                    </div>
+                  </div>
                 </motion.div>
               ))
             )}
