@@ -42,6 +42,7 @@ interface AddContactDialogProps {
   onOpenChange: (open: boolean) => void;
   onSave: (contact: Contact) => void;
   editContact?: Contact | null;
+  prefillData?: Partial<Contact> | null;
 }
 
 const relationships: { value: Relationship; label: string }[] = [
@@ -86,6 +87,7 @@ export function AddContactDialog({
   onOpenChange,
   onSave,
   editContact,
+  prefillData,
 }: AddContactDialogProps) {
   const [showGallery, setShowGallery] = useState(false);
   const [formData, setFormData] = useState<Partial<Contact>>(defaultFormData);
@@ -95,12 +97,14 @@ export function AddContactDialog({
     if (open) {
       if (editContact) {
         setFormData(editContact);
+      } else if (prefillData) {
+        setFormData({ ...defaultFormData, ...prefillData });
       } else {
         setFormData(defaultFormData);
       }
       setShowGallery(false);
     }
-  }, [open, editContact]);
+  }, [open, editContact, prefillData]);
 
   const handleSubmit = () => {
     if (!formData.name || !formData.whatsappNumber) {

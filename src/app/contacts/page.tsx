@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Navigation } from "@/components/navigation";
 import { AddContactDialog } from "@/components/add-contact-dialog";
 import { MessagePreviewDialog } from "@/components/message-preview-dialog";
+import { ContactPicker } from "@/components/contact-picker";
 import { ImmersiveBackground } from "@/components/immersive-background";
 import { Card3D } from "@/components/card-3d";
 import { Contact } from "@/lib/types";
@@ -45,6 +46,7 @@ import {
   Send,
   Calendar,
   Sparkles,
+  BookUser,
 } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -75,10 +77,12 @@ export default function ContactsPage() {
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [showAddDialog, setShowAddDialog] = useState(false);
+  const [showContactPicker, setShowContactPicker] = useState(false);
   const [editingContact, setEditingContact] = useState<Contact | null>(null);
   const [previewContact, setPreviewContact] = useState<Contact | null>(null);
   const [showPreview, setShowPreview] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [prefillData, setPrefillData] = useState<Partial<Contact> | null>(null);
 
   const loadContacts = () => {
     setContacts(getContacts());
@@ -118,6 +122,11 @@ export default function ContactsPage() {
   const handleToggleAutoSend = (contact: Contact, enabled: boolean) => {
     updateContact({ ...contact, autoSendEnabled: enabled });
     loadContacts();
+  };
+
+  const handleImportSelect = (contactData: Partial<Contact>) => {
+    setPrefillData(contactData);
+    setShowAddDialog(true);
   };
 
   const handleSend = (contact: Contact, message: string) => {
@@ -171,21 +180,31 @@ export default function ContactsPage() {
                 </p>
               </motion.div>
 
-              <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3 }}
-              >
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Button 
-                    onClick={() => setShowAddDialog(true)} 
-                    size="icon"
-                    className="h-14 w-14 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)]"
-                  >
-                    <Plus className="h-6 w-6" />
-                  </Button>
+<motion.div 
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.3 }}
+                  className="flex items-center gap-3"
+                >
+                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                    <Button 
+                      onClick={() => setShowContactPicker(true)} 
+                      className="h-14 gap-2 rounded-full bg-indigo-600 text-white px-6 shadow-[0_0_40px_rgba(99,102,241,0.3)] hover:bg-indigo-700 hover:shadow-[0_0_60px_rgba(99,102,241,0.4)]"
+                    >
+                      <BookUser className="h-5 w-5" />
+                      <span className="hidden sm:inline">Import</span>
+                    </Button>
+                  </motion.div>
+                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                    <Button 
+                      onClick={() => setShowAddDialog(true)} 
+                      size="icon"
+                      className="h-14 w-14 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)]"
+                    >
+                      <Plus className="h-6 w-6" />
+                    </Button>
+                  </motion.div>
                 </motion.div>
-              </motion.div>
             </div>
           </header>
 
@@ -372,15 +391,26 @@ export default function ContactsPage() {
         </div>
       </main>
 
-      <AddContactDialog
-        open={showAddDialog}
-        onOpenChange={(open) => {
-          setShowAddDialog(open);
-          if (!open) setEditingContact(null);
-        }}
-        onSave={handleSaveContact}
-        editContact={editingContact}
-      />
+<ContactPicker
+          open={showContactPicker}
+          onOpenChange={setShowContactPicker}
+          onSelectContact={handleImportSelect}
+          existingNumbers={contacts.map((c) => c.whatsappNumber)}
+        />
+
+        <AddContactDialog
+          open={showAddDialog}
+          onOpenChange={(open) => {
+            setShowAddDialog(open);
+            if (!open) {
+              setEditingContact(null);
+              setPrefillData(null);
+            }
+          }}
+          onSave={handleSaveContact}
+          editContact={editingContact}
+          prefillData={prefillData}
+        />
 
       <MessagePreviewDialog
         contact={previewContact}
