@@ -1,12 +1,25 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 export function ImmersiveBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  const [particles, setParticles] = useState<{ left: string; top: string; z: string; duration: number; delay: number }[]>([]);
 
   useEffect(() => {
+    setMounted(true);
+    // Generate random particles only on client to avoid hydration mismatch
+    const newParticles = Array.from({ length: 20 }).map(() => ({
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+      z: `${-50 - Math.random() * 100}px`,
+      duration: 3 + Math.random() * 4,
+      delay: Math.random() * 2,
+    }));
+    setParticles(newParticles);
+
     const handleMouseMove = (e: MouseEvent) => {
       if (!containerRef.current) return;
       const { clientX, clientY } = e;
@@ -19,6 +32,8 @@ export function ImmersiveBackground() {
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
+
+  if (!mounted) return <div className="fixed inset-0 -z-10 bg-slate-950" />;
 
   return (
     <div
@@ -33,12 +48,12 @@ export function ImmersiveBackground() {
           transformStyle: "preserve-3d",
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-rose-50 via-amber-50/50 to-violet-50 dark:from-slate-950 dark:via-rose-950/20 dark:to-slate-950" />
+        <div className="absolute inset-0 bg-gradient-to-br from-cyan-50 via-sky-50/50 to-indigo-50 dark:from-slate-950 dark:via-cyan-950/20 dark:to-slate-950" />
         
         <motion.div
           className="absolute top-1/4 -left-20 w-96 h-96 rounded-full opacity-30 blur-3xl"
           style={{
-            background: "radial-gradient(circle, rgba(251,113,133,0.6) 0%, rgba(251,113,133,0) 70%)",
+            background: "radial-gradient(circle, rgba(6,182,212,0.6) 0%, rgba(6,182,212,0) 70%)",
             transform: "translateZ(-100px)",
           }}
           animate={{
@@ -56,7 +71,7 @@ export function ImmersiveBackground() {
         <motion.div
           className="absolute top-1/2 right-0 w-80 h-80 rounded-full opacity-25 blur-3xl"
           style={{
-            background: "radial-gradient(circle, rgba(167,139,250,0.6) 0%, rgba(167,139,250,0) 70%)",
+            background: "radial-gradient(circle, rgba(99,102,241,0.6) 0%, rgba(99,102,241,0) 70%)",
             transform: "translateZ(-50px)",
           }}
           animate={{
@@ -74,7 +89,7 @@ export function ImmersiveBackground() {
         <motion.div
           className="absolute bottom-1/4 left-1/3 w-72 h-72 rounded-full opacity-20 blur-3xl"
           style={{
-            background: "radial-gradient(circle, rgba(251,191,36,0.5) 0%, rgba(251,191,36,0) 70%)",
+            background: "radial-gradient(circle, rgba(16,185,129,0.5) 0%, rgba(16,185,129,0) 70%)",
             transform: "translateZ(-150px)",
           }}
           animate={{
@@ -89,23 +104,23 @@ export function ImmersiveBackground() {
           }}
         />
 
-        {Array.from({ length: 20 }).map((_, i) => (
+        {particles.map((p, i) => (
           <motion.div
             key={i}
             className="absolute w-2 h-2 rounded-full bg-primary/20"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              transform: `translateZ(${-50 - Math.random() * 100}px)`,
+              left: p.left,
+              top: p.top,
+              transform: `translateZ(${p.z})`,
             }}
             animate={{
               y: [0, -30, 0],
               opacity: [0.2, 0.5, 0.2],
             }}
             transition={{
-              duration: 3 + Math.random() * 4,
+              duration: p.duration,
               repeat: Infinity,
-              delay: Math.random() * 2,
+              delay: p.delay,
               ease: "easeInOut",
             }}
           />

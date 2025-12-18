@@ -102,33 +102,33 @@ export default function Dashboard() {
       icon: Cake,
       label: "Today",
       value: todaysBirthdays.length,
-      gradient: "from-rose-500 to-pink-600",
-      bgGradient: "from-rose-500/20 to-pink-500/10",
-      shadow: "shadow-rose-500/20",
+      gradient: "from-cyan-500 to-sky-600",
+      bgGradient: "from-cyan-500/20 to-sky-500/10",
+      shadow: "shadow-cyan-500/20",
     },
     {
       icon: CalendarDays,
       label: "This Month",
       value: upcomingBirthdays.filter(c => getDaysUntil(c) <= 30).length,
-      gradient: "from-violet-500 to-purple-600",
-      bgGradient: "from-violet-500/20 to-purple-500/10",
-      shadow: "shadow-violet-500/20",
+      gradient: "from-indigo-500 to-blue-600",
+      bgGradient: "from-indigo-500/20 to-blue-500/10",
+      shadow: "shadow-indigo-500/20",
     },
     {
       icon: Users,
       label: "Contacts",
       value: contacts.length,
-      gradient: "from-amber-500 to-orange-600",
-      bgGradient: "from-amber-500/20 to-orange-500/10",
-      shadow: "shadow-amber-500/20",
+      gradient: "from-emerald-500 to-teal-600",
+      bgGradient: "from-emerald-500/20 to-teal-500/10",
+      shadow: "shadow-emerald-500/20",
     },
     {
       icon: Sparkles,
       label: "Auto-Send",
       value: contacts.filter((c) => c.autoSendEnabled).length,
-      gradient: "from-emerald-500 to-teal-600",
-      bgGradient: "from-emerald-500/20 to-teal-500/10",
-      shadow: "shadow-emerald-500/20",
+      gradient: "from-sky-500 to-indigo-600",
+      bgGradient: "from-sky-500/20 to-indigo-500/10",
+      shadow: "shadow-sky-500/20",
     },
   ];
 
@@ -145,7 +145,7 @@ export default function Dashboard() {
           >
             <div>
               <h1 className="font-serif text-3xl font-bold tracking-tight">
-                <span className="bg-gradient-to-r from-rose-600 via-violet-600 to-amber-600 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-cyan-600 via-indigo-600 to-emerald-600 bg-clip-text text-transparent">
                   Birthday Wishes
                 </span>
               </h1>
@@ -157,7 +157,7 @@ export default function Dashboard() {
               <Button 
                 onClick={() => setShowAddDialog(true)} 
                 size="icon"
-                className="h-12 w-12 rounded-full bg-gradient-to-r from-rose-500 to-violet-600 shadow-xl shadow-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/40 transition-all duration-300"
+                className="h-12 w-12 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 shadow-xl shadow-indigo-500/30 hover:shadow-2xl hover:shadow-indigo-500/40 transition-all duration-300"
               >
                 <Plus className="h-5 w-5" />
               </Button>
@@ -196,12 +196,12 @@ export default function Dashboard() {
                 <motion.div
                   animate={{ scale: [1, 1.1, 1], rotate: [0, 5, -5, 0] }}
                   transition={{ duration: 2, repeat: Infinity }}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 shadow-lg shadow-rose-500/30"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-sky-600 shadow-lg shadow-cyan-500/30"
                 >
                   <PartyPopper className="h-5 w-5 text-white" />
                 </motion.div>
                 <div>
-                  <h2 className="font-semibold text-lg bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">
+                  <h2 className="font-semibold text-lg bg-gradient-to-r from-cyan-600 to-sky-600 bg-clip-text text-transparent">
                     Today&apos;s Birthdays
                   </h2>
                   <p className="text-xs text-muted-foreground">Don&apos;t forget to wish them!</p>
@@ -234,11 +234,11 @@ export default function Dashboard() {
             transition={{ delay: 0.35 }}
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 shadow-lg shadow-violet-500/30">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 shadow-lg shadow-indigo-500/30">
                 <CalendarDays className="h-5 w-5 text-white" />
               </div>
               <div>
-                <h2 className="font-semibold text-lg bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">
+                <h2 className="font-semibold text-lg bg-gradient-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent">
                   Upcoming Birthdays
                 </h2>
                 <p className="text-xs text-muted-foreground">Plan ahead for your loved ones</p>
@@ -250,9 +250,9 @@ export default function Dashboard() {
                   <motion.div
                     animate={{ y: [0, -10, 0] }}
                     transition={{ duration: 2, repeat: Infinity }}
-                    className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500/20 to-rose-500/20 mb-4"
+                    className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 mb-4"
                   >
-                    <Users className="h-8 w-8 text-violet-500" />
+                    <Users className="h-8 w-8 text-indigo-500" />
                   </motion.div>
                   <h3 className="font-semibold text-lg mb-1">No contacts yet</h3>
                   <p className="text-muted-foreground text-sm mb-5 max-w-xs">
@@ -262,7 +262,7 @@ export default function Dashboard() {
                     <Button 
                       onClick={() => setShowAddDialog(true)} 
                       size="lg" 
-                      className="gap-2 rounded-full px-8 bg-gradient-to-r from-violet-500 to-rose-500 shadow-lg shadow-violet-500/30 hover:shadow-xl"
+                      className="gap-2 rounded-full px-8 bg-gradient-to-r from-indigo-500 to-cyan-500 shadow-lg shadow-indigo-500/30 hover:shadow-xl"
                     >
                       <Plus className="h-4 w-4" />
                       Add Contact

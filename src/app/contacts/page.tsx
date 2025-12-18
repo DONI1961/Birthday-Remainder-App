@@ -145,33 +145,37 @@ export default function ContactsPage() {
           >
             <div>
               <h1 className="font-serif text-2xl font-bold tracking-tight">
-                Contacts
+                <span className="bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text text-transparent">
+                  Contacts
+                </span>
               </h1>
               <p className="text-muted-foreground text-sm mt-0.5">
                 {contacts.length} people
               </p>
             </div>
-            <Button 
-              onClick={() => setShowAddDialog(true)} 
-              size="icon"
-              className="h-11 w-11 rounded-full shadow-lg shadow-primary/30"
-            >
-              <Plus className="h-5 w-5" />
-            </Button>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Button 
+                onClick={() => setShowAddDialog(true)} 
+                size="icon"
+                className="h-11 w-11 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 shadow-lg shadow-indigo-500/30"
+              >
+                <Plus className="h-5 w-5" />
+              </Button>
+            </motion.div>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="relative"
+            className="relative group"
           >
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground group-focus-within:text-cyan-500 transition-colors" />
             <Input
               placeholder="Search by name or number..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 h-12 rounded-xl bg-card"
+              className="pl-10 h-12 rounded-xl bg-card border-cyan-100/50 focus:border-cyan-500 focus:ring-cyan-500/20"
             />
           </motion.div>
 
@@ -179,11 +183,14 @@ export default function ContactsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
-            className="space-y-2"
+            className="space-y-3"
           >
             {filteredContacts.length === 0 ? (
-              <Card className="border-dashed">
+              <Card className="border-dashed border-cyan-200/50 bg-cyan-50/5 dark:bg-cyan-950/5">
                 <CardContent className="flex flex-col items-center justify-center py-10 text-center">
+                  <div className="h-12 w-12 rounded-full bg-cyan-100/50 dark:bg-cyan-950/50 flex items-center justify-center mb-4 text-cyan-500">
+                    <Users className="h-6 w-6" />
+                  </div>
                   <p className="text-muted-foreground text-sm">
                     {searchQuery
                       ? "No contacts match your search"
@@ -192,7 +199,7 @@ export default function ContactsPage() {
                   {!searchQuery && (
                     <Button 
                       onClick={() => setShowAddDialog(true)} 
-                      className="mt-4 gap-2 rounded-full"
+                      className="mt-4 gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 shadow-lg shadow-indigo-500/20"
                     >
                       <Plus className="h-4 w-4" />
                       Add Contact
@@ -214,11 +221,11 @@ export default function ContactsPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.03 }}
                   >
-                    <Card className="active:scale-[0.99] transition-transform">
+                    <Card className="active:scale-[0.99] transition-all hover:shadow-md border-cyan-100/50 dark:border-cyan-900/50">
                       <CardContent className="p-3">
                         <div className="flex items-center gap-3">
                           <div 
-                            className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl cursor-pointer"
+                            className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl cursor-pointer shadow-sm"
                             onClick={() => {
                               setPreviewContact(contact);
                               setShowPreview(true);
@@ -231,8 +238,8 @@ export default function ContactsPage() {
                                 className="h-full w-full object-cover"
                               />
                             ) : (
-                              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/20 to-accent">
-                                <span className="font-serif text-lg font-bold text-primary/60">
+                              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-cyan-400 to-indigo-500">
+                                <span className="font-serif text-lg font-bold text-white">
                                   {contact.name.charAt(0)}
                                 </span>
                               </div>
@@ -254,7 +261,7 @@ export default function ContactsPage() {
                               </span>
                             </div>
                             <div className="flex items-center gap-2 mt-0.5">
-                              <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-5">
+                              <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-5 bg-indigo-50/50 dark:bg-indigo-950/50 border-indigo-100 dark:border-indigo-900">
                                 {relationshipLabels[contact.relationship]}
                               </Badge>
                               <span className="flex items-center gap-1 text-xs text-muted-foreground">
@@ -263,21 +270,21 @@ export default function ContactsPage() {
                               </span>
                             </div>
                           </div>
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <div className="flex items-center gap-1.5">
-                              <Sparkles className="h-3 w-3 text-muted-foreground" />
+                          <div className="flex items-center gap-1 shrink-0">
+                            <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-900/50">
+                              <Sparkles className="h-3 w-3 text-indigo-500" />
                               <Switch
                                 checked={contact.autoSendEnabled}
                                 onCheckedChange={(checked) =>
                                   handleToggleAutoSend(contact, checked)
                                 }
-                                className="scale-75"
+                                className="scale-75 data-[state=checked]:bg-indigo-500"
                               />
                             </div>
                             <Button
                               size="icon"
                               variant="ghost"
-                              className="h-9 w-9 rounded-lg"
+                              className="h-9 w-9 rounded-lg hover:bg-cyan-50 dark:hover:bg-cyan-950 text-cyan-600 dark:text-cyan-400"
                               onClick={() => {
                                 setPreviewContact(contact);
                                 setShowPreview(true);
@@ -291,18 +298,19 @@ export default function ContactsPage() {
                                   <MoreVertical className="h-4 w-4" />
                                 </Button>
                               </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end">
+                              <DropdownMenuContent align="end" className="rounded-xl border-cyan-100">
                                 <DropdownMenuItem
+                                  className="rounded-lg"
                                   onClick={() => {
                                     setEditingContact(contact);
                                     setShowAddDialog(true);
                                   }}
                                 >
-                                  <Edit className="h-4 w-4 mr-2" />
+                                  <Edit className="h-4 w-4 mr-2 text-indigo-500" />
                                   Edit
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
-                                  className="text-destructive"
+                                  className="text-destructive rounded-lg"
                                   onClick={() => setDeleteId(contact.id)}
                                 >
                                   <Trash2 className="h-4 w-4 mr-2" />

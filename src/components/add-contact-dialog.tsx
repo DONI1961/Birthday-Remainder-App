@@ -159,7 +159,7 @@ export function AddContactDialog({
             setFormData((prev) => ({ ...prev, name: e.target.value }))
           }
           placeholder="John Doe"
-          className="h-11 rounded-xl border-violet-200/50 focus:border-violet-500 focus:ring-violet-500/20"
+          className="h-11 rounded-xl border-cyan-200/50 focus:border-cyan-500 focus:ring-cyan-500/20"
         />
       </motion.div>
       
@@ -180,7 +180,7 @@ export function AddContactDialog({
             }))
           }
           placeholder="+1234567890"
-          className="h-11 rounded-xl border-violet-200/50 focus:border-violet-500 focus:ring-violet-500/20"
+          className="h-11 rounded-xl border-cyan-200/50 focus:border-cyan-500 focus:ring-cyan-500/20"
           type="tel"
         />
       </motion.div>
@@ -315,7 +315,7 @@ export function AddContactDialog({
             setFormData((prev) => ({ ...prev, customMessage: e.target.value }))
           }
           placeholder="Enter a custom birthday wish..."
-          className="min-h-[80px] rounded-xl resize-none border-violet-200/50 focus:border-violet-500 focus:ring-violet-500/20 text-sm"
+          className="min-h-[80px] rounded-xl resize-none border-cyan-200/50 focus:border-cyan-500 focus:ring-cyan-500/20 text-sm"
         />
         <p className="text-[10px] text-muted-foreground">
           Leave empty to use AI-generated messages
@@ -354,20 +354,20 @@ export function AddContactDialog({
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setShowGallery(!showGallery)}
-            className="flex h-16 w-16 items-center justify-center rounded-xl border-2 border-dashed border-violet-300/50 hover:border-violet-500/50 hover:bg-violet-50/50 transition-colors"
+            className="flex h-16 w-16 items-center justify-center rounded-xl border-2 border-dashed border-cyan-300/50 hover:border-cyan-500/50 hover:bg-cyan-50/50 transition-colors"
           >
-            <Plus className="h-5 w-5 text-violet-500" />
+            <Plus className="h-5 w-5 text-cyan-500" />
           </motion.button>
         </div>
         {showGallery && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
-            className="rounded-xl border bg-gradient-to-br from-violet-50/50 to-rose-50/50 dark:from-violet-950/20 dark:to-rose-950/20 p-3 space-y-3 mt-2"
+            className="rounded-xl border bg-gradient-to-br from-cyan-50/50 to-indigo-50/50 dark:from-cyan-950/20 dark:to-indigo-950/20 p-3 space-y-3 mt-2"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium flex items-center gap-2">
-                <ImageIcon className="h-4 w-4 text-violet-500" />
+                <ImageIcon className="h-4 w-4 text-cyan-500" />
                 Select from Gallery
               </span>
               <Button
@@ -386,7 +386,7 @@ export function AddContactDialog({
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => addPhoto(card.url)}
-                  className="aspect-square overflow-hidden rounded-lg ring-offset-2 hover:ring-2 hover:ring-violet-500 transition-all"
+                  className="aspect-square overflow-hidden rounded-lg ring-offset-2 hover:ring-2 hover:ring-cyan-500 transition-all"
                 >
                   <img
                     src={card.url}
@@ -404,7 +404,7 @@ export function AddContactDialog({
               />
               <Button
                 size="sm"
-                className="h-10 rounded-xl px-4 bg-gradient-to-r from-violet-500 to-rose-500"
+                className="h-10 rounded-xl px-4 bg-gradient-to-r from-cyan-500 to-indigo-600"
                 onClick={() => {
                   const input = document.getElementById(
                     "customUrl"
@@ -426,10 +426,10 @@ export function AddContactDialog({
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.35 }}
-        className="flex items-center justify-between rounded-xl bg-gradient-to-r from-violet-500/10 to-rose-500/10 p-4"
+        className="flex items-center justify-between rounded-xl bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 p-4"
       >
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-rose-500 shadow-lg">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-indigo-600 shadow-lg">
             <Sparkles className="h-4 w-4 text-white" />
           </div>
           <div className="space-y-0.5">
@@ -444,7 +444,7 @@ export function AddContactDialog({
           onCheckedChange={(checked) =>
             setFormData((prev) => ({ ...prev, autoSendEnabled: checked }))
           }
-          className="data-[state=checked]:bg-gradient-to-r data-[state=checked]:from-violet-500 data-[state=checked]:to-rose-500"
+          className="data-[state=checked]:bg-gradient-to-r data-[state=checked]:from-cyan-500 data-[state=checked]:to-indigo-600"
         />
       </motion.div>
 
