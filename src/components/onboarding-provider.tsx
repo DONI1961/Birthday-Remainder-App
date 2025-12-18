@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { LoadingScreen } from "@/components/loading-screen";
 
 export function OnboardingProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -21,11 +22,7 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
     }, [pathname, router]);
 
   if (!isChecked && pathname !== "/welcome") {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950">
-        <div className="h-8 w-8 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   return <>{children}</>;
