@@ -183,6 +183,7 @@ export default function Dashboard() {
                   variant="ghost"
                   size="icon"
                   className="h-12 w-12 rounded-full text-zinc-500 hover:text-white hover:bg-white/5 transition-colors"
+                  title="Onboarding"
                 >
                   <HelpCircle className="h-5 w-5" />
                 </Button>
