@@ -209,19 +209,20 @@ export default function CalendarPage() {
                       onSelect={setDate}
                       month={currentMonth}
                       onMonthChange={setCurrentMonth}
-                      className="w-full"
+                      className="w-full [--cell-size:100%]"
                       classNames={{
+                        root: "w-full",
                         months: "w-full",
-                        month: "w-full space-y-6 md:space-y-12",
-                        caption: "hidden", // We use our custom header
+                        month: "w-full space-y-4 md:space-y-12",
+                        caption: "hidden",
                         nav: "hidden",
                         table: "w-full border-collapse",
-                        head_row: "flex w-full mb-4 md:mb-8",
-                        head_cell: "text-zinc-600 flex-1 font-mono text-[9px] md:text-sm uppercase tracking-[0.2em] text-center",
-                        row: "flex w-full mt-2 md:mt-4",
+                        head_row: "flex w-full mb-2 md:mb-8",
+                        head_cell: "text-zinc-600 flex-1 font-mono text-[10px] md:text-sm uppercase tracking-[0.15em] md:tracking-[0.2em] text-center",
+                        row: "flex w-full mt-1 md:mt-4",
                         cell: "relative p-0 text-center flex-1 aspect-square flex items-center justify-center",
                         day: cn(
-                          "h-10 w-10 sm:h-12 sm:w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 p-0 font-light text-sm md:text-xl transition-all rounded-full flex items-center justify-center hover:bg-white/5 hover:text-white"
+                          "w-full h-full p-0 font-light text-sm md:text-xl transition-all rounded-full flex items-center justify-center hover:bg-white/5 hover:text-white aspect-square"
                         ),
                         day_selected: "bg-white text-black font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)] md:shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:bg-white hover:text-black",
                         day_today: "border border-indigo-500/50 text-indigo-400",
