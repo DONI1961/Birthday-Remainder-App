@@ -22,12 +22,24 @@ export default function LoginPage() {
     setLoading(true);
 
     const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
+      email: email.trim(),
+      password: password,
     });
 
     if (error) {
-      toast.error(error.message);
+      console.error("Login error:", error);
+      const errorMessage = error.message.toLowerCase();
+
+      if (errorMessage.includes("confirm")) {
+        toast.error("Please confirm your email address before signing in.", {
+          description: "Check your spam folder for a confirmation email.",
+          duration: 6000,
+        });
+      } else if (errorMessage.includes("invalid") && errorMessage.includes("credentials")) {
+        toast.error("Invalid email or password");
+      } else {
+        toast.error(error.message);
+      }
       setLoading(false);
     } else {
       toast.success("Welcome back!");
@@ -89,6 +101,14 @@ export default function LoginPage() {
                 required
                 className="bg-zinc-950/50 border-white/5 rounded-2xl h-12 focus:ring-indigo-500/20 focus:border-indigo-500/50 transition-all"
               />
+              <div className="flex justify-end pr-1 pt-1">
+                <Link
+                  href="/forgot-password"
+                  className="text-[10px] text-zinc-500 hover:text-indigo-400 transition-colors uppercase tracking-wider font-medium"
+                >
+                  Forgot Password?
+                </Link>
+              </div>
             </div>
 
             <Button
@@ -105,7 +125,7 @@ export default function LoginPage() {
             <p className="text-zinc-500 text-sm font-light">
               Don&apos;t have an account?{" "}
               <Link
-                href="/signup/"
+                href="/signup"
                 className="text-white hover:text-indigo-400 transition-colors font-medium cursor-pointer"
               >
                 Create one

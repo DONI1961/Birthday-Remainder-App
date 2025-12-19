@@ -32,5 +32,11 @@ export function useAuth() {
     router.push("/login");
   };
 
-  return { user, loading, signOut };
+  const resetPassword = async (email: string) => {
+    return await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+  };
+
+  return { user, loading, signOut, resetPassword };
 }

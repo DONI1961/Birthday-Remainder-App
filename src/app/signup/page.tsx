@@ -22,8 +22,8 @@ export default function SignupPage() {
     setLoading(true);
 
     const { error } = await supabase.auth.signUp({
-      email,
-      password,
+      email: email.trim(),
+      password: password,
     });
 
     if (error) {
@@ -101,17 +101,17 @@ export default function SignupPage() {
             </Button>
           </form>
 
-            <div className="mt-8 pt-8 border-t border-white/5 text-center">
-              <p className="text-zinc-500 text-sm font-light">
-                Already have an account?{" "}
-                  <Link
-                    href="/login/"
-                    className="text-white hover:text-emerald-400 transition-colors font-medium cursor-pointer"
-                  >
-                    Sign in
-                  </Link>
-              </p>
-            </div>
+          <div className="mt-8 pt-8 border-t border-white/5 text-center">
+            <p className="text-zinc-500 text-sm font-light">
+              Already have an account?{" "}
+              <Link
+                href="/login"
+                className="text-white hover:text-emerald-400 transition-colors font-medium cursor-pointer"
+              >
+                Sign in
+              </Link>
+            </p>
+          </div>
         </Card3D>
       </motion.div>
     </div>

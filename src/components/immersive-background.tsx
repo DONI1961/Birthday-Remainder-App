@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { SnowfallBackground } from "./snowfall-background";
 
 export function ImmersiveBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -50,12 +51,12 @@ export function ImmersiveBackground() {
       >
         {/* Deep space base */}
         <div className="absolute inset-0 bg-[#02040a]" />
-        
+
         {/* Galactic dust and nebula clouds */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(124,58,237,0.15)_0%,transparent_50%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(219,39,119,0.12)_0%,transparent_50%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(30,58,138,0.2)_0%,transparent_70%)]" />
-        
+
         {/* Purple nebula orb */}
         <motion.div
           className="absolute top-[-10%] left-[-10%] w-[800px] h-[800px] rounded-full opacity-30 blur-[120px]"
@@ -103,13 +104,13 @@ export function ImmersiveBackground() {
               width: i % 10 === 0 ? "2px" : "1px",
               height: i % 10 === 0 ? "2px" : "1px",
               transform: `translateZ(${p.z})`,
-              background: i % 20 === 0 
+              background: i % 20 === 0
                 ? "#fff7ed" // Warm star
-                : i % 15 === 0 
+                : i % 15 === 0
                   ? "#bae6fd" // Blue star
                   : "#ffffff", // White star
-              boxShadow: i % 10 === 0 
-                ? "0 0 8px 1px rgba(255,255,255,0.4)" 
+              boxShadow: i % 10 === 0
+                ? "0 0 8px 1px rgba(255,255,255,0.4)"
                 : "none",
             }}
             animate={{
@@ -130,6 +131,9 @@ export function ImmersiveBackground() {
 
         {/* Final space vignette */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(2,4,10,0.6)_100%)]" />
+
+        {/* Festive overlay */}
+        <SnowfallBackground />
       </div>
     </div>
   );
