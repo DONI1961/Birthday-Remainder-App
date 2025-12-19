@@ -310,13 +310,13 @@ export function AddContactDialog({
       >
         <Label htmlFor="phone" className="text-xs font-medium">WhatsApp Number</Label>
         <div className="flex gap-2">
-          <Select
-            value={selectedCountryCode}
-            onValueChange={setSelectedCountryCode}
-          >
-            <SelectTrigger className="!h-12 flex-1 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
-              <SelectValue />
-            </SelectTrigger>
+            <Select
+              value={selectedCountryCode}
+              onValueChange={setSelectedCountryCode}
+            >
+              <SelectTrigger className="!h-12 w-28 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+                <SelectValue />
+              </SelectTrigger>
             <SelectContent>
               <ScrollArea className="h-64">
                 {countryCodes.map((c) => (
