@@ -6,15 +6,13 @@ import { Navigation } from "@/components/navigation";
 import { Calendar } from "@/components/ui/calendar";
 import { ContactCard } from "@/components/contact-card";
 import { MessagePreviewDialog } from "@/components/message-preview-dialog";
-import { ImmersiveBackground } from "@/components/immersive-background";
 import { Contact } from "@/lib/types";
 import { getContacts, updateContact, addMessageLog } from "@/lib/storage";
 import { generateWhatsAppUrl } from "@/lib/whatsapp";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Cake, 
-  Search, 
-  Sparkles,
+import {
+  Cake,
+  Search,
   ChevronLeft,
   ChevronRight,
   ArrowRight,
@@ -52,7 +50,7 @@ export default function CalendarPage() {
   const handleSend = async (contact: Contact, message: string) => {
     const url = generateWhatsAppUrl(contact.whatsappNumber, message);
     window.open(url, "_blank");
-    
+
     await addMessageLog({
       id: crypto.randomUUID(),
       contactId: contact.id,
@@ -62,7 +60,7 @@ export default function CalendarPage() {
       messagePreview: message,
       imageUsed: contact.photos[0],
     });
-    
+
     toast.success(`Opening WhatsApp for ${contact.name}`);
     setShowPreview(false);
   };
@@ -104,13 +102,12 @@ export default function CalendarPage() {
   };
 
   return (
-    <div className="flex min-h-[100dvh] flex-col md:flex-row bg-[#02040a]">
-      <ImmersiveBackground />
+    <div className="flex min-h-[100dvh] flex-col md:flex-row">
       <Navigation />
-      
+
       <main className="flex-1 pb-32 md:pb-12 overflow-y-auto overflow-x-hidden selection:bg-indigo-500/30">
         <div className="mx-auto max-w-5xl px-4 py-8 md:px-12 md:py-12 lg:py-20">
-          
+
           {/* Minimalist Premium Header */}
           <header className="mb-10 md:mb-16 space-y-4">
             <motion.div
@@ -121,7 +118,7 @@ export default function CalendarPage() {
               <div className="h-[1px] w-8 md:w-12 bg-indigo-500/50" />
               <span>Celebration Management</span>
             </motion.div>
-            
+
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 md:gap-10">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -138,7 +135,7 @@ export default function CalendarPage() {
                 </p>
               </motion.div>
 
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
@@ -158,7 +155,7 @@ export default function CalendarPage() {
           </header>
 
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 lg:gap-12 items-start">
-            
+
             {/* Left side: The Calendar Unit */}
             <div className="xl:col-span-4 space-y-8 md:space-y-10">
               <motion.div
@@ -171,11 +168,11 @@ export default function CalendarPage() {
                 <div className="absolute -top-10 -left-10 md:-top-20 md:-left-20 w-48 h-48 md:w-64 md:h-64 bg-indigo-600/20 blur-[80px] md:blur-[120px] rounded-full pointer-events-none" />
                 <div className="absolute -bottom-10 -right-10 md:-bottom-20 md:-right-20 w-48 h-48 md:w-64 md:h-64 bg-rose-600/10 blur-[80px] md:blur-[120px] rounded-full pointer-events-none" />
 
-                <Card3D 
-                  className="rounded-[24px] md:rounded-[32px] border border-white/5 bg-zinc-900/40 backdrop-blur-3xl p-3 sm:p-4 md:p-6 overflow-hidden shadow-2xl" 
+                <Card3D
+                  className="rounded-[24px] md:rounded-[32px] border border-white/5 bg-zinc-900/40 backdrop-blur-3xl p-3 sm:p-4 md:p-6 overflow-hidden shadow-2xl"
                   tiltAmount={5}
                 >
-                    <div className="relative z-10">
+                  <div className="relative z-10">
                     <div className="flex items-center justify-between md:justify-center mb-4 md:mb-6 px-1">
                       <div className="flex items-center gap-3 md:gap-6">
                         <div className="flex items-center gap-2">
@@ -183,13 +180,13 @@ export default function CalendarPage() {
                           <span className="font-serif text-base md:text-xl text-white tracking-tight">{format(currentMonth, "MMMM yyyy")}</span>
                         </div>
                         <div className="flex items-center gap-2 md:gap-2.5">
-                          <button 
+                          <button
                             onClick={() => setCurrentMonth(prev => subMonths(prev, 1))}
                             className="p-1 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
                           >
                             <ChevronLeft className="h-3.5 w-3.5 md:h-4 md:w-4" />
                           </button>
-                          <button 
+                          <button
                             onClick={() => setCurrentMonth(prev => addMonths(prev, 1))}
                             className="p-1 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white"
                           >
@@ -258,8 +255,8 @@ export default function CalendarPage() {
                       onClick={() => setDate(new Date(new Date().getFullYear(), c.birthdayMonth - 1, c.birthdayDay))}
                       className={cn(
                         "flex-shrink-0 w-28 md:w-32 p-3 md:p-4 rounded-[20px] md:rounded-[24px] cursor-pointer transition-all snap-start",
-                        date?.getDate() === c.birthdayDay 
-                          ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/20" 
+                        date?.getDate() === c.birthdayDay
+                          ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/20"
                           : "bg-zinc-900/50 border border-white/5 hover:border-white/10"
                       )}
                     >
@@ -286,7 +283,7 @@ export default function CalendarPage() {
             <div className="xl:col-span-8 space-y-8 md:space-y-10">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
                 <div className="space-y-2">
-                  <motion.div 
+                  <motion.div
                     key={date?.toISOString()}
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}

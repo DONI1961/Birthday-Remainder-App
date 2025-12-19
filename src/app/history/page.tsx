@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { LoadingScreen } from "@/components/loading-screen";
 import { Navigation } from "@/components/navigation";
-import { ImmersiveBackground } from "@/components/immersive-background";
 import { Card3D } from "@/components/card-3d";
 import { MessageLog } from "@/lib/types";
 import { getMessageLogs } from "@/lib/storage";
@@ -62,13 +62,12 @@ export default function HistoryPage() {
   const failedCount = logs.filter(l => l.status === "failed").length;
 
   return (
-    <div className="flex min-h-[100dvh] flex-col md:flex-row bg-[#02040a]">
-      <ImmersiveBackground />
+    <div className="flex min-h-[100dvh] flex-col md:flex-row">
       <Navigation />
-      
+
       <main className="flex-1 pb-32 md:pb-12 overflow-y-auto overflow-x-hidden selection:bg-indigo-500/30">
-          <div className="mx-auto max-w-5xl px-6 py-12 md:px-12 lg:py-20">
-          
+        <div className="mx-auto max-w-5xl px-6 py-12 md:px-12 lg:py-20">
+
           {/* Premium Header */}
           <header className="mb-12 space-y-4">
             <motion.div
@@ -79,7 +78,7 @@ export default function HistoryPage() {
               <div className="h-[1px] w-12 bg-indigo-500/50" />
               <span>Message Archive</span>
             </motion.div>
-            
+
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -96,7 +95,7 @@ export default function HistoryPage() {
                 </p>
               </motion.div>
 
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
@@ -185,7 +184,7 @@ export default function HistoryPage() {
                           {getStatusIcon(log.status)}
                         </div>
                       )}
-                      
+
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-3 mb-2">
                           <h3 className="font-medium text-white text-base truncate">{log.contactName}</h3>

@@ -5,7 +5,6 @@ import { Navigation } from "@/components/navigation";
 import { AddContactDialog } from "@/components/add-contact-dialog";
 import { MessagePreviewDialog } from "@/components/message-preview-dialog";
 import { ContactPicker } from "@/components/contact-picker";
-import { ImmersiveBackground } from "@/components/immersive-background";
 import { Card3D } from "@/components/card-3d";
 import { Contact } from "@/lib/types";
 import {
@@ -147,13 +146,12 @@ export default function ContactsPage() {
   };
 
   return (
-    <div className="flex min-h-[100dvh] flex-col md:flex-row bg-[#02040a]">
-      <ImmersiveBackground />
+    <div className="flex min-h-[100dvh] flex-col md:flex-row">
       <Navigation />
-      
+
       <main className="flex-1 pb-32 md:pb-12 overflow-y-auto overflow-x-hidden selection:bg-indigo-500/30">
-          <div className="mx-auto max-w-5xl px-6 py-12 md:px-12 lg:py-20">
-          
+        <div className="mx-auto max-w-5xl px-6 py-12 md:px-12 lg:py-20">
+
           {/* Premium Header */}
           <header className="mb-12 space-y-4">
             <motion.div
@@ -164,7 +162,7 @@ export default function ContactsPage() {
               <div className="h-[1px] w-12 bg-indigo-500/50" />
               <span>People Management</span>
             </motion.div>
-            
+
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -181,31 +179,31 @@ export default function ContactsPage() {
                 </p>
               </motion.div>
 
-<motion.div 
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.3 }}
-                    className="flex items-center gap-3"
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.3 }}
+                className="flex items-center gap-3"
+              >
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  <Button
+                    onClick={() => setShowContactPicker(true)}
+                    className="h-10 gap-2 rounded-full bg-indigo-600 text-white px-5 shadow-[0_0_40px_rgba(99,102,241,0.3)] hover:bg-indigo-700"
                   >
-                    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                      <Button 
-                        onClick={() => setShowContactPicker(true)} 
-                        className="h-10 gap-2 rounded-full bg-indigo-600 text-white px-5 shadow-[0_0_40px_rgba(99,102,241,0.3)] hover:bg-indigo-700"
-                      >
-                        <BookUser className="h-4 w-4" />
-                        <span className="hidden sm:inline text-xs">Import</span>
-                      </Button>
-                    </motion.div>
-                    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                      <Button 
-                        onClick={() => setShowAddDialog(true)} 
-                        size="icon"
-                        className="h-10 w-10 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)]"
-                      >
-                        <Plus className="h-5 w-5" />
-                      </Button>
-                    </motion.div>
-                  </motion.div>
+                    <BookUser className="h-4 w-4" />
+                    <span className="hidden sm:inline text-xs">Import</span>
+                  </Button>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  <Button
+                    onClick={() => setShowAddDialog(true)}
+                    size="icon"
+                    className="h-10 w-10 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)]"
+                  >
+                    <Plus className="h-5 w-5" />
+                  </Button>
+                </motion.div>
+              </motion.div>
             </div>
           </header>
 
@@ -245,16 +243,16 @@ export default function ContactsPage() {
                     {searchQuery ? "No matches found" : "No contacts yet"}
                   </h3>
                   <p className="text-zinc-600 font-light text-sm mb-6 max-w-xs">
-                    {searchQuery 
+                    {searchQuery
                       ? "Try a different search term"
                       : "Add friends and family to get started"
                     }
                   </p>
                   {!searchQuery && (
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                      <Button 
-                        onClick={() => setShowAddDialog(true)} 
-                        size="sm" 
+                      <Button
+                        onClick={() => setShowAddDialog(true)}
+                        size="sm"
                         className="gap-2 rounded-full px-6 h-10 bg-white text-black hover:bg-zinc-200 shadow-lg"
                       >
                         <Plus className="h-4 w-4" />
@@ -283,7 +281,7 @@ export default function ContactsPage() {
                       "hover:border-white/10 hover:bg-zinc-900/60 transition-all duration-300"
                     )}>
                       <div className="flex items-center gap-3">
-                        <div 
+                        <div
                           className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl cursor-pointer ring-1 ring-white/10"
                           onClick={() => {
                             setPreviewContact(contact);
@@ -304,8 +302,8 @@ export default function ContactsPage() {
                             </div>
                           )}
                         </div>
-                        
-                        <div 
+
+                        <div
                           className="flex-1 min-w-0 cursor-pointer"
                           onClick={() => {
                             setPreviewContact(contact);
@@ -330,7 +328,7 @@ export default function ContactsPage() {
                             </span>
                           </div>
                         </div>
-                        
+
                         <div className="flex items-center gap-2 shrink-0">
                           <div className="flex items-center gap-2 px-2 py-1 rounded-full bg-zinc-800/50 border border-white/5">
                             <Sparkles className="h-3 w-3 text-amber-400" />
@@ -342,7 +340,7 @@ export default function ContactsPage() {
                               className="scale-[0.7] data-[state=checked]:bg-indigo-500"
                             />
                           </div>
-                          
+
                           <Button
                             size="icon"
                             variant="ghost"
@@ -354,7 +352,7 @@ export default function ContactsPage() {
                           >
                             <Send className="h-3.5 w-3.5" />
                           </Button>
-                          
+
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <Button size="icon" variant="ghost" className="h-9 w-9 rounded-full hover:bg-white/5 text-zinc-500">
@@ -392,26 +390,26 @@ export default function ContactsPage() {
         </div>
       </main>
 
-<ContactPicker
-          open={showContactPicker}
-          onOpenChange={setShowContactPicker}
-          onSelectContact={handleImportSelect}
-          existingNumbers={contacts.map((c) => c.whatsappNumber)}
-        />
+      <ContactPicker
+        open={showContactPicker}
+        onOpenChange={setShowContactPicker}
+        onSelectContact={handleImportSelect}
+        existingNumbers={contacts.map((c) => c.whatsappNumber)}
+      />
 
-        <AddContactDialog
-          open={showAddDialog}
-          onOpenChange={(open) => {
-            setShowAddDialog(open);
-            if (!open) {
-              setEditingContact(null);
-              setPrefillData(null);
-            }
-          }}
-          onSave={handleSaveContact}
-          editContact={editingContact}
-          prefillData={prefillData}
-        />
+      <AddContactDialog
+        open={showAddDialog}
+        onOpenChange={(open) => {
+          setShowAddDialog(open);
+          if (!open) {
+            setEditingContact(null);
+            setPrefillData(null);
+          }
+        }}
+        onSave={handleSaveContact}
+        editContact={editingContact}
+        prefillData={prefillData}
+      />
 
       <MessagePreviewDialog
         contact={previewContact}

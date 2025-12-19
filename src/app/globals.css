@@ -54,7 +54,8 @@
   --card-foreground: oklch(0.2 0.02 30);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2 0.02 30);
-  --primary: oklch(0.65 0.2 200); /* Cyan/Teal */
+  --primary: oklch(0.65 0.2 200);
+  /* Cyan/Teal */
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.95 0.01 200);
   --secondary-foreground: oklch(0.2 0.05 200);
@@ -119,20 +120,29 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-transparent text-foreground font-sans overflow-x-hidden;
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
+    user-select: none;
+    overscroll-behavior: none;
   }
+
   html {
     @apply overflow-x-hidden;
     scroll-behavior: smooth;
+    overscroll-behavior: none;
   }
 }
 
 @supports (padding: env(safe-area-inset-bottom)) {
   .safe-area-bottom {
     padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
   }
 }
 
@@ -143,6 +153,7 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

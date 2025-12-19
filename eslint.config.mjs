@@ -24,6 +24,11 @@ const eslintConfig = [
       "ios/**",
     ],
   },
+  {
+    rules: {
+      "@next/next/no-img-element": "off",
+    },
+  },
 ];
 
 export default eslintConfig;

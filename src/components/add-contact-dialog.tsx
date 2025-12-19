@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Contact, Relationship, MessageVibe } from "@/lib/types";
 import {
   Drawer,
@@ -34,11 +34,11 @@ import { Plus, X, ImageIcon, Sparkles, BookUser, Upload, Loader2 } from "lucide-
 import { toast } from "sonner";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Contacts } from "@capacitor-community/contacts";
 import { Capacitor } from "@capacitor/core";
 import { uploadPhoto } from "@/lib/storage";
-import { useRef } from "react";
+import { Haptics, ImpactStyle } from "@capacitor/haptics";
 
 interface AddContactDialogProps {
   open: boolean;
@@ -117,7 +117,7 @@ export function AddContactDialog({
   const [selectedCountryCode, setSelectedCountryCode] = useState("+91");
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const fileInputRef = useRef<HTMLInputElement>(null);
-  
+
   useEffect(() => {
     if (open) {
       if (editContact) {
@@ -175,7 +175,7 @@ export function AddContactDialog({
 
     const fullNumber = selectedCountryCode + formData.whatsappNumber.replace(/\D/g, "");
     const digits = fullNumber.replace(/\D/g, "");
-    
+
     if (digits.length < 10) {
       toast.error("Please enter a valid WhatsApp number");
       return;
@@ -198,68 +198,87 @@ export function AddContactDialog({
       updatedAt: new Date().toISOString(),
     };
 
+    try {
+      Haptics.impact({ style: ImpactStyle.Medium });
+    } catch {
+      // Ignore
+    }
+
     onSave(contact);
     onOpenChange(false);
   };
 
-  const handleImportContact = async () => {
-    try {
-      if (Capacitor.getPlatform() === "web") {
-        toast.info("Individual contact picking is not supported on web. Using mock data.");
-        setFormData((prev) => ({
-          ...prev,
-          name: "Sample Contact",
-          whatsappNumber: "+1234567890",
-          birthdayDay: 15,
-          birthdayMonth: 6,
-        }));
-        return;
-      }
+  const [phoneContacts, setPhoneContacts] = useState<any[]>([]);
+  const [suggestions, setSuggestions] = useState<any[]>([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
 
+  useEffect(() => {
+    if (open && Capacitor.isNativePlatform()) {
+      loadPhoneContacts();
+    }
+  }, [open]);
+
+  useEffect(() => {
+    if (!formData.name || !phoneContacts.length) {
+      setSuggestions([]);
+      return;
+    }
+
+    const query = formData.name.toLowerCase();
+    const matches = phoneContacts.filter(c => {
+      const name = (c.name?.display || `${c.name?.given || ""} ${c.name?.family || ""}`).toLowerCase();
+      return name.includes(query);
+    }).slice(0, 5);
+
+    setSuggestions(matches);
+    setShowSuggestions(matches.length > 0);
+  }, [formData.name, phoneContacts]);
+
+  const loadPhoneContacts = async () => {
+    try {
       const permission = await Contacts.checkPermissions();
       if (permission.contacts !== "granted") {
         const request = await Contacts.requestPermissions();
-        if (request.contacts !== "granted") {
-          toast.error("Contacts permission denied");
-          return;
-        }
+        if (request.contacts !== "granted") return;
       }
 
-      const result = await Contacts.pickContact({
+      const result = await Contacts.getContacts({
         projection: {
           name: true,
           phones: true,
           birthday: true,
-        }
+        },
       });
-      if (result.contact) {
-        const { contact } = result;
-        const name = contact.name?.display || `${contact.name?.given || ""} ${contact.name?.family || ""}`.trim();
-        let phone = contact.phones?.[0]?.number?.replace(/[\s\-\(\)]/g, "") || "";
-        
-        const matched = countryCodes.find(c => phone.startsWith(c.code));
-        if (matched) {
-          setSelectedCountryCode(matched.code);
-          phone = phone.replace(matched.code, "");
-        }
 
-        const birthday = contact.birthday;
-        
-        setFormData((prev) => ({
-          ...prev,
-          name: name || prev.name,
-          whatsappNumber: phone || prev.whatsappNumber,
-          birthdayDay: birthday?.day || prev.birthdayDay,
-          birthdayMonth: birthday?.month || prev.birthdayMonth,
-          birthdayYear: birthday?.year || prev.birthdayYear,
-        }));
-        
-        toast.success("Contact imported!");
-      }
+      setPhoneContacts(result.contacts);
     } catch (error) {
-      console.error("Error importing contact:", error);
-      toast.error("Could not import contact. This feature is available on mobile devices.");
+      console.error("Error loading contacts:", error);
     }
+  };
+
+  const handleSelectContact = (contact: any) => {
+    const name = contact.name?.display || `${contact.name?.given || ""} ${contact.name?.family || ""}`.trim();
+    let phone = contact.phones?.[0]?.number?.replace(/[\s\-\(\)]/g, "") || "";
+
+    const matched = countryCodes.find(c => phone.startsWith(c.code));
+    if (matched) {
+      setSelectedCountryCode(matched.code);
+      phone = phone.replace(matched.code, "");
+    }
+
+    const birthday = contact.birthday;
+
+    setFormData((prev) => ({
+      ...prev,
+      name: name || prev.name,
+      whatsappNumber: phone || prev.whatsappNumber,
+      birthdayDay: birthday?.day || prev.birthdayDay,
+      birthdayMonth: birthday?.month || prev.birthdayMonth,
+      birthdayYear: birthday?.year || prev.birthdayYear,
+    }));
+
+    setShowSuggestions(false);
+    toast.success("Contact details filled! ✨");
   };
 
   const addPhoto = (url: string) => {
@@ -283,31 +302,62 @@ export function AddContactDialog({
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
-        className="space-y-2"
+        className="space-y-4"
       >
-        <div className="flex items-center justify-between">
-          <Label htmlFor="name" className="text-xs font-medium">Name</Label>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleImportContact}
-            className="h-7 px-2 text-[9px] text-indigo-500 hover:text-indigo-600 hover:bg-indigo-50 gap-1 font-medium rounded-lg"
-          >
-            <BookUser className="h-2.5 w-2.5" />
-            Import from Contacts
-          </Button>
+        <div className="space-y-2">
+          <Label htmlFor="name" className="text-xs font-medium text-zinc-400">Name</Label>
+          <Input
+            id="name"
+            value={formData.name}
+            onChange={(e) =>
+              setFormData((prev) => ({ ...prev, name: e.target.value }))
+            }
+            onFocus={() => {
+              if (formData.name && suggestions.length > 0) setShowSuggestions(true);
+            }}
+            placeholder="Type to search phone contacts..."
+            className="h-10 rounded-xl border-white/10 bg-zinc-900/50 focus:border-indigo-500/50 focus:bg-zinc-900 focus:ring-indigo-500/20"
+          />
+
+          <AnimatePresence>
+            {showSuggestions && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                className="mt-2 bg-[#121217] border border-white/10 rounded-xl overflow-hidden shadow-sm"
+              >
+                <div className="px-3 py-2 text-[10px] uppercase font-bold text-zinc-500 bg-white/5 border-b border-white/5">
+                  Suggested Contacts
+                </div>
+                <div className="max-h-[200px] overflow-y-auto">
+                  {suggestions.map((contact, i) => (
+                    <button
+                      key={contact.contactId || i}
+                      onClick={() => handleSelectContact(contact)}
+                      className="w-full text-left px-3 py-3 hover:bg-white/5 transition-colors flex items-center gap-3 border-b border-white/5 last:border-0"
+                    >
+                      <div className="h-8 w-8 rounded-full bg-indigo-500/10 flex items-center justify-center text-indigo-400 font-bold text-xs ring-1 ring-indigo-500/20">
+                        {(contact.name?.given?.[0] || contact.name?.display?.[0] || "?").toUpperCase()}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm text-zinc-200 font-medium truncate">
+                          {contact.name?.display || `${contact.name?.given || ""} ${contact.name?.family || ""}`}
+                        </p>
+                        <p className="text-[11px] text-zinc-500 truncate">
+                          {contact.phones?.[0]?.number || "No number"}
+                        </p>
+                      </div>
+                      {contact.birthday && <Sparkles className="h-3 w-3 text-amber-400" />}
+                    </button>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
-        <Input
-          id="name"
-          value={formData.name}
-          onChange={(e) =>
-            setFormData((prev) => ({ ...prev, name: e.target.value }))
-          }
-          placeholder="John Doe"
-          className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
-        />
-        </motion.div>
-      
+      </motion.div>
+
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -316,13 +366,13 @@ export function AddContactDialog({
       >
         <Label htmlFor="phone" className="text-xs font-medium">WhatsApp Number</Label>
         <div className="flex gap-2">
-            <Select
-              value={selectedCountryCode}
-              onValueChange={setSelectedCountryCode}
-            >
-                <SelectTrigger className="h-8 w-28 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
-                  <SelectValue />
-                </SelectTrigger>
+          <Select
+            value={selectedCountryCode}
+            onValueChange={setSelectedCountryCode}
+          >
+            <SelectTrigger className="h-8 w-28 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               <ScrollArea className="h-64">
                 {countryCodes.map((c) => (
@@ -336,134 +386,134 @@ export function AddContactDialog({
               </ScrollArea>
             </SelectContent>
           </Select>
-              <Input
-                id="phone"
-                value={formData.whatsappNumber}
-                onChange={(e) =>
-                  setFormData((prev) => ({
-                    ...prev,
-                    whatsappNumber: e.target.value,
-                  }))
-                }
-                placeholder="1234567890"
-                className="h-8 flex-1 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
-                type="tel"
-              />
-          </div>
-        </motion.div>
-  
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
-          className="space-y-2"
-        >
-          <Label className="text-xs font-medium">Birthday</Label>
-          <div className="grid grid-cols-3 gap-2">
-              <Select
-                value={String(formData.birthdayDay)}
-                onValueChange={(v) =>
-                  setFormData((prev) => ({ ...prev, birthdayDay: parseInt(v) }))
-                }
-              >
-                <SelectTrigger className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
-                  <SelectValue />
-                </SelectTrigger>
-              <SelectContent>
-                {Array.from({ length: 31 }, (_, i) => (
-                  <SelectItem key={i + 1} value={String(i + 1)}>
-                    {i + 1}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-              <Select
-                value={String(formData.birthdayMonth)}
-                onValueChange={(v) =>
-                  setFormData((prev) => ({ ...prev, birthdayMonth: parseInt(v) }))
-                }
-              >
-                <SelectTrigger className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
-                  <SelectValue />
-                </SelectTrigger>
-              <SelectContent>
-                {months.map((month, i) => (
-                  <SelectItem key={i + 1} value={String(i + 1)}>
-                    {month}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Input
-              type="number"
-              placeholder="Year"
-              value={formData.birthdayYear || ""}
-              onChange={(e) =>
-                setFormData((prev) => ({
-                  ...prev,
-                  birthdayYear: e.target.value
-                    ? parseInt(e.target.value)
-                    : undefined,
-                }))
-              }
-                className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
-              />
-          </div>
-        </motion.div>
-  
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="grid grid-cols-2 gap-3"
-        >
-          <div className="space-y-2">
-            <Label className="text-xs font-medium">Relationship</Label>
-            <Select
-              value={formData.relationship}
-              onValueChange={(v) =>
-                setFormData((prev) => ({
-                  ...prev,
-                  relationship: v as Relationship,
-                }))
-              }
-            >
-                <SelectTrigger className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
-                  <SelectValue />
-                </SelectTrigger>
-              <SelectContent>
-                {relationships.map((rel) => (
-                  <SelectItem key={rel.value} value={rel.value}>
-                    {rel.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-2">
-            <Label className="text-xs font-medium">Message Vibe</Label>
-            <Select
-              value={formData.messageVibe}
-              onValueChange={(v) =>
-                setFormData((prev) => ({
-                  ...prev,
-                  messageVibe: v as MessageVibe,
-                }))
-              }
-            >
-                <SelectTrigger className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
-                  <SelectValue />
-                </SelectTrigger>
-              <SelectContent>
-                {vibes.map((vibe) => (
-                  <SelectItem key={vibe.value} value={vibe.value}>
-                    {vibe.emoji} {vibe.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </motion.div>
+          <Input
+            id="phone"
+            value={formData.whatsappNumber}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                whatsappNumber: e.target.value,
+              }))
+            }
+            placeholder="1234567890"
+            className="h-8 flex-1 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
+            type="tel"
+          />
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.15 }}
+        className="space-y-2"
+      >
+        <Label className="text-xs font-medium">Birthday</Label>
+        <div className="grid grid-cols-3 gap-2">
+          <Select
+            value={String(formData.birthdayDay)}
+            onValueChange={(v) =>
+              setFormData((prev) => ({ ...prev, birthdayDay: parseInt(v) }))
+            }
+          >
+            <SelectTrigger className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {Array.from({ length: 31 }, (_, i) => (
+                <SelectItem key={i + 1} value={String(i + 1)}>
+                  {i + 1}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select
+            value={String(formData.birthdayMonth)}
+            onValueChange={(v) =>
+              setFormData((prev) => ({ ...prev, birthdayMonth: parseInt(v) }))
+            }
+          >
+            <SelectTrigger className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {months.map((month, i) => (
+                <SelectItem key={i + 1} value={String(i + 1)}>
+                  {month}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Input
+            type="number"
+            placeholder="Year"
+            value={formData.birthdayYear || ""}
+            onChange={(e) =>
+              setFormData((prev) => ({
+                ...prev,
+                birthdayYear: e.target.value
+                  ? parseInt(e.target.value)
+                  : undefined,
+              }))
+            }
+            className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
+          />
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="grid grid-cols-2 gap-3"
+      >
+        <div className="space-y-2">
+          <Label className="text-xs font-medium">Relationship</Label>
+          <Select
+            value={formData.relationship}
+            onValueChange={(v) =>
+              setFormData((prev) => ({
+                ...prev,
+                relationship: v as Relationship,
+              }))
+            }
+          >
+            <SelectTrigger className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {relationships.map((rel) => (
+                <SelectItem key={rel.value} value={rel.value}>
+                  {rel.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-2">
+          <Label className="text-xs font-medium">Message Vibe</Label>
+          <Select
+            value={formData.messageVibe}
+            onValueChange={(v) =>
+              setFormData((prev) => ({
+                ...prev,
+                messageVibe: v as MessageVibe,
+              }))
+            }
+          >
+            <SelectTrigger className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {vibes.map((vibe) => (
+                <SelectItem key={vibe.value} value={vibe.value}>
+                  {vibe.emoji} {vibe.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </motion.div>
 
       <motion.div
         initial={{ opacity: 0, y: 10 }}
@@ -560,197 +610,194 @@ export function AddContactDialog({
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-                  <Button
-                    variant="outline"
-                    className="h-8 rounded-xl gap-2 border-indigo-200/50 hover:bg-indigo-50 text-[13px]"
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={isUploading}
-                  >
-                    {isUploading ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    ) : (
-                      <Upload className="h-3.5 w-3.5 text-indigo-500" />
-                    )}
-                    Upload
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="h-8 rounded-xl gap-2 border-indigo-200/50 hover:bg-indigo-50 text-[13px]"
-                    onClick={() => {
-                      const input = document.getElementById("customUrl") as HTMLInputElement;
-                      if (input?.value) {
-                        addPhoto(input.value);
-                        input.value = "";
-                      }
-                    }}
-                  >
-                    <Plus className="h-3.5 w-3.5 text-indigo-500" />
-                    Use URL
-                  </Button>
-              </div>
-  
-              <div className="relative">
-                <div className="absolute inset-0 flex items-center">
-                  <span className="w-full border-t border-indigo-100" />
-                </div>
-                <div className="relative flex justify-center text-[10px] uppercase">
-                  <span className="bg-white dark:bg-zinc-900 px-2 text-indigo-400 font-medium">Or choose from preset cards</span>
-                </div>
-              </div>
-  
-              <div className="grid grid-cols-4 gap-2">
-                {birthdayCards.slice(0, 8).map((card) => (
-                  <motion.button
-                    key={card.id}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => addPhoto(card.url)}
-                    className="aspect-square overflow-hidden rounded-lg ring-offset-2 hover:ring-2 hover:ring-indigo-500 transition-all"
-                  >
-                    <img
-                      src={card.url}
-                      alt={card.name}
-                      className="h-full w-full object-cover"
-                    />
-                  </motion.button>
-                ))}
-              </div>
-              <div className="flex gap-2">
-                <Input
-                  placeholder="Paste image URL here..."
-                  id="customUrl"
-                  className="text-sm h-9 rounded-xl border-indigo-200/50"
-                />
-              </div>
-            </motion.div>
-          )}
-        </motion.div>
-  
-          <div className="flex items-center justify-between rounded-xl bg-indigo-500/10 p-3"
-        >
-          <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 shadow-lg">
-              <Sparkles className="h-3.5 w-3.5 text-white" />
+              <Button
+                variant="outline"
+                className="h-8 rounded-xl gap-2 border-indigo-200/50 hover:bg-indigo-50 text-[13px]"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isUploading}
+              >
+                {isUploading ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Upload className="h-3.5 w-3.5 text-indigo-500" />
+                )}
+                Upload
+              </Button>
+              <Button
+                variant="outline"
+                className="h-8 rounded-xl gap-2 border-indigo-200/50 hover:bg-indigo-50 text-[13px]"
+                onClick={() => {
+                  const input = document.getElementById("customUrl") as HTMLInputElement;
+                  if (input?.value) {
+                    addPhoto(input.value);
+                    input.value = "";
+                  }
+                }}
+              >
+                <Plus className="h-3.5 w-3.5 text-indigo-500" />
+                Use URL
+              </Button>
             </div>
-            <div className="space-y-0.5">
-              <Label className="text-[13px] font-medium">Auto-send</Label>
-              <p className="text-[10px] text-muted-foreground">
-                Send message automatically
-              </p>
+
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t border-indigo-100" />
+              </div>
+              <div className="relative flex justify-center text-[10px] uppercase">
+                <span className="bg-white dark:bg-zinc-900 px-2 text-indigo-400 font-medium">Or choose from preset cards</span>
+              </div>
             </div>
+
+            <div className="grid grid-cols-4 gap-2">
+              {birthdayCards.slice(0, 8).map((card) => (
+                <motion.button
+                  key={card.id}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => addPhoto(card.url)}
+                  className="aspect-square overflow-hidden rounded-lg ring-offset-2 hover:ring-2 hover:ring-indigo-500 transition-all"
+                >
+                  <img
+                    src={card.url}
+                    alt={card.name}
+                    className="h-full w-full object-cover"
+                  />
+                </motion.button>
+              ))}
+            </div>
+            <div className="flex gap-2">
+              <Input
+                placeholder="Paste image URL here..."
+                id="customUrl"
+                className="text-sm h-9 rounded-xl border-indigo-200/50"
+              />
+            </div>
+          </motion.div>
+        )}
+      </motion.div>
+
+      <div className="flex items-center justify-between rounded-xl bg-indigo-500/10 p-3"
+      >
+        <div className="flex items-center gap-3">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 shadow-lg">
+            <Sparkles className="h-3.5 w-3.5 text-white" />
           </div>
-          <Switch
-            checked={formData.autoSendEnabled}
-            onCheckedChange={(checked) =>
-              setFormData((prev) => ({ ...prev, autoSendEnabled: checked }))
-            }
-            className="data-[state=checked]:bg-indigo-600"
-          />
+          <div className="space-y-0.5">
+            <Label className="text-[13px] font-medium">Auto-send</Label>
+            <p className="text-[10px] text-muted-foreground">
+              Send message automatically
+            </p>
           </div>
-    
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="space-y-2"
-          >
-          <Label className="text-xs font-medium">Send Time</Label>
-          <Input
-            type="time"
-            value={formData.sendTime}
-            onChange={(e) =>
-              setFormData((prev) => ({ ...prev, sendTime: e.target.value }))
-            }
-            className="h-9 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
-          />
-        </motion.div>
+        </div>
+        <Switch
+          checked={formData.autoSendEnabled}
+          onCheckedChange={(checked) =>
+            setFormData((prev) => ({ ...prev, autoSendEnabled: checked }))
+          }
+          className="data-[state=checked]:bg-indigo-600"
+        />
       </div>
-    );
-  
-    if (isDesktop) {
-      return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
-          <DialogContent className="max-w-[90vw] sm:max-w-sm max-h-[90dvh] p-0 overflow-hidden border-0 shadow-2xl bg-gradient-to-b from-card to-card/95">
-            <div className="flex flex-col h-full max-h-[90dvh] w-full">
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="p-6 pb-2 flex-none"
-              >
-                <DialogHeader>
-                  <DialogTitle className="text-xl text-indigo-500">
-                    {editContact ? "Edit Contact" : "Add New Contact"}
-                  </DialogTitle>
-                </DialogHeader>
-              </motion.div>
-  
-              <div className="flex-1 min-h-0 px-6">
-                <ScrollArea className="h-full pr-4 -mr-4">
-                  <div className="pb-6">
-                    {formContent}
-                  </div>
-                </ScrollArea>
-              </div>
-  
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="p-6 pt-4 border-t flex-none bg-card/50 backdrop-blur-sm"
-              >
-                  <DialogFooter className="flex-row gap-2 sm:justify-between">
-                    <Button variant="outline" onClick={() => onOpenChange(false)} className="flex-1 h-8 rounded-xl text-xs">
-                      Cancel
-                    </Button>
-                    <div className="flex-1">
-                      <Button 
-                        onClick={handleSubmit} 
-                        className="w-full h-8 rounded-xl bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white text-xs"
-                      >
-                        Save Contact
-                      </Button>
-                    </div>
-                  </DialogFooter>
-              </motion.div>
-            </div>
-          </DialogContent>
-        </Dialog>
-      );
-    }
-  
+
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4 }}
+        className="space-y-2"
+      >
+        <Label className="text-xs font-medium">Send Time</Label>
+        <Input
+          type="time"
+          value={formData.sendTime}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, sendTime: e.target.value }))
+          }
+          className="h-9 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
+        />
+      </motion.div>
+    </div>
+  );
+
+  if (isDesktop) {
     return (
-      <Drawer open={open} onOpenChange={onOpenChange}>
-        <DrawerContent className="max-h-[92dvh]">
-          <div className="flex flex-col max-h-[92dvh]">
-            <div className="mx-auto mt-4 h-1.5 w-[60px] rounded-full bg-muted flex-none" />
-            <DrawerHeader className="pb-2 flex-none">
-              <DrawerTitle className="text-xl text-indigo-500">
-                {editContact ? "Edit Contact" : "Add New Contact"}
-              </DrawerTitle>
-            </DrawerHeader>
-            
-            <div className="flex-1 min-h-0 px-4 overflow-hidden">
-              <ScrollArea className="h-full">
-                <div className="pb-10">
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="max-w-[90vw] sm:max-w-sm max-h-[90dvh] p-0 overflow-hidden border-0 shadow-2xl bg-gradient-to-b from-card to-card/95">
+          <div className="flex flex-col h-full max-h-[90dvh] w-full">
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="p-6 pb-2 flex-none"
+            >
+              <DialogHeader>
+                <DialogTitle className="text-xl text-indigo-500">
+                  {editContact ? "Edit Contact" : "Add New Contact"}
+                </DialogTitle>
+              </DialogHeader>
+            </motion.div>
+
+            <div className="flex-1 min-h-0 px-6">
+              <ScrollArea className="h-full pr-4 -mr-4">
+                <div className="pb-6">
                   {formContent}
                 </div>
               </ScrollArea>
             </div>
-  
-            <DrawerFooter className="pt-3 pb-8 border-t bg-background/95 backdrop-blur-md flex-none">
-              <div className="flex flex-col gap-2">
-                <Button 
-                  onClick={handleSubmit} 
-                  className="h-10 rounded-xl w-full bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white text-sm font-medium"
-                >
-                  Save Contact
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="p-6 pt-4 border-t flex-none bg-card/50 backdrop-blur-sm"
+            >
+              <DialogFooter className="flex-row gap-2 sm:justify-between">
+                <Button variant="outline" onClick={() => onOpenChange(false)} className="flex-1 h-8 rounded-xl text-xs">
+                  Cancel
                 </Button>
-                <DrawerClose asChild>
-                  <Button variant="outline" className="h-10 rounded-xl text-sm">Cancel</Button>
-                </DrawerClose>
-              </div>
-            </DrawerFooter>
+                <div className="flex-1">
+                  <Button
+                    onClick={handleSubmit}
+                    className="w-full h-8 rounded-xl bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white text-xs"
+                  >
+                    Save Contact
+                  </Button>
+                </div>
+              </DialogFooter>
+            </motion.div>
           </div>
-        </DrawerContent>
-      </Drawer>
+        </DialogContent>
+      </Dialog>
     );
+  }
+
+  return (
+    <Drawer open={open} onOpenChange={onOpenChange}>
+      <DrawerContent>
+        <DrawerHeader className="pb-2 flex-none">
+          <DrawerTitle className="text-xl text-indigo-500">
+            {editContact ? "Edit Contact" : "Add New Contact"}
+          </DrawerTitle>
+        </DrawerHeader>
+
+        <div className="flex-1 min-h-0 px-4 overflow-hidden">
+          <ScrollArea className="h-full">
+            <div className="pb-6">
+              {formContent}
+            </div>
+          </ScrollArea>
+        </div>
+
+        <DrawerFooter className="pt-3 pb-6 border-t bg-background/95 backdrop-blur-md flex-none">
+          <div className="flex flex-col gap-2">
+            <Button
+              onClick={handleSubmit}
+              className="h-12 rounded-xl w-full bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white text-sm font-medium"
+            >
+              Save Contact
+            </Button>
+            <DrawerClose asChild>
+              <Button variant="outline" className="h-10 rounded-xl text-sm">Cancel</Button>
+            </DrawerClose>
+          </div>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
 }

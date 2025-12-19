@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { SnowfallBackground } from "./snowfall-background";
 
 export function ImmersiveBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -131,9 +130,6 @@ export function ImmersiveBackground() {
 
         {/* Final space vignette */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(2,4,10,0.6)_100%)]" />
-
-        {/* Festive overlay */}
-        <SnowfallBackground />
       </div>
     </div>
   );

@@ -4,9 +4,8 @@ import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Card3D } from "@/components/card-3d";
 import { Navigation } from "@/components/navigation";
-import { ImmersiveBackground } from "@/components/immersive-background";
 import { LoadingScreen } from "@/components/loading-screen";
-import { User, LogOut, Settings, Shield, Bell, Smartphone, Sparkles, HelpCircle } from "lucide-react";
+import { User, LogOut, Bell, Shield, HelpCircle, Sparkles, Smartphone } from "lucide-react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -48,11 +47,11 @@ export default function ProfilePage() {
     {
       title: "Help & Support",
       items: [
-        { 
-          icon: HelpCircle, 
-          label: "Show App Tour Again", 
+        {
+          icon: HelpCircle,
+          label: "Show App Tour Again",
           value: "Guided Walkthrough",
-          onClick: handleReplayTour 
+          onClick: handleReplayTour
         },
         { icon: Sparkles, label: "What's New", value: "v1.0.0" },
       ]
@@ -67,8 +66,7 @@ export default function ProfilePage() {
   ];
 
   return (
-    <div className="flex min-h-[100dvh] flex-col md:flex-row bg-[#02040a]">
-      <ImmersiveBackground />
+    <div className="flex min-h-[100dvh] flex-col md:flex-row">
       <Navigation />
 
       <main className="flex-1 pb-32 md:pb-12 overflow-y-auto overflow-x-hidden">
@@ -82,7 +80,7 @@ export default function ProfilePage() {
               <div className="h-[1px] w-8 bg-indigo-500/50" />
               <span>Profile</span>
             </motion.div>
-            
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -118,13 +116,13 @@ export default function ProfilePage() {
                 <Card3D className="overflow-hidden rounded-3xl border border-white/5 bg-zinc-900/30 backdrop-blur-xl" tiltAmount={1}>
                   <div className="divide-y divide-white/5">
                     {section.items.map((item) => (
-                      <div 
-                        key={item.label} 
-                          onClick={() => item.onClick?.()}
-                          className={cn(
-                            "flex items-center justify-between p-4 hover:bg-white/5 transition-colors cursor-pointer group",
-                            !item.onClick && "cursor-default hover:bg-transparent"
-                          )}
+                      <div
+                        key={item.label}
+                        onClick={() => item.onClick?.()}
+                        className={cn(
+                          "flex items-center justify-between p-4 hover:bg-white/5 transition-colors cursor-pointer group",
+                          !item.onClick && "cursor-default hover:bg-transparent"
+                        )}
                       >
                         <div className="flex items-center gap-4">
                           <div className="h-10 w-10 rounded-xl bg-zinc-950 flex items-center justify-center border border-white/5 group-hover:border-indigo-500/30 transition-colors">

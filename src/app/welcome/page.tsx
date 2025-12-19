@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ImmersiveBackground } from "@/components/immersive-background";
 import {
   Cake,
   MessageCircle,
@@ -82,8 +81,7 @@ export default function WelcomePage() {
   const colors = accentColors[step.accent];
 
   return (
-    <div className="min-h-[100dvh] flex flex-col items-center justify-center p-6 relative overflow-hidden bg-[#02040a]">
-      <ImmersiveBackground />
+    <div className="min-h-[100dvh] flex flex-col items-center justify-center p-6 relative overflow-hidden">
 
       <div className="w-full max-w-md relative z-10">
         <AnimatePresence mode="wait">
@@ -153,11 +151,10 @@ export default function WelcomePage() {
             <button
               key={index}
               onClick={() => setCurrentStep(index)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                index === currentStep
-                  ? `w-10 ${accentColors[s.accent].bg}`
-                  : "w-2 bg-zinc-800 hover:bg-zinc-700"
-              }`}
+              className={`h-2 rounded-full transition-all duration-300 ${index === currentStep
+                ? `w-10 ${accentColors[s.accent].bg}`
+                : "w-2 bg-zinc-800 hover:bg-zinc-700"
+                }`}
             />
           ))}
         </motion.div>

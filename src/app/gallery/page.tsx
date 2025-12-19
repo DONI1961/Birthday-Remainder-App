@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Navigation } from "@/components/navigation";
-import { ImmersiveBackground } from "@/components/immersive-background";
 import { Card3D } from "@/components/card-3d";
 import { birthdayCards, getCardsByCategory } from "@/lib/birthday-cards";
 import { BirthdayCardImage } from "@/lib/types";
@@ -46,13 +45,12 @@ export default function GalleryPage() {
   };
 
   return (
-    <div className="flex min-h-[100dvh] flex-col md:flex-row bg-[#02040a]">
-      <ImmersiveBackground />
+    <div className="flex min-h-[100dvh] flex-col md:flex-row">
       <Navigation />
-      
+
       <main className="flex-1 pb-32 md:pb-12 overflow-y-auto overflow-x-hidden selection:bg-indigo-500/30">
-          <div className="mx-auto max-w-5xl px-6 py-12 md:px-12 lg:py-20">
-          
+        <div className="mx-auto max-w-5xl px-6 py-12 md:px-12 lg:py-20">
+
           {/* Premium Header */}
           <header className="mb-12 space-y-4">
             <motion.div
@@ -63,7 +61,7 @@ export default function GalleryPage() {
               <div className="h-[1px] w-12 bg-indigo-500/50" />
               <span>Card Collection</span>
             </motion.div>
-            
+
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -80,7 +78,7 @@ export default function GalleryPage() {
                 </p>
               </motion.div>
 
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}

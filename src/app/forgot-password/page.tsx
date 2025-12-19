@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import { Card3D } from "@/components/card-3d";
 import { KeyRound, ArrowRight, ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
@@ -33,7 +32,7 @@ export default function ForgotPasswordPage() {
     };
 
     return (
-        <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-[#02040a] px-6">
+        <div className="flex min-h-[100dvh] flex-col items-center justify-center px-6">
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute -top-1/4 -right-1/4 w-1/2 h-1/2 bg-amber-500/10 blur-[120px] rounded-full" />
                 <div className="absolute -bottom-1/4 -left-1/4 w-1/2 h-1/2 bg-rose-500/10 blur-[120px] rounded-full" />
