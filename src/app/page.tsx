@@ -242,7 +242,10 @@ function DashboardContent() {
                         Dismiss
                       </Button>
                       <Button 
-                        onClick={() => router.push("/welcome")}
+                        onClick={() => {
+                          localStorage.removeItem("hasSeenOnboarding");
+                          router.push("/?tour=true");
+                        }}
                         size="sm"
                         className="rounded-full px-6 bg-indigo-500 hover:bg-indigo-600 text-white shadow-lg shadow-indigo-500/20"
                       >

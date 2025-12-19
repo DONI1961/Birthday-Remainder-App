@@ -6,11 +6,12 @@ import { Card3D } from "@/components/card-3d";
 import { Navigation } from "@/components/navigation";
 import { ImmersiveBackground } from "@/components/immersive-background";
 import { LoadingScreen } from "@/components/loading-screen";
-import { User, LogOut, Settings, Shield, Bell, Smartphone, Sparkles, HelpCircle } from "lucide-react";
+import { User, LogOut, Shield, Bell, Smartphone, Sparkles, HelpCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import React from "react";
 
 export default function ProfilePage() {
   const { user, loading, signOut } = useAuth();
@@ -25,15 +26,19 @@ export default function ProfilePage() {
     router.push("/?tour=true");
   };
 
-  const sections: {
+  interface ProfileItem {
+    icon: React.ElementType;
+    label: string;
+    value: string | undefined;
+    onClick?: () => void;
+  }
+
+  interface ProfileSection {
     title: string;
-    items: {
-      icon: any;
-      label: string;
-      value: string | undefined;
-      onClick?: () => void;
-    }[];
-  }[] = [
+    items: ProfileItem[];
+  }
+
+  const sections: ProfileSection[] = [
     {
       title: "Account",
       items: [
@@ -113,15 +118,16 @@ export default function ProfilePage() {
                 </h2>
                 <Card3D className="overflow-hidden rounded-3xl border border-white/5 bg-zinc-900/30 backdrop-blur-xl" tiltAmount={1}>
                   <div className="divide-y divide-white/5">
-                    {section.items.map((item) => (
+                    {section.items.map((item: ProfileItem) => (
                       <div 
                         key={item.label} 
-                          onClick={() => item.onClick?.()}
-                          className={cn(
-                            "flex items-center justify-between p-4 hover:bg-white/5 transition-colors cursor-pointer group",
-                            !item.onClick && "cursor-default hover:bg-transparent"
-                          )}
+                        onClick={() => item.onClick?.()}
+                        className={cn(
+                          "flex items-center justify-between p-4 hover:bg-white/5 transition-colors cursor-pointer group",
+                          !item.onClick && "cursor-default hover:bg-transparent"
+                        )}
                       >
+
                         <div className="flex items-center gap-4">
                           <div className="h-10 w-10 rounded-xl bg-zinc-950 flex items-center justify-center border border-white/5 group-hover:border-indigo-500/30 transition-colors">
                             <item.icon className="h-5 w-5 text-zinc-400 group-hover:text-indigo-400 transition-colors" />
