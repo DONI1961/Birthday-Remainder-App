@@ -221,17 +221,17 @@ export default function CalendarPage() {
                         week: "flex w-full mt-1 md:mt-2",
                         day: "relative p-0 text-center flex-1 aspect-square flex items-center justify-center",
                         day_button: cn(
-                          "h-7 w-7 sm:h-8 sm:w-8 md:h-9 md:w-9 lg:h-10 lg:w-10 p-0 font-light text-[10px] md:text-base transition-all rounded-full flex items-center justify-center hover:bg-white/5 hover:text-white"
+                          "h-7 w-7 sm:h-8 sm:w-8 md:h-9 md:w-9 lg:h-10 lg:w-10 p-0 font-light text-[10px] md:text-base transition-all rounded-full flex items-center justify-center hover:bg-white/5 hover:text-white z-10"
                         ),
-                        day_selected: "bg-white text-black font-bold shadow-[0_0_10px_rgba(255,255,255,0.2)] md:shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:bg-white hover:text-black",
-                        day_today: "border border-indigo-500/50 text-indigo-400",
+                        day_selected: "bg-white text-black font-bold shadow-[0_0_10px_rgba(255,255,255,0.2)] md:shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:bg-white hover:text-black z-20",
+                        day_today: "border border-indigo-500/50 text-indigo-400 z-10",
                         day_outside: "text-zinc-800 opacity-20",
                       }}
                       modifiers={{
                         birthday: (date) => contacts.some(c => c.birthdayDay === date.getDate() && c.birthdayMonth === date.getMonth() + 1)
                       }}
                       modifiersClassNames={{
-                        birthday: "before:absolute before:inset-0 before:rounded-full before:ring-1 before:ring-indigo-500/20 after:absolute after:bottom-1 after:h-0.5 after:w-0.5 after:rounded-full after:bg-indigo-500"
+                        birthday: "before:absolute before:inset-0 before:rounded-full before:ring-1 before:ring-indigo-500/20 after:absolute after:bottom-1 after:h-0.5 after:w-0.5 after:rounded-full after:bg-indigo-500 before:pointer-events-none after:pointer-events-none"
                       }}
                     />
                   </div>
