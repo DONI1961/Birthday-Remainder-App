@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { HelpCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ActionTooltipProps {
@@ -13,43 +12,14 @@ interface ActionTooltipProps {
 
 export function ActionTooltip({ content, children, className }: ActionTooltipProps) {
   const [isVisible, setIsVisible] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-        setIsVisible(false);
-      }
-    };
-
-    if (isVisible) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [isVisible]);
 
   return (
-    <div ref={containerRef} className={cn("relative inline-block", className)}>
-      <div 
-        onContextMenu={(e) => {
-          e.preventDefault();
-          setIsVisible(true);
-        }}
-        className="relative"
-      >
-        {children}
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsVisible(!isVisible);
-          }}
-          className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-[10px] text-zinc-500 hover:text-white transition-colors"
-        >
-          <HelpCircle className="h-2.5 w-2.5" />
-        </button>
-      </div>
+    <div 
+      className={cn("relative inline-block", className)}
+      onMouseEnter={() => setIsVisible(true)}
+      onMouseLeave={() => setIsVisible(false)}
+    >
+      {children}
 
       <AnimatePresence>
         {isVisible && (
@@ -57,7 +27,7 @@ export function ActionTooltip({ content, children, className }: ActionTooltipPro
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 z-50 w-52 p-4 rounded-xl bg-zinc-900 border border-white/20 shadow-2xl backdrop-blur-xl pointer-events-auto"
+            className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 z-50 w-52 p-4 rounded-xl bg-zinc-900 border border-white/20 shadow-2xl backdrop-blur-xl pointer-events-none"
           >
             <p className="text-xs text-zinc-100 font-normal leading-relaxed text-center">
               {content}

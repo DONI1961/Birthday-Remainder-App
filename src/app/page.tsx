@@ -6,7 +6,6 @@ import { ContactCard } from "@/components/contact-card";
 import { MessagePreviewDialog } from "@/components/message-preview-dialog";
 import { AddContactDialog } from "@/components/add-contact-dialog";
 import { OnboardingTour } from "@/components/onboarding-tour";
-import { ActionTooltip } from "@/components/action-tooltip";
 import { ImmersiveBackground } from "@/components/immersive-background";
 import { LoadingScreen } from "@/components/loading-screen";
 import { Card3D } from "@/components/card-3d";
@@ -187,16 +186,14 @@ function DashboardContent() {
                 className="flex items-center gap-4"
               >
                   <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                    <ActionTooltip content="Tap here to add a new contact or import from your phone.">
-                      <Button 
-                        onClick={() => setShowAddDialog(true)} 
-                        size="icon"
-                        data-tour="dashboard-add"
-                        className="h-9 w-9 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)] transition-all duration-500"
-                      >
-                        <Plus className="h-4 w-4" />
-                      </Button>
-                    </ActionTooltip>
+                    <Button 
+                      onClick={() => setShowAddDialog(true)} 
+                      size="icon"
+                      data-tour="dashboard-add"
+                      className="h-9 w-9 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)] transition-all duration-500"
+                    >
+                      <Plus className="h-4 w-4" />
+                    </Button>
                   </motion.div>
               </motion.div>
             </div>
