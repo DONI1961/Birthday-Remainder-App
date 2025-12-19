@@ -12,6 +12,18 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
+interface SettingsItem {
+  icon: React.ElementType;
+  label: string;
+  value: string | undefined;
+  onClick?: () => void;
+}
+
+interface SettingsSection {
+  title: string;
+  items: SettingsItem[];
+}
+
 export default function ProfilePage() {
   const { user, loading, signOut } = useAuth();
   const router = useRouter();
@@ -24,18 +36,6 @@ export default function ProfilePage() {
     toast.success("Tour reset! Taking you to the dashboard...");
     router.push("/?tour=true");
   };
-
-  interface SettingsItem {
-    icon: React.ElementType;
-    label: string;
-    value: string | undefined;
-    onClick?: () => void;
-  }
-
-  interface SettingsSection {
-    title: string;
-    items: SettingsItem[];
-  }
 
   const sections: SettingsSection[] = [
     {

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { X, ChevronRight, ChevronLeft } from "lucide-react";
+import { cn } from "../lib/utils";
 
 interface Step {
   id: string;
@@ -197,14 +198,14 @@ export function OnboardingTour({
               </div>
               
               {/* Tooltip Arrow */}
-              <div 
-                className={cn(
-                  "absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-zinc-900 border-white/10 rotate-45",
-                  targetRect.top > window.innerHeight / 2 
-                    ? "bottom-[-8px] border-b border-r" 
-                    : "top-[-8px] border-t border-l"
-                )}
-              />
+                <div 
+                  className={cn(
+                    "absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-zinc-900 border-white/10 rotate-45",
+                    targetRect && targetRect.top > window.innerHeight / 2 
+                      ? "bottom-[-8px] border-b border-r" 
+                      : "top-[-8px] border-t border-l"
+                  )}
+                />
             </motion.div>
           )}
         </AnimatePresence>
