@@ -109,7 +109,7 @@ export default function CalendarPage() {
       <Navigation />
       
       <main className="flex-1 pb-32 md:pb-12 overflow-y-auto overflow-x-hidden selection:bg-indigo-500/30">
-        <div className="mx-auto max-w-7xl px-4 py-8 md:px-12 md:py-12 lg:py-20">
+        <div className="mx-auto max-w-5xl px-4 py-8 md:px-12 md:py-12 lg:py-20">
           
           {/* Minimalist Premium Header */}
           <header className="mb-10 md:mb-16 space-y-4">

@@ -668,7 +668,7 @@ export function AddContactDialog({
   if (isDesktop) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="sm:max-w-sm max-h-[90dvh] p-0 overflow-hidden border-0 shadow-2xl bg-gradient-to-b from-card to-card/95">
+        <DialogContent className="max-w-[90vw] sm:max-w-sm max-h-[90dvh] p-0 overflow-hidden border-0 shadow-2xl bg-gradient-to-b from-card to-card/95">
           <div className="flex flex-col h-full max-h-[90dvh] w-full">
             <motion.div
               initial={{ opacity: 0, y: -10 }}

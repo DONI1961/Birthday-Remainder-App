@@ -146,7 +146,7 @@ export default function Dashboard() {
       <Navigation />
       
       <main className="flex-1 pb-32 md:pb-12 overflow-y-auto overflow-x-hidden selection:bg-indigo-500/30">
-        <div className="mx-auto max-w-7xl px-6 py-12 md:px-12 lg:py-20">
+        <div className="mx-auto max-w-5xl px-6 py-12 md:px-12 lg:py-20">
           
           {/* Premium Header */}
           <header className="mb-16 space-y-4">

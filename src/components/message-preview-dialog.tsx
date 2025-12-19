@@ -88,7 +88,7 @@ export function MessagePreviewDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg overflow-hidden border-0 shadow-2xl bg-gradient-to-b from-card to-card/95">
+      <DialogContent className="max-w-[90vw] sm:max-w-md overflow-hidden border-0 shadow-2xl bg-gradient-to-b from-card to-card/95">
         <motion.div
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
