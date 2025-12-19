@@ -626,25 +626,26 @@ export function AddContactDialog({
           )}
         </motion.div>
   
-          <div className="flex items-center justify-between rounded-xl bg-indigo-500/10 p-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 shadow-lg">
-                <Sparkles className="h-3.5 w-3.5 text-white" />
-              </div>
-              <div className="space-y-0.5">
-                <Label className="text-[13px] font-medium">Auto-send</Label>
-                <p className="text-[10px] text-muted-foreground">
-                  Send message automatically
-                </p>
-              </div>
+          <div className="flex items-center justify-between rounded-xl bg-indigo-500/10 p-3"
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 shadow-lg">
+              <Sparkles className="h-3.5 w-3.5 text-white" />
             </div>
-            <Switch
-              checked={formData.autoSendEnabled}
-              onCheckedChange={(checked) =>
-                setFormData((prev) => ({ ...prev, autoSendEnabled: checked }))
-              }
-              className="data-[state=checked]:bg-indigo-600"
-            />
+            <div className="space-y-0.5">
+              <Label className="text-[13px] font-medium">Auto-send</Label>
+              <p className="text-[10px] text-muted-foreground">
+                Send message automatically
+              </p>
+            </div>
+          </div>
+          <Switch
+            checked={formData.autoSendEnabled}
+            onCheckedChange={(checked) =>
+              setFormData((prev) => ({ ...prev, autoSendEnabled: checked }))
+            }
+            className="data-[state=checked]:bg-indigo-600"
+          />
           </div>
     
           <motion.div
