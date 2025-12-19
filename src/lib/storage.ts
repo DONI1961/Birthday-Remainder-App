@@ -193,3 +193,24 @@ export async function getUpcomingBirthdays(days: number = 30): Promise<Contact[]
     .sort((a, b) => a.daysUntil - b.daysUntil)
     .map(item => item.contact);
 }
+
+export async function uploadPhoto(file: File): Promise<string> {
+  const fileExt = file.name.split('.').pop();
+  const fileName = `${crypto.randomUUID()}.${fileExt}`;
+  const filePath = `${fileName}`;
+
+  const { error: uploadError } = await supabase.storage
+    .from('contact-photos')
+    .upload(filePath, file);
+
+  if (uploadError) {
+    console.error('Error uploading photo:', uploadError);
+    throw uploadError;
+  }
+
+  const { data } = supabase.storage
+    .from('contact-photos')
+    .getPublicUrl(filePath);
+
+  return data.publicUrl;
+}

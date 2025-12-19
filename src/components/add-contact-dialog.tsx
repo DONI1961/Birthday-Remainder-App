@@ -30,13 +30,15 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { birthdayCards } from "@/lib/birthday-cards";
-import { Plus, X, ImageIcon, Sparkles, BookUser } from "lucide-react";
+import { Plus, X, ImageIcon, Sparkles, BookUser, Upload, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { motion } from "framer-motion";
 import { Contacts } from "@capacitor-community/contacts";
 import { Capacitor } from "@capacitor/core";
+import { uploadPhoto } from "@/lib/storage";
+import { useRef } from "react";
 
 interface AddContactDialogProps {
   open: boolean;
@@ -91,8 +93,10 @@ export function AddContactDialog({
   prefillData,
 }: AddContactDialogProps) {
   const [showGallery, setShowGallery] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
   const [formData, setFormData] = useState<Partial<Contact>>(defaultFormData);
   const isDesktop = useMediaQuery("(min-width: 768px)");
+  const fileInputRef = useRef<HTMLInputElement>(null);
   
   useEffect(() => {
     if (open) {
@@ -104,8 +108,32 @@ export function AddContactDialog({
         setFormData(defaultFormData);
       }
       setShowGallery(false);
+      setIsUploading(false);
     }
   }, [open, editContact, prefillData]);
+
+  const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      toast.error('Please select an image file');
+      return;
+    }
+
+    try {
+      setIsUploading(true);
+      const url = await uploadPhoto(file);
+      addPhoto(url);
+      toast.success('Photo uploaded successfully');
+    } catch (error) {
+      console.error('Error uploading photo:', error);
+      toast.error('Failed to upload photo');
+    } finally {
+      setIsUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
 
   const handleSubmit = () => {
     if (!formData.name || !formData.whatsappNumber) {
@@ -388,105 +416,143 @@ export function AddContactDialog({
           </p>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="space-y-2"
-        >
-          <Label className="text-xs font-medium">Photos</Label>
-          <div className="flex flex-wrap gap-2">
-            {formData.photos?.map((photo, index) => (
-              <motion.div
-                key={index}
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                className="relative h-16 w-16 overflow-hidden rounded-xl shadow-lg"
-              >
-                <img
-                  src={photo}
-                  alt=""
-                  className="h-full w-full object-cover"
-                />
-                <button
-                  onClick={() => removePhoto(index)}
-                  className="absolute right-1 top-1 rounded-full bg-black/50 p-1 text-white active:bg-black/70"
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="space-y-2"
+          >
+            <Label className="text-xs font-medium">Photos</Label>
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={handleFileUpload}
+              accept="image/*"
+              className="hidden"
+            />
+            <div className="flex flex-wrap gap-2">
+              {formData.photos?.map((photo, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  className="relative h-16 w-16 overflow-hidden rounded-xl shadow-lg"
                 >
-                  <X className="h-3 w-3" />
-                </button>
-              </motion.div>
-            ))}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setShowGallery(!showGallery)}
-              className="flex h-16 w-16 items-center justify-center rounded-xl border-2 border-dashed border-indigo-300/50 hover:border-indigo-500/50 hover:bg-indigo-50/50 transition-colors"
-            >
-              <Plus className="h-5 w-5 text-indigo-500" />
-            </motion.button>
-          </div>
-          {showGallery && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              className="rounded-xl border bg-gradient-to-br from-indigo-50/50 to-indigo-50/50 dark:from-indigo-950/20 dark:to-indigo-950/20 p-3 space-y-3 mt-2"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium flex items-center gap-2">
-                  <ImageIcon className="h-4 w-4 text-indigo-500" />
-                  Select from Gallery
-                </span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-8 w-8 p-0"
-                  onClick={() => setShowGallery(false)}
-                >
-                  <X className="h-4 w-4" />
-                </Button>
-              </div>
-              <div className="grid grid-cols-4 gap-2">
-                {birthdayCards.slice(0, 8).map((card) => (
-                  <motion.button
-                    key={card.id}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => addPhoto(card.url)}
-                    className="aspect-square overflow-hidden rounded-lg ring-offset-2 hover:ring-2 hover:ring-indigo-500 transition-all"
+                  <img
+                    src={photo}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
+                  <button
+                    onClick={() => removePhoto(index)}
+                    className="absolute right-1 top-1 rounded-full bg-black/50 p-1 text-white active:bg-black/70"
                   >
-                    <img
-                      src={card.url}
-                      alt={card.name}
-                      className="h-full w-full object-cover"
-                    />
-                  </motion.button>
-                ))}
-              </div>
-              <div className="flex gap-2">
-                <Input
-                  placeholder="Or paste image URL..."
-                  id="customUrl"
-                  className="text-sm h-10 rounded-xl"
-                />
-                <Button
-                  size="sm"
-                  className="h-10 rounded-xl px-4 bg-indigo-600 hover:bg-indigo-700 text-white"
-                  onClick={() => {
-                    const input = document.getElementById(
-                      "customUrl"
-                    ) as HTMLInputElement;
-                    if (input.value) {
-                      addPhoto(input.value);
-                      input.value = "";
-                    }
-                  }}
-                >
-                  Add
-                </Button>
-              </div>
-            </motion.div>
-          )}
-        </motion.div>
+                    <X className="h-3 w-3" />
+                  </button>
+                </motion.div>
+              ))}
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                disabled={isUploading}
+                onClick={() => setShowGallery(!showGallery)}
+                className="flex h-16 w-16 items-center justify-center rounded-xl border-2 border-dashed border-indigo-300/50 hover:border-indigo-500/50 hover:bg-indigo-50/50 transition-colors disabled:opacity-50"
+              >
+                {isUploading ? (
+                  <Loader2 className="h-5 w-5 text-indigo-500 animate-spin" />
+                ) : (
+                  <Plus className="h-5 w-5 text-indigo-500" />
+                )}
+              </motion.button>
+            </div>
+            {showGallery && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                className="rounded-xl border bg-gradient-to-br from-indigo-50/50 to-indigo-50/50 dark:from-indigo-950/20 dark:to-indigo-950/20 p-3 space-y-3 mt-2"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium flex items-center gap-2">
+                    <ImageIcon className="h-4 w-4 text-indigo-500" />
+                    Select Photo
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 w-8 p-0"
+                    onClick={() => setShowGallery(false)}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <Button
+                    variant="outline"
+                    className="h-10 rounded-xl gap-2 border-indigo-200/50 hover:bg-indigo-50"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={isUploading}
+                  >
+                    {isUploading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Upload className="h-4 w-4 text-indigo-500" />
+                    )}
+                    Upload from Device
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="h-10 rounded-xl gap-2 border-indigo-200/50 hover:bg-indigo-50"
+                    onClick={() => {
+                      const input = document.getElementById("customUrl") as HTMLInputElement;
+                      if (input?.value) {
+                        addPhoto(input.value);
+                        input.value = "";
+                      }
+                    }}
+                  >
+                    <Plus className="h-4 w-4 text-indigo-500" />
+                    Use URL
+                  </Button>
+                </div>
+
+                <div className="relative">
+                  <div className="absolute inset-0 flex items-center">
+                    <span className="w-full border-t border-indigo-100" />
+                  </div>
+                  <div className="relative flex justify-center text-[10px] uppercase">
+                    <span className="bg-white dark:bg-zinc-900 px-2 text-indigo-400 font-medium">Or choose from preset cards</span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-4 gap-2">
+                  {birthdayCards.slice(0, 8).map((card) => (
+                    <motion.button
+                      key={card.id}
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => addPhoto(card.url)}
+                      className="aspect-square overflow-hidden rounded-lg ring-offset-2 hover:ring-2 hover:ring-indigo-500 transition-all"
+                    >
+                      <img
+                        src={card.url}
+                        alt={card.name}
+                        className="h-full w-full object-cover"
+                      />
+                    </motion.button>
+                  ))}
+                </div>
+                <div className="flex gap-2">
+                  <Input
+                    placeholder="Paste image URL here..."
+                    id="customUrl"
+                    className="text-sm h-10 rounded-xl border-indigo-200/50"
+                  />
+                </div>
+              </motion.div>
+            )}
+          </motion.div>
+
 
         <motion.div
           initial={{ opacity: 0, y: 10 }}
