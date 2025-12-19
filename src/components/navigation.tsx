@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Cake, Users, History, ImageIcon, CalendarDays } from "lucide-react";
+import { Cake, Users, History, ImageIcon, CalendarDays, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -11,7 +11,9 @@ const navItems = [
   { href: "/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/history", label: "History", icon: History },
   { href: "/gallery", label: "Gallery", icon: ImageIcon },
+  { href: "/profile", label: "Profile", icon: User },
 ];
+
 
 export function Navigation() {
   const pathname = usePathname();
@@ -40,7 +42,7 @@ export function Navigation() {
                   key={item.href}
                   href={item.href}
                     className={cn(
-                      "flex flex-col items-center justify-center gap-1 rounded-2xl px-2 py-1 text-[9px] font-medium transition-all active:scale-95 min-w-[48px] min-h-[44px] md:flex-row md:gap-3 md:px-4 md:py-2.5 md:text-[13px] md:min-h-0 md:justify-start md:rounded-full",
+                      "flex flex-col items-center justify-center gap-1 rounded-2xl px-2 py-1 text-[9px] font-medium transition-all active:scale-95 min-w-[48px] min-h-[38px] md:flex-row md:gap-3 md:px-4 md:py-2.5 md:text-[13px] md:min-h-0 md:justify-start md:rounded-full",
                       isActive
                         ? "bg-white text-zinc-900 shadow-[0_0_30px_rgba(255,255,255,0.15)]"
                         : "text-zinc-500 hover:bg-white/5 hover:text-white"

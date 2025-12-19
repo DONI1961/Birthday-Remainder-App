@@ -14,6 +14,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
   Cake, 
   Search, 
+  Sparkles,
   ChevronLeft,
   ChevronRight,
   ArrowRight,

@@ -26,6 +26,9 @@ export const viewport: Viewport = {
   themeColor: "#d97706",
 };
 
+import { AuthWrapper } from "@/components/auth-wrapper";
+import { CapacitorManager } from "@/components/capacitor-manager";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -38,20 +41,23 @@ export default function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body className="antialiased overscroll-none">
-<ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <AutoSendProvider>
-              <OnboardingProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <AutoSendProvider>
+            <OnboardingProvider>
+              <AuthWrapper>
+                <CapacitorManager />
                 {children}
-              </OnboardingProvider>
-            </AutoSendProvider>
-            <Toaster position="top-center" />
-            <VisualEditsMessenger />
-          </ThemeProvider>
+              </AuthWrapper>
+            </OnboardingProvider>
+          </AutoSendProvider>
+          <Toaster position="top-center" />
+          <VisualEditsMessenger />
+        </ThemeProvider>
       </body>
     </html>
   );

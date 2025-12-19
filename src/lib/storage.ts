@@ -53,9 +53,13 @@ function logToCamelCase(row: Record<string, unknown>): MessageLog {
 }
 
 export async function getContacts(): Promise<Contact[]> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+
   const { data, error } = await supabase
     .from('contacts')
     .select('*')
+    .eq('user_id', user.id)
     .order('name');
   
   if (error) {
@@ -67,9 +71,12 @@ export async function getContacts(): Promise<Contact[]> {
 }
 
 export async function addContact(contact: Contact): Promise<void> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error('Not authenticated');
+
   const { error } = await supabase
     .from('contacts')
-    .insert(toSnakeCase(contact));
+    .insert({ ...toSnakeCase(contact), user_id: user.id });
   
   if (error) {
     console.error('Error adding contact:', error);
@@ -78,13 +85,17 @@ export async function addContact(contact: Contact): Promise<void> {
 }
 
 export async function updateContact(contact: Contact): Promise<void> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error('Not authenticated');
+
   const { error } = await supabase
     .from('contacts')
     .update({
       ...toSnakeCase(contact),
       updated_at: new Date().toISOString(),
     })
-    .eq('id', contact.id);
+    .eq('id', contact.id)
+    .eq('user_id', user.id);
   
   if (error) {
     console.error('Error updating contact:', error);
@@ -93,10 +104,14 @@ export async function updateContact(contact: Contact): Promise<void> {
 }
 
 export async function deleteContact(id: string): Promise<void> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error('Not authenticated');
+
   const { error } = await supabase
     .from('contacts')
     .delete()
-    .eq('id', id);
+    .eq('id', id)
+    .eq('user_id', user.id);
   
   if (error) {
     console.error('Error deleting contact:', error);
@@ -105,10 +120,14 @@ export async function deleteContact(id: string): Promise<void> {
 }
 
 export async function getContactById(id: string): Promise<Contact | undefined> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return undefined;
+
   const { data, error } = await supabase
     .from('contacts')
     .select('*')
     .eq('id', id)
+    .eq('user_id', user.id)
     .single();
   
   if (error || !data) return undefined;
@@ -116,9 +135,13 @@ export async function getContactById(id: string): Promise<Contact | undefined> {
 }
 
 export async function getMessageLogs(): Promise<MessageLog[]> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+
   const { data, error } = await supabase
     .from('message_logs')
     .select('*')
+    .eq('user_id', user.id)
     .order('sent_at', { ascending: false });
   
   if (error) {
@@ -130,6 +153,9 @@ export async function getMessageLogs(): Promise<MessageLog[]> {
 }
 
 export async function addMessageLog(log: MessageLog): Promise<void> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error('Not authenticated');
+
   const { error } = await supabase
     .from('message_logs')
     .insert({
@@ -141,6 +167,7 @@ export async function addMessageLog(log: MessageLog): Promise<void> {
       message_preview: log.messagePreview,
       image_used: log.imageUsed,
       error_message: log.errorMessage,
+      user_id: user.id,
     });
   
   if (error) {
@@ -150,6 +177,9 @@ export async function addMessageLog(log: MessageLog): Promise<void> {
 }
 
 export async function getTodaysBirthdays(): Promise<Contact[]> {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return [];
+
   const today = new Date();
   const currentDay = today.getDate();
   const currentMonth = today.getMonth() + 1;
@@ -157,6 +187,7 @@ export async function getTodaysBirthdays(): Promise<Contact[]> {
   const { data, error } = await supabase
     .from('contacts')
     .select('*')
+    .eq('user_id', user.id)
     .eq('birthday_day', currentDay)
     .eq('birthday_month', currentMonth);
   
