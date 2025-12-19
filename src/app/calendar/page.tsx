@@ -221,9 +221,9 @@ export default function CalendarPage() {
                         week: "flex w-full mt-1 md:mt-2",
                         day: "relative p-0 text-center flex-1 aspect-square flex items-center justify-center",
                         day_button: cn(
-                          "h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 lg:h-11 lg:w-11 p-0 font-light text-[11px] md:text-base transition-all rounded-full flex items-center justify-center hover:bg-white/10 hover:text-white z-10 relative overflow-visible"
+                          "h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 lg:h-11 lg:w-11 p-0 font-light text-[11px] md:text-base transition-all rounded-full flex items-center justify-center hover:bg-white/10 hover:text-white z-10 relative overflow-visible data-[selected-single=true]:bg-indigo-600! data-[selected-single=true]:text-white! data-[selected-single=true]:shadow-[0_0_20px_rgba(79,70,229,0.4)] data-[selected-single=true]:scale-110"
                         ),
-                        day_selected: "bg-indigo-600 text-white font-medium shadow-[0_0_20px_rgba(79,70,229,0.4)] hover:bg-indigo-500 hover:text-white z-20 scale-110",
+                        day_selected: "z-20",
                         day_today: "bg-transparent text-indigo-400 font-bold ring-2 ring-indigo-500/30 ring-offset-2 ring-offset-zinc-900 z-10",
                         day_outside: "text-zinc-800 opacity-20",
                         today: "bg-transparent", // Override base shadcn today bg
@@ -232,7 +232,7 @@ export default function CalendarPage() {
                         birthday: (date) => contacts.some(c => c.birthdayDay === date.getDate() && c.birthdayMonth === date.getMonth() + 1)
                       }}
                       modifiersClassNames={{
-                        birthday: "after:absolute after:top-0 after:right-0 after:h-1.5 after:w-1.5 after:rounded-full after:bg-rose-500 after:shadow-[0_0_5px_rgba(244,63,94,0.8)] before:absolute before:inset-0 before:rounded-full before:bg-rose-500/5 before:pointer-events-none"
+                        birthday: "relative [&>button]:after:absolute [&>button]:after:top-1 [&>button]:after:right-1 [&>button]:after:h-2 [&>button]:after:w-2 [&>button]:after:rounded-full [&>button]:after:bg-rose-500 [&>button]:after:shadow-[0_0_8px_rgba(244,63,94,0.6)] [&>button]:after:z-20 [&>button]:before:absolute [&>button]:before:inset-1 [&>button]:before:rounded-full [&>button]:before:bg-rose-500/10 [&>button]:before:pointer-events-none"
                       }}
                     />
                   </div>
