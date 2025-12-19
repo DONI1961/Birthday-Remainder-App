@@ -141,6 +141,12 @@ export function AddContactDialog({
       return;
     }
 
+    const digits = formData.whatsappNumber.replace(/\D/g, "");
+    if (digits.length < 10) {
+      toast.error("Please enter a full WhatsApp number with country code (e.g., +1234567890)");
+      return;
+    }
+
     const contact: Contact = {
       id: editContact?.id || crypto.randomUUID(),
       name: formData.name!,
