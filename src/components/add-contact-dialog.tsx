@@ -720,15 +720,15 @@ export function AddContactDialog({
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
         <DrawerContent className="max-h-[92dvh]">
-          <div className="flex flex-col h-[92dvh] max-h-[92dvh]">
-            <div className="mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted flex-none" />
+          <div className="flex flex-col max-h-[92dvh]">
+            <div className="mx-auto mt-4 h-1.5 w-[60px] rounded-full bg-muted flex-none" />
             <DrawerHeader className="pb-2 flex-none">
               <DrawerTitle className="text-xl text-indigo-500">
                 {editContact ? "Edit Contact" : "Add New Contact"}
               </DrawerTitle>
             </DrawerHeader>
             
-            <div className="flex-1 min-h-0 px-4">
+            <div className="flex-1 min-h-0 px-4 overflow-hidden">
               <ScrollArea className="h-full">
                 <div className="pb-10">
                   {formContent}
@@ -736,19 +736,19 @@ export function AddContactDialog({
               </ScrollArea>
             </div>
   
-              <DrawerFooter className="pt-3 pb-8 border-t bg-background/95 backdrop-blur-md flex-none">
-                <div className="flex flex-col gap-2">
-                  <Button 
-                    onClick={handleSubmit} 
-                    className="h-8 rounded-xl w-full bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white text-xs"
-                  >
-                    Save Contact
-                  </Button>
-                  <DrawerClose asChild>
-                    <Button variant="outline" className="h-8 rounded-xl text-xs">Cancel</Button>
-                  </DrawerClose>
-                </div>
-              </DrawerFooter>
+            <DrawerFooter className="pt-3 pb-8 border-t bg-background/95 backdrop-blur-md flex-none">
+              <div className="flex flex-col gap-2">
+                <Button 
+                  onClick={handleSubmit} 
+                  className="h-10 rounded-xl w-full bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white text-sm font-medium"
+                >
+                  Save Contact
+                </Button>
+                <DrawerClose asChild>
+                  <Button variant="outline" className="h-10 rounded-xl text-sm">Cancel</Button>
+                </DrawerClose>
+              </div>
+            </DrawerFooter>
           </div>
         </DrawerContent>
       </Drawer>

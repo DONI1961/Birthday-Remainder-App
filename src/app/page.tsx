@@ -149,11 +149,11 @@ function DashboardContent() {
       <ImmersiveBackground />
       <Navigation />
       
-      <main className="flex-1 pb-32 md:pb-12 overflow-y-auto overflow-x-hidden selection:bg-indigo-500/30">
-        <div className="mx-auto max-w-5xl px-6 py-8 md:px-12 lg:py-16">
+      <main className="flex-1 pb-24 md:pb-12 overflow-y-auto overflow-x-hidden selection:bg-indigo-500/30">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 md:px-12 lg:py-16">
           
           {/* Premium Header */}
-          <header className="mb-12 space-y-4">
+          <header className="mb-10 lg:mb-12 space-y-4">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -170,11 +170,11 @@ function DashboardContent() {
                 transition={{ delay: 0.1 }}
                 className="space-y-3"
               >
-                <h1 className="font-serif text-4xl md:text-6xl font-light tracking-tight text-white leading-[0.9]">
+                <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-white leading-[0.9]">
                   Birthday<br />
                   <span className="italic font-normal text-indigo-500">Wishes</span>
                 </h1>
-                <p className="text-zinc-500 text-base font-light max-w-md leading-relaxed">
+                <p className="text-zinc-500 text-sm sm:text-base font-light max-w-md leading-relaxed">
                   Never miss a celebration. Keep your loved ones close.
                 </p>
               </motion.div>
