@@ -20,17 +20,17 @@ export function Navigation() {
     <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/5 bg-zinc-950/80 backdrop-blur-2xl md:relative md:bottom-auto md:border-t-0 md:border-r md:border-white/5 md:bg-zinc-950/50 safe-area-bottom">
         <div className="flex items-center justify-around px-2 pb-2 pt-2 md:flex-col md:items-stretch md:justify-start md:gap-1.5 md:p-5" style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom, 0px))" }}>
           
-          <div className="hidden md:flex md:mb-8 md:items-center md:gap-3">
-                <Link href="/" className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white shadow-[0_0_30px_rgba(255,255,255,0.15)]">
-                    <Cake className="h-4 w-4 text-zinc-900" />
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="font-serif text-sm font-light text-white leading-none">Birthday</span>
-                    <span className="font-serif text-sm italic text-indigo-400 leading-none">Wishes</span>
-                  </div>
-                </Link>
-            </div>
+            <div className="hidden md:flex md:mb-6 md:items-center md:gap-3">
+                  <Link href="/" className="flex items-center gap-2">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white shadow-[0_0_30px_rgba(255,255,255,0.15)]">
+                      <Cake className="h-3.5 w-3.5 text-zinc-900" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="font-serif text-[13px] font-light text-white leading-none">Birthday</span>
+                      <span className="font-serif text-[13px] italic text-indigo-400 leading-none">Wishes</span>
+                    </div>
+                  </Link>
+              </div>
   
             {navItems.map((item) => {
               const Icon = item.icon;

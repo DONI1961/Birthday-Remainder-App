@@ -246,7 +246,7 @@ export default function Dashboard() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8"
             >
               {statCards.map((stat, index) => (
                 <motion.div
@@ -257,24 +257,24 @@ export default function Dashboard() {
                 >
                   <Card3D 
                     className={cn(
-                      "p-4 rounded-2xl border border-white/5 bg-zinc-900/30 backdrop-blur-xl",
+                      "p-3 rounded-xl border border-white/5 bg-zinc-900/30 backdrop-blur-xl",
                       "hover:border-white/10 transition-all duration-500"
                     )} 
-                    tiltAmount={8}
+                    tiltAmount={4}
                   >
-                    <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-2">
                       <div className={cn(
-                        "h-9 w-9 rounded-xl flex items-center justify-center",
+                        "h-7 w-7 rounded-lg flex items-center justify-center",
                         stat.accent === "indigo" && "bg-indigo-500/10 text-indigo-400",
                         stat.accent === "rose" && "bg-rose-500/10 text-rose-400",
                         stat.accent === "emerald" && "bg-emerald-500/10 text-emerald-400",
                         stat.accent === "amber" && "bg-amber-500/10 text-amber-400",
                       )}>
-                        <stat.icon className="h-4 w-4" />
+                        <stat.icon className="h-3.5 w-3.5" />
                       </div>
                       <div>
-                        <p className="text-[9px] uppercase tracking-[0.2em] text-zinc-600 font-bold mb-0.5">{stat.label}</p>
-                        <p className="text-3xl font-serif text-white">{stat.value}</p>
+                        <p className="text-[8px] uppercase tracking-[0.2em] text-zinc-600 font-bold mb-0.5">{stat.label}</p>
+                        <p className="text-xl font-serif text-white">{stat.value}</p>
                       </div>
                     </div>
                   </Card3D>
@@ -291,17 +291,17 @@ export default function Dashboard() {
               className="mb-12"
             >
               <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3">
                   <div
-                    className="h-10 w-10 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center shadow-lg shadow-rose-500/20"
+                    className="h-8 w-8 rounded-xl bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center shadow-lg shadow-rose-500/20"
                   >
-                    <PartyPopper className="h-5 w-5 text-white" />
+                    <PartyPopper className="h-4 w-4 text-white" />
                   </div>
                   <div>
-                    <h2 className="font-serif text-2xl text-white">
+                    <h2 className="font-serif text-xl text-white">
                       Today&apos;s <span className="text-rose-400 italic">Celebrations</span>
                     </h2>
-                    <p className="text-zinc-500 text-xs font-light">Don&apos;t forget to wish them!</p>
+                    <p className="text-zinc-500 text-[10px] font-light">Don&apos;t forget to wish them!</p>
                   </div>
                 </div>
               </div>
@@ -334,39 +334,39 @@ export default function Dashboard() {
             transition={{ delay: 0.35 }}
           >
               <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-4">
-                  <div className="h-10 w-10 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-                    <CalendarDays className="h-5 w-5 text-indigo-400" />
+                <div className="flex items-center gap-3">
+                  <div className="h-8 w-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                    <CalendarDays className="h-4 w-4 text-indigo-400" />
                   </div>
                   <div>
-                    <h2 className="font-serif text-2xl text-white">
+                    <h2 className="font-serif text-xl text-white">
                       Upcoming <span className="text-indigo-400 italic">Events</span>
                     </h2>
-                    <p className="text-zinc-500 text-xs font-light">Plan ahead for your loved ones</p>
+                    <p className="text-zinc-500 text-[10px] font-light">Plan ahead for your loved ones</p>
                   </div>
                 </div>
               </div>
               
               {upcomingBirthdays.length === 0 ? (
-                <Card3D className="border border-dashed border-zinc-800 bg-zinc-900/20 rounded-[24px]" tiltAmount={5}>
-                  <div className="flex flex-col items-center justify-center py-10 text-center px-6">
-                    <div className="relative mb-4">
-                      <div className="h-16 w-16 rounded-full border border-dashed border-zinc-700 flex items-center justify-center">
-                        <Users className="h-6 w-6 text-zinc-700" />
+                <Card3D className="border border-dashed border-zinc-800 bg-zinc-900/20 rounded-[20px]" tiltAmount={4}>
+                  <div className="flex flex-col items-center justify-center py-8 text-center px-6">
+                    <div className="relative mb-3">
+                      <div className="h-12 w-12 rounded-full border border-dashed border-zinc-700 flex items-center justify-center">
+                        <Users className="h-4 w-4 text-zinc-700" />
                       </div>
                       <div className="absolute inset-0 bg-indigo-500/5 blur-3xl rounded-full" />
                     </div>
-                    <h3 className="font-serif text-xl text-zinc-400 mb-1">No contacts yet</h3>
-                    <p className="text-zinc-600 font-light text-sm mb-6 max-w-xs">
+                    <h3 className="font-serif text-lg text-zinc-400 mb-0.5">No contacts yet</h3>
+                    <p className="text-zinc-600 font-light text-[10px] mb-4 max-w-xs">
                       Add friends and family to never miss their birthdays
                     </p>
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                       <Button 
                         onClick={() => setShowAddDialog(true)} 
                         size="sm" 
-                        className="gap-2 rounded-full px-6 h-9 bg-white text-black hover:bg-zinc-200 shadow-lg"
+                        className="gap-2 rounded-full px-5 h-8 bg-white text-black hover:bg-zinc-200 shadow-lg text-xs"
                       >
-                        <Plus className="h-3.5 w-3.5" />
+                        <Plus className="h-3 w-3" />
                         Add Contact
                       </Button>
                     </motion.div>
