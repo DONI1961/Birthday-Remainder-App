@@ -216,7 +216,7 @@ export function AddContactDialog({
         return;
       }
 
-      const permission = await Contacts.getPermissions();
+      const permission = await Contacts.checkPermissions();
       if (permission.contacts !== "granted") {
         const request = await Contacts.requestPermissions();
         if (request.contacts !== "granted") {
@@ -225,11 +225,17 @@ export function AddContactDialog({
         }
       }
 
-      const result = await Contacts.pickContact();
+      const result = await Contacts.pickContact({
+        projection: {
+          name: true,
+          phones: true,
+          birthday: true,
+        }
+      });
       if (result.contact) {
         const { contact } = result;
-        const name = contact.displayName || `${contact.name?.given || ""} ${contact.name?.family || ""}`.trim();
-        let phone = contact.phoneNumbers?.[0]?.number?.replace(/[\s\-\(\)]/g, "") || "";
+        const name = contact.name?.display || `${contact.name?.given || ""} ${contact.name?.family || ""}`.trim();
+        let phone = contact.phones?.[0]?.number?.replace(/[\s\-\(\)]/g, "") || "";
         
         const matched = countryCodes.find(c => phone.startsWith(c.code));
         if (matched) {

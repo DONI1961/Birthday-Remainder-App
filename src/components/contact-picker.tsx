@@ -77,7 +77,7 @@ export function ContactPicker({
           return;
         }
 
-        const permission = await Contacts.getPermissions();
+        const permission = await Contacts.checkPermissions();
       if (permission.contacts !== "granted") {
         const request = await Contacts.requestPermissions();
         if (request.contacts !== "granted") {
@@ -109,17 +109,17 @@ export function ContactPicker({
             .toUpperCase()
             .slice(0, 2);
 
-          return {
-            id: c.contactId || crypto.randomUUID(),
-            name,
-            phone,
-            birthday: c.birthday ? {
-              day: c.birthday.day,
-              month: c.birthday.month,
-              year: c.birthday.year,
-            } : undefined,
-            initials,
-          };
+            return {
+              id: c.contactId || crypto.randomUUID(),
+              name,
+              phone,
+              birthday: c.birthday ? {
+                day: c.birthday.day || undefined,
+                month: c.birthday.month || undefined,
+                year: c.birthday.year || undefined,
+              } : undefined,
+              initials,
+            };
         })
         .sort((a, b) => a.name.localeCompare(b.name));
 
