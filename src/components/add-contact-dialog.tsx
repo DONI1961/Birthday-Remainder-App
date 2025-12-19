@@ -68,6 +68,25 @@ const vibes: { value: MessageVibe; label: string; emoji: string }[] = [
   { value: "romantic", label: "Romantic", emoji: "💕" },
 ];
 
+const countryCodes = [
+  { name: "India", code: "+91", flag: "🇮🇳" },
+  { name: "United States", code: "+1", flag: "🇺🇸" },
+  { name: "United Kingdom", code: "+44", flag: "🇬🇧" },
+  { name: "Australia", code: "+61", flag: "🇦🇺" },
+  { name: "Canada", code: "+1", flag: "🇨🇦" },
+  { name: "Germany", code: "+49", flag: "🇩🇪" },
+  { name: "France", code: "+33", flag: "🇫🇷" },
+  { name: "Singapore", code: "+65", flag: "🇸🇬" },
+  { name: "UAE", code: "+971", flag: "🇦🇪" },
+  { name: "Saudi Arabia", code: "+966", flag: "🇸🇦" },
+  { name: "Pakistan", code: "+92", flag: "🇵🇰" },
+  { name: "Bangladesh", code: "+880", flag: "🇧🇩" },
+  { name: "Malaysia", code: "+60", flag: "🇲🇾" },
+  { name: "Indonesia", code: "+62", flag: "🇮🇩" },
+  { name: "Sri Lanka", code: "+94", flag: "🇱🇰" },
+  { name: "Nepal", code: "+977", flag: "🇳🇵" },
+].sort((a, b) => a.name.localeCompare(b.name));
+
 const months = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
@@ -94,16 +113,30 @@ export function AddContactDialog({
 }: AddContactDialogProps) {
   const [showGallery, setShowGallery] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
-  const [formData, setFormData] = useState<Partial<Contact>>(defaultFormData);
-  const isDesktop = useMediaQuery("(min-width: 768px)");
+    const [formData, setFormData] = useState<Partial<Contact>>(defaultFormData);
+    const [selectedCountryCode, setSelectedCountryCode] = useState("+91");
+    const isDesktop = useMediaQuery("(min-width: 768px)");
   const fileInputRef = useRef<HTMLInputElement>(null);
   
-  useEffect(() => {
+    useEffect(() => {
     if (open) {
       if (editContact) {
         setFormData(editContact);
+        // Try to match country code from the number
+        const matched = countryCodes.find(c => editContact.whatsappNumber.startsWith(c.code));
+        if (matched) {
+          setSelectedCountryCode(matched.code);
+          setFormData(prev => ({ ...prev, whatsappNumber: editContact.whatsappNumber.replace(matched.code, "") }));
+        }
       } else if (prefillData) {
         setFormData({ ...defaultFormData, ...prefillData });
+        if (prefillData.whatsappNumber) {
+          const matched = countryCodes.find(c => prefillData.whatsappNumber?.startsWith(c.code));
+          if (matched) {
+            setSelectedCountryCode(matched.code);
+            setFormData(prev => ({ ...prev, whatsappNumber: prefillData.whatsappNumber?.replace(matched.code, "") }));
+          }
+        }
       } else {
         setFormData(defaultFormData);
       }
@@ -135,22 +168,24 @@ export function AddContactDialog({
     }
   };
 
-  const handleSubmit = () => {
+    const handleSubmit = () => {
     if (!formData.name || !formData.whatsappNumber) {
       toast.error("Please fill in name and WhatsApp number");
       return;
     }
 
-    const digits = formData.whatsappNumber.replace(/\D/g, "");
+    const fullNumber = selectedCountryCode + formData.whatsappNumber.replace(/\D/g, "");
+    const digits = fullNumber.replace(/\D/g, "");
+    
     if (digits.length < 10) {
-      toast.error("Please enter a full WhatsApp number with country code (e.g., +1234567890)");
+      toast.error("Please enter a valid WhatsApp number");
       return;
     }
 
     const contact: Contact = {
       id: editContact?.id || crypto.randomUUID(),
       name: formData.name!,
-      whatsappNumber: formData.whatsappNumber!,
+      whatsappNumber: fullNumber,
       birthdayDay: formData.birthdayDay || 1,
       birthdayMonth: formData.birthdayMonth || 1,
       birthdayYear: formData.birthdayYear,
@@ -191,22 +226,29 @@ export function AddContactDialog({
         }
       }
 
-      const result = await Contacts.pickContact();
-      if (result.contact) {
-        const { contact } = result;
-        const name = contact.displayName || `${contact.name?.given || ""} ${contact.name?.family || ""}`.trim();
-        const phone = contact.phoneNumbers?.[0]?.number?.replace(/[\s\-\(\)]/g, "") || "";
-        
-        const birthday = contact.birthday;
-        
-        setFormData((prev) => ({
-          ...prev,
-          name: name || prev.name,
-          whatsappNumber: phone || prev.whatsappNumber,
-          birthdayDay: birthday?.day || prev.birthdayDay,
-          birthdayMonth: birthday?.month || prev.birthdayMonth,
-          birthdayYear: birthday?.year || prev.birthdayYear,
-        }));
+        const result = await Contacts.pickContact();
+        if (result.contact) {
+          const { contact } = result;
+          const name = contact.displayName || `${contact.name?.given || ""} ${contact.name?.family || ""}`.trim();
+          let phone = contact.phoneNumbers?.[0]?.number?.replace(/[\s\-\(\)]/g, "") || "";
+          
+          // If phone starts with a known country code, extract it
+          const matched = countryCodes.find(c => phone.startsWith(c.code));
+          if (matched) {
+            setSelectedCountryCode(matched.code);
+            phone = phone.replace(matched.code, "");
+          }
+
+          const birthday = contact.birthday;
+          
+          setFormData((prev) => ({
+            ...prev,
+            name: name || prev.name,
+            whatsappNumber: phone || prev.whatsappNumber,
+            birthdayDay: birthday?.day || prev.birthdayDay,
+            birthdayMonth: birthday?.month || prev.birthdayMonth,
+            birthdayYear: birthday?.year || prev.birthdayYear,
+          }));
         
         toast.success("Contact imported!");
       }
@@ -263,27 +305,49 @@ export function AddContactDialog({
           />
         </motion.div>
         
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="space-y-2"
-        >
-          <Label htmlFor="phone" className="text-xs font-medium">WhatsApp Number</Label>
-          <Input
-            id="phone"
-            value={formData.whatsappNumber}
-            onChange={(e) =>
-              setFormData((prev) => ({
-                ...prev,
-                whatsappNumber: e.target.value,
-              }))
-            }
-            placeholder="+1234567890"
-            className="h-11 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
-            type="tel"
-          />
-      </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="space-y-2"
+          >
+            <Label htmlFor="phone" className="text-xs font-medium">WhatsApp Number</Label>
+            <div className="flex gap-2">
+              <Select
+                value={selectedCountryCode}
+                onValueChange={setSelectedCountryCode}
+              >
+                <SelectTrigger className="h-11 w-[110px] rounded-xl border-indigo-200/50">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <ScrollArea className="h-64">
+                    {countryCodes.map((c) => (
+                      <SelectItem key={`${c.code}-${c.name}`} value={c.code}>
+                        <span className="flex items-center gap-2">
+                          <span>{c.flag}</span>
+                          <span>{c.code}</span>
+                        </span>
+                      </SelectItem>
+                    ))}
+                  </ScrollArea>
+                </SelectContent>
+              </Select>
+              <Input
+                id="phone"
+                value={formData.whatsappNumber}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    whatsappNumber: e.target.value,
+                  }))
+                }
+                placeholder="1234567890"
+                className="h-11 flex-1 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
+                type="tel"
+              />
+            </div>
+        </motion.div>
 
       <motion.div
         initial={{ opacity: 0, y: 10 }}
