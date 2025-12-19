@@ -300,7 +300,7 @@ export function AddContactDialog({
           placeholder="John Doe"
           className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
         />
-      </motion.div>
+        </motion.div>
       
       <motion.div
         initial={{ opacity: 0, y: 10 }}
@@ -640,14 +640,14 @@ export function AddContactDialog({
             }
             className="data-[state=checked]:bg-indigo-600"
           />
-        </motion.div>
-  
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="space-y-2"
-        >
+          </div>
+    
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="space-y-2"
+          >
           <Label className="text-xs font-medium">Send Time</Label>
           <Input
             type="time"
