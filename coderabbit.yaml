@@ -1,0 +1,16 @@
+# Yaml file for CodeRabbit configuration
+
+language: "en-US"
+early_access: true
+reviews:
+  profile: "comprehensive"
+  request_changes_workflow: false
+  high_level_summary: true
+  auto_review:
+    enabled: true
+    ignore_title_keywords:
+      - "WIP"
+      - "Draft"
+  drafts: false
+chat:
+  auto_reply: true
