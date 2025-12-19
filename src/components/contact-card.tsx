@@ -59,12 +59,12 @@ export function ContactCard({
       onClick={() => onPreview(contact)}
     >
       <div className={cn(isToday && "bg-gradient-to-br from-rose-500/5 to-orange-500/5")}>
-        <div className="flex items-center gap-3 p-4">
+        <div className="flex items-center gap-3 p-3">
           <div className="relative shrink-0">
             {contact.photos[0] ? (
               <motion.div
                 whileHover={{ scale: 1.05 }}
-                className="h-12 w-12 rounded-xl overflow-hidden ring-1 ring-white/10"
+                className="h-10 w-10 rounded-lg overflow-hidden ring-1 ring-white/10"
               >
                 <img
                   src={contact.photos[0]}
@@ -75,9 +75,9 @@ export function ContactCard({
             ) : (
               <motion.div
                 whileHover={{ scale: 1.05 }}
-                className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-rose-600 ring-1 ring-white/10"
+                className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-rose-600 ring-1 ring-white/10"
               >
-                <span className="text-lg font-serif font-light text-white">
+                <span className="text-base font-serif font-light text-white">
                   {contact.name.charAt(0)}
                 </span>
               </motion.div>
@@ -150,7 +150,7 @@ export function ContactCard({
           </div>
         </div>
         
-        <div className="flex items-center justify-between px-4 py-2 bg-zinc-800/20 border-t border-white/5">
+          <div className="flex items-center justify-between px-3 py-1.5 bg-zinc-800/20 border-t border-white/5">
           <div 
             className="flex items-center gap-2"
             onClick={(e) => e.stopPropagation()}

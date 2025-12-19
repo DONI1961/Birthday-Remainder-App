@@ -18,7 +18,7 @@ export function Card3D({
   className,
   containerClassName,
   glareEnabled = true,
-  tiltAmount = 15,
+    tiltAmount = 10,
   onClick,
 }: Card3DProps) {
   const cardRef = useRef<HTMLDivElement>(null);

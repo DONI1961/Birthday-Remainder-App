@@ -291,15 +291,15 @@ export function AddContactDialog({
             Import from Contacts
           </Button>
         </div>
-          <Input
-            id="name"
-            value={formData.name}
-            onChange={(e) =>
-              setFormData((prev) => ({ ...prev, name: e.target.value }))
-            }
-            placeholder="John Doe"
-            className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
-          />
+        <Input
+          id="name"
+          value={formData.name}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, name: e.target.value }))
+          }
+          placeholder="John Doe"
+          className="h-9 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
+        />
       </motion.div>
       
       <motion.div
@@ -314,7 +314,7 @@ export function AddContactDialog({
               value={selectedCountryCode}
               onValueChange={setSelectedCountryCode}
             >
-              <SelectTrigger className="h-8 w-28 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+              <SelectTrigger className="h-9 w-28 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
                 <SelectValue />
               </SelectTrigger>
             <SelectContent>
