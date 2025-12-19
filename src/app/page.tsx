@@ -181,15 +181,15 @@ export default function Dashboard() {
                 transition={{ delay: 0.3 }}
                 className="flex items-center gap-4"
               >
-                <motion.div whileHover={{ scale: 1.05, rotate: 90 }} whileTap={{ scale: 0.95 }}>
-                  <Button 
-                    onClick={() => setShowAddDialog(true)} 
-                    size="icon"
-                    className="h-10 w-10 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)] transition-all duration-500"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </Button>
-                </motion.div>
+                  <motion.div whileHover={{ scale: 1.05, rotate: 90 }} whileTap={{ scale: 0.95 }}>
+                    <Button 
+                      onClick={() => setShowAddDialog(true)} 
+                      size="icon"
+                      className="h-10 w-10 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)] transition-all duration-500"
+                    >
+                      <Plus className="h-5 w-5" />
+                    </Button>
+                  </motion.div>
               </motion.div>
             </div>
           </header>
@@ -370,6 +370,7 @@ export default function Dashboard() {
                   <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                     <Button 
                       onClick={() => setShowAddDialog(true)} 
+                      size="lg" 
                       className="gap-2 rounded-full px-8 h-10 bg-white text-black hover:bg-zinc-200 shadow-lg"
                     >
                       <Plus className="h-4 w-4" />

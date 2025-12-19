@@ -168,34 +168,34 @@ export default function WelcomePage() {
           transition={{ delay: 0.5 }}
           className="flex items-center gap-4"
         >
-            {currentStep > 0 && (
-              <Button
-                variant="ghost"
-                size="lg"
-                onClick={prevStep}
-                className="flex-1 h-12 rounded-full border border-white/10 bg-zinc-900/50 backdrop-blur-sm text-white hover:bg-zinc-800 hover:text-white"
-              >
-                <ChevronLeft className="h-4 w-4 mr-2" />
-                Back
-              </Button>
-            )}
+          {currentStep > 0 && (
             <Button
+              variant="ghost"
               size="lg"
-              onClick={nextStep}
-              className={`flex-1 h-12 rounded-full ${colors.bg} shadow-xl ${colors.glow} hover:opacity-90 transition-all duration-300 text-base font-medium text-white`}
+              onClick={prevStep}
+              className="flex-1 h-16 rounded-full border border-white/10 bg-zinc-900/50 backdrop-blur-sm text-white hover:bg-zinc-800 hover:text-white"
             >
-              {currentStep === onboardingSteps.length - 1 ? (
-                <>
-                  Get Started
-                  <Check className="h-4 w-4 ml-2" />
-                </>
-              ) : (
-                <>
-                  Next
-                  <ChevronRight className="h-4 w-4 ml-1" />
-                </>
-              )}
+              <ChevronLeft className="h-5 w-5 mr-2" />
+              Back
             </Button>
+          )}
+          <Button
+            size="lg"
+            onClick={nextStep}
+            className={`flex-1 h-16 rounded-full ${colors.bg} shadow-xl ${colors.glow} hover:opacity-90 transition-all duration-300 text-lg font-medium text-white`}
+          >
+            {currentStep === onboardingSteps.length - 1 ? (
+              <>
+                Get Started
+                <Check className="h-5 w-5 ml-2" />
+              </>
+            ) : (
+              <>
+                Next
+                <ChevronRight className="h-5 w-5 ml-1" />
+              </>
+            )}
+          </Button>
         </motion.div>
 
         {currentStep < onboardingSteps.length - 1 && (

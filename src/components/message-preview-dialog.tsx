@@ -187,52 +187,52 @@ export function MessagePreviewDialog({
                 </div>
               </motion.div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.25 }}
-                  className="flex items-center gap-2 justify-between"
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25 }}
+                className="flex items-center gap-2 justify-between"
+              >
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={generateAIWish}
+                  disabled={isGenerating}
+                  className="gap-2 bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 hover:from-cyan-500/20 hover:to-indigo-500/20 border-cyan-200 dark:border-cyan-800 transition-all duration-300"
                 >
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={generateAIWish}
-                    disabled={isGenerating}
-                    className="h-8 gap-2 bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 hover:from-cyan-500/20 hover:to-indigo-500/20 border-cyan-200 dark:border-cyan-800 transition-all duration-300"
-                  >
-                    {isGenerating ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    ) : (
-                      <Wand2 className="h-3.5 w-3.5 text-cyan-500" />
-                    )}
-                    <span className="bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text text-transparent font-medium text-xs">
-                      AI Generate
-                    </span>
+                  {isGenerating ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Wand2 className="h-4 w-4 text-cyan-500" />
+                  )}
+                  <span className="bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text text-transparent font-medium">
+                    AI Generate
+                  </span>
+                </Button>
+
+                <div className="flex gap-2">
+                  <Button variant="ghost" size="sm" onClick={regenerateMessage} className="gap-1.5">
+                    <RefreshCw className="h-3.5 w-3.5" />
+                    Shuffle
                   </Button>
-  
-                  <div className="flex gap-2">
-                    <Button variant="ghost" size="sm" onClick={regenerateMessage} className="h-8 gap-1.5 text-xs">
-                      <RefreshCw className="h-3 w-3" />
-                      Shuffle
-                    </Button>
-                    <Button variant="ghost" size="sm" onClick={copyMessage} className="h-8 gap-1.5 text-xs">
-                      <Copy className="h-3 w-3" />
-                      Copy
-                    </Button>
-                  </div>
-                </motion.div>
+                  <Button variant="ghost" size="sm" onClick={copyMessage} className="gap-1.5">
+                    <Copy className="h-3.5 w-3.5" />
+                    Copy
+                  </Button>
+                </div>
+              </motion.div>
             </div>
 
             <DialogFooter className="gap-2 sm:gap-2">
-              <Button variant="outline" onClick={() => onOpenChange(false)} className="rounded-xl h-9">
+              <Button variant="outline" onClick={() => onOpenChange(false)} className="h-9 rounded-xl">
                 Cancel
               </Button>
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                 <Button
                   onClick={() => onSend(contact, message)}
-                  className="gap-2 rounded-xl h-9 bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-600 hover:to-indigo-700 shadow-lg shadow-cyan-500/30"
+                  className="h-9 gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-600 hover:to-indigo-700 shadow-lg shadow-cyan-500/30"
                 >
-                  <Send className="h-3.5 w-3.5" />
+                  <Send className="h-4 w-4" />
                   Send via WhatsApp
                 </Button>
               </motion.div>

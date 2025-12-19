@@ -291,45 +291,45 @@ export function AddContactDialog({
             Import from Contacts
           </Button>
         </div>
-          <Input
-            id="name"
-            value={formData.name}
-            onChange={(e) =>
-              setFormData((prev) => ({ ...prev, name: e.target.value }))
-            }
-            placeholder="John Doe"
-            className="h-9 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
-          />
-        </motion.div>
-        
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="space-y-2"
-        >
-          <Label htmlFor="phone" className="text-xs font-medium">WhatsApp Number</Label>
-          <div className="flex gap-2">
-              <Select
-                value={selectedCountryCode}
-                onValueChange={setSelectedCountryCode}
-              >
-                <SelectTrigger className="h-9 w-28 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
-                  <SelectValue />
-                </SelectTrigger>
-              <SelectContent>
-                <ScrollArea className="h-64">
-                  {countryCodes.map((c) => (
-                    <SelectItem key={`${c.code}-${c.name}`} value={c.code}>
-                      <span className="flex items-center gap-2">
-                        <span>{c.flag}</span>
-                        <span>{c.code}</span>
-                      </span>
-                    </SelectItem>
-                  ))}
-                </ScrollArea>
-              </SelectContent>
-            </Select>
+        <Input
+          id="name"
+          value={formData.name}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, name: e.target.value }))
+          }
+          placeholder="John Doe"
+          className="h-9 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
+        />
+      </motion.div>
+      
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+        className="space-y-2"
+      >
+        <Label htmlFor="phone" className="text-xs font-medium">WhatsApp Number</Label>
+        <div className="flex gap-2">
+            <Select
+              value={selectedCountryCode}
+              onValueChange={setSelectedCountryCode}
+            >
+              <SelectTrigger className="h-9 w-28 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+                <SelectValue />
+              </SelectTrigger>
+            <SelectContent>
+              <ScrollArea className="h-64">
+                {countryCodes.map((c) => (
+                  <SelectItem key={`${c.code}-${c.name}`} value={c.code}>
+                    <span className="flex items-center gap-2">
+                      <span>{c.flag}</span>
+                      <span>{c.code}</span>
+                    </span>
+                  </SelectItem>
+                ))}
+              </ScrollArea>
+            </SelectContent>
+          </Select>
             <Input
               id="phone"
               value={formData.whatsappNumber}
@@ -553,7 +553,7 @@ export function AddContactDialog({
               </Button>
             </div>
 
-              <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2">
                 <Button
                   variant="outline"
                   className="h-9 rounded-xl gap-2 border-indigo-200/50 hover:bg-indigo-50 text-sm"
@@ -619,77 +619,77 @@ export function AddContactDialog({
             </motion.div>
           )}
         </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.35 }}
-        className="flex items-center justify-between rounded-xl bg-indigo-500/10 p-4"
-      >
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 shadow-lg">
-            <Sparkles className="h-4 w-4 text-white" />
-          </div>
-          <div className="space-y-0.5">
-            <Label className="text-sm font-medium">Auto-send</Label>
-            <p className="text-[11px] text-muted-foreground">
-              Send message automatically
-            </p>
-          </div>
-        </div>
-        <Switch
-          checked={formData.autoSendEnabled}
-          onCheckedChange={(checked) =>
-            setFormData((prev) => ({ ...prev, autoSendEnabled: checked }))
-          }
-          className="data-[state=checked]:bg-indigo-600"
-        />
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4 }}
-        className="space-y-2"
-      >
-        <Label className="text-xs font-medium">Send Time</Label>
-        <Input
-          type="time"
-          value={formData.sendTime}
-          onChange={(e) =>
-            setFormData((prev) => ({ ...prev, sendTime: e.target.value }))
-          }
-          className="h-9 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
-        />
-      </motion.div>
-    </div>
-  );
-
-  if (isDesktop) {
-    return (
-      <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-[90vw] sm:max-w-sm max-h-[90dvh] p-0 overflow-hidden border-0 shadow-2xl bg-gradient-to-b from-card to-card/95">
-          <div className="flex flex-col h-full max-h-[90dvh] w-full">
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="p-6 pb-2 flex-none"
-            >
-              <DialogHeader>
-                <DialogTitle className="text-xl text-indigo-500">
-                  {editContact ? "Edit Contact" : "Add New Contact"}
-                </DialogTitle>
-              </DialogHeader>
-            </motion.div>
-
-            <div className="flex-1 min-h-0 px-6">
-              <ScrollArea className="h-full pr-4 -mr-4">
-                <div className="pb-6">
-                  {formContent}
-                </div>
-              </ScrollArea>
+  
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35 }}
+          className="flex items-center justify-between rounded-xl bg-indigo-500/10 p-4"
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 shadow-lg">
+              <Sparkles className="h-4 w-4 text-white" />
             </div>
-
+            <div className="space-y-0.5">
+              <Label className="text-sm font-medium">Auto-send</Label>
+              <p className="text-[11px] text-muted-foreground">
+                Send message automatically
+              </p>
+            </div>
+          </div>
+          <Switch
+            checked={formData.autoSendEnabled}
+            onCheckedChange={(checked) =>
+              setFormData((prev) => ({ ...prev, autoSendEnabled: checked }))
+            }
+            className="data-[state=checked]:bg-indigo-600"
+          />
+        </motion.div>
+  
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="space-y-2"
+        >
+          <Label className="text-xs font-medium">Send Time</Label>
+          <Input
+            type="time"
+            value={formData.sendTime}
+            onChange={(e) =>
+              setFormData((prev) => ({ ...prev, sendTime: e.target.value }))
+            }
+            className="h-9 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
+          />
+        </motion.div>
+      </div>
+    );
+  
+    if (isDesktop) {
+      return (
+        <Dialog open={open} onOpenChange={onOpenChange}>
+          <DialogContent className="max-w-[90vw] sm:max-w-sm max-h-[90dvh] p-0 overflow-hidden border-0 shadow-2xl bg-gradient-to-b from-card to-card/95">
+            <div className="flex flex-col h-full max-h-[90dvh] w-full">
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-6 pb-2 flex-none"
+              >
+                <DialogHeader>
+                  <DialogTitle className="text-xl text-indigo-500">
+                    {editContact ? "Edit Contact" : "Add New Contact"}
+                  </DialogTitle>
+                </DialogHeader>
+              </motion.div>
+  
+              <div className="flex-1 min-h-0 px-6">
+                <ScrollArea className="h-full pr-4 -mr-4">
+                  <div className="pb-6">
+                    {formContent}
+                  </div>
+                </ScrollArea>
+              </div>
+  
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -709,46 +709,46 @@ export function AddContactDialog({
                   </div>
                 </DialogFooter>
               </motion.div>
-          </div>
-        </DialogContent>
-      </Dialog>
-    );
-  }
-
-  return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="max-h-[92dvh]">
-        <div className="flex flex-col h-[92dvh] max-h-[92dvh]">
-          <div className="mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted flex-none" />
-          <DrawerHeader className="pb-2 flex-none">
-            <DrawerTitle className="text-xl text-indigo-500">
-              {editContact ? "Edit Contact" : "Add New Contact"}
-            </DrawerTitle>
-          </DrawerHeader>
-          
-          <div className="flex-1 min-h-0 px-4">
-            <ScrollArea className="h-full">
-              <div className="pb-10">
-                {formContent}
-              </div>
-            </ScrollArea>
-          </div>
-
-          <DrawerFooter className="pt-4 pb-10 border-t bg-background/95 backdrop-blur-md flex-none">
-            <div className="flex flex-col gap-2">
-              <Button 
-                onClick={handleSubmit} 
-                className="h-9 rounded-xl w-full bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white"
-              >
-                Save Contact
-              </Button>
-              <DrawerClose asChild>
-                <Button variant="outline" className="h-9 rounded-xl">Cancel</Button>
-              </DrawerClose>
             </div>
-          </DrawerFooter>
-        </div>
-      </DrawerContent>
-    </Drawer>
-  );
+          </DialogContent>
+        </Dialog>
+      );
+    }
+  
+    return (
+      <Drawer open={open} onOpenChange={onOpenChange}>
+        <DrawerContent className="max-h-[92dvh]">
+          <div className="flex flex-col h-[92dvh] max-h-[92dvh]">
+            <div className="mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted flex-none" />
+            <DrawerHeader className="pb-2 flex-none">
+              <DrawerTitle className="text-xl text-indigo-500">
+                {editContact ? "Edit Contact" : "Add New Contact"}
+              </DrawerTitle>
+            </DrawerHeader>
+            
+            <div className="flex-1 min-h-0 px-4">
+              <ScrollArea className="h-full">
+                <div className="pb-10">
+                  {formContent}
+                </div>
+              </ScrollArea>
+            </div>
+  
+            <DrawerFooter className="pt-4 pb-10 border-t bg-background/95 backdrop-blur-md flex-none">
+              <div className="flex flex-col gap-2">
+                <Button 
+                  onClick={handleSubmit} 
+                  className="h-9 rounded-xl w-full bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white"
+                >
+                  Save Contact
+                </Button>
+                <DrawerClose asChild>
+                  <Button variant="outline" className="h-9 rounded-xl">Cancel</Button>
+                </DrawerClose>
+              </div>
+            </DrawerFooter>
+          </div>
+        </DrawerContent>
+      </Drawer>
+    );
 }

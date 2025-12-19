@@ -21,15 +21,15 @@ export function Navigation() {
       <div className="flex items-center justify-around px-2 pb-2 pt-2 md:flex-col md:items-stretch md:justify-start md:gap-2 md:p-6" style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom, 0px))" }}>
         
         <div className="hidden md:flex md:mb-10 md:items-center md:gap-3">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-[0_0_30px_rgba(255,255,255,0.15)]">
-              <Cake className="h-6 w-6 text-zinc-900" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-serif text-lg font-light text-white">Birthday</span>
-              <span className="font-serif text-lg italic text-indigo-400 -mt-1">Wishes</span>
-            </div>
-          </Link>
+            <Link href="/" className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-[0_0_30px_rgba(255,255,255,0.15)]">
+                <Cake className="h-5 w-5 text-zinc-900" />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-serif text-base font-light text-white leading-none">Birthday</span>
+                <span className="font-serif text-base italic text-indigo-400 leading-none">Wishes</span>
+              </div>
+            </Link>
         </div>
 
         {navItems.map((item) => {
@@ -39,12 +39,12 @@ export function Navigation() {
             <Link
               key={item.href}
               href={item.href}
-              className={cn(
-                "flex flex-col items-center justify-center gap-1 rounded-2xl px-4 py-2.5 text-[10px] font-medium transition-all active:scale-95 min-w-[60px] min-h-[52px] md:flex-row md:gap-3 md:px-5 md:py-4 md:text-sm md:min-h-0 md:justify-start md:rounded-full",
-                isActive
-                  ? "bg-white text-zinc-900 shadow-[0_0_30px_rgba(255,255,255,0.15)]"
-                  : "text-zinc-500 hover:bg-white/5 hover:text-white"
-              )}
+                className={cn(
+                  "flex flex-col items-center justify-center gap-1 rounded-2xl px-4 py-2 text-[10px] font-medium transition-all active:scale-95 min-w-[60px] min-h-[48px] md:flex-row md:gap-3 md:px-4 md:py-3 md:text-sm md:min-h-0 md:justify-start md:rounded-full",
+                  isActive
+                    ? "bg-white text-zinc-900 shadow-[0_0_30px_rgba(255,255,255,0.15)]"
+                    : "text-zinc-500 hover:bg-white/5 hover:text-white"
+                )}
             >
               <Icon className={cn("h-5 w-5", isActive && "text-zinc-900")} />
               <span className="leading-tight tracking-wide">{item.label}</span>
