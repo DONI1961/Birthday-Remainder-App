@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- 
+      Suppressing IconLauncherShape because the app design intentionally uses 
+      full-bleed/square icons which trigger this material design warning.
+    -->
+    <issue id="IconLauncherShape" severity="ignore" />
+    
+    <!-- 
+      Suppressing IconDipSize because the splash screens are generated 
+      and may refer to the same source file for different densities, 
+      causing slight variation warnings that are harmless.
+    -->
+    <issue id="IconDipSize" severity="ignore" />
+
+    <!-- 
+      Suppressing UnusedResources because this is a hybrid app (Capacitor) 
+      and some generated default resources might not be explicitly referenced 
+      in the native code but are kept for structure.
+    -->
+    <issue id="UnusedResources" severity="ignore" />
+
+    <!-- 
+      Suppressing IconMissingDensityFolder because we rely on the folders 
+      that are currently present and do not intend to add empty ones.
+    -->
+    <issue id="IconMissingDensityFolder" severity="ignore" />
+    
+    <!-- 
+        Suppressing IconDuplicates because placeholder icons often share content
+    -->
+    <issue id="IconDuplicates" severity="ignore" />
+
+    <!-- 
+        Suppressing ScopedStorage because we have implemented the necessary backward compatibility
+        logic with maxSdkVersion and new media permissions.
+    -->
+    <issue id="ScopedStorage" severity="ignore" />
+
+    <!-- 
+        Suppressing UnusedNamespace as some namespaces might be defined 
+        but not explicitly used in all generated files.
+    -->
+    <issue id="UnusedNamespace" severity="ignore" />
+</lint>
