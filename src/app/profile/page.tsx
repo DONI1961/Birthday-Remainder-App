@@ -6,15 +6,24 @@ import { Card3D } from "@/components/card-3d";
 import { Navigation } from "@/components/navigation";
 import { ImmersiveBackground } from "@/components/immersive-background";
 import { LoadingScreen } from "@/components/loading-screen";
-import { User, LogOut, Settings, Shield, Bell, Smartphone } from "lucide-react";
+import { User, LogOut, Settings, Shield, Bell, Smartphone, Sparkles, HelpCircle } from "lucide-react";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 export default function ProfilePage() {
   const { user, loading, signOut } = useAuth();
+  const router = useRouter();
 
   if (loading) return <LoadingScreen />;
   if (!user) return null;
+
+  const handleReplayTour = () => {
+    localStorage.removeItem("hasSeenOnboarding");
+    toast.success("Tour reset! Taking you to the dashboard...");
+    router.push("/?tour=true");
+  };
 
   const sections = [
     {
@@ -22,6 +31,18 @@ export default function ProfilePage() {
       items: [
         { icon: User, label: "Personal Information", value: user.email },
         { icon: Shield, label: "Security & Password", value: "••••••••" },
+      ]
+    },
+    {
+      title: "Help & Support",
+      items: [
+        { 
+          icon: HelpCircle, 
+          label: "Show App Tour Again", 
+          value: "Guided Walkthrough",
+          onClick: handleReplayTour 
+        },
+        { icon: Sparkles, label: "What's New", value: "v1.0.0" },
       ]
     },
     {
@@ -85,7 +106,11 @@ export default function ProfilePage() {
                 <Card3D className="overflow-hidden rounded-3xl border border-white/5 bg-zinc-900/30 backdrop-blur-xl" tiltAmount={1}>
                   <div className="divide-y divide-white/5">
                     {section.items.map((item) => (
-                      <div key={item.label} className="flex items-center justify-between p-4 hover:bg-white/5 transition-colors cursor-pointer group">
+                      <div 
+                        key={item.label} 
+                        onClick={item.onClick}
+                        className="flex items-center justify-between p-4 hover:bg-white/5 transition-colors cursor-pointer group"
+                      >
                         <div className="flex items-center gap-4">
                           <div className="h-10 w-10 rounded-xl bg-zinc-950 flex items-center justify-center border border-white/5 group-hover:border-indigo-500/30 transition-colors">
                             <item.icon className="h-5 w-5 text-zinc-400 group-hover:text-indigo-400 transition-colors" />

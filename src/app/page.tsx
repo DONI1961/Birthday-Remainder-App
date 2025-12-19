@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { Navigation } from "@/components/navigation";
 import { ContactCard } from "@/components/contact-card";
 import { MessagePreviewDialog } from "@/components/message-preview-dialog";
 import { AddContactDialog } from "@/components/add-contact-dialog";
+import { OnboardingTour } from "@/components/onboarding-tour";
+import { ActionTooltip } from "@/components/action-tooltip";
 import { ImmersiveBackground } from "@/components/immersive-background";
 import { LoadingScreen } from "@/components/loading-screen";
 import { Card3D } from "@/components/card-3d";
@@ -20,13 +22,16 @@ import { generateWhatsAppUrl } from "@/lib/whatsapp";
 import { addMessageLog } from "@/lib/storage";
 import { Button } from "@/components/ui/button";
 import { Plus, Cake, Users, CalendarDays, Sparkles, PartyPopper, ArrowRight } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-export default function Dashboard() {
+function DashboardContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const isTourForced = searchParams.get("tour") === "true";
+  
   const [loading, setLoading] = useState(true);
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [upcomingBirthdays, setUpcomingBirthdays] = useState<Contact[]>([]);
@@ -182,17 +187,26 @@ export default function Dashboard() {
                 className="flex items-center gap-4"
               >
                   <motion.div whileHover={{ scale: 1.05, rotate: 90 }} whileTap={{ scale: 0.95 }}>
-                    <Button 
-                      onClick={() => setShowAddDialog(true)} 
-                      size="icon"
-                      className="h-9 w-9 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)] transition-all duration-500"
-                    >
-                      <Plus className="h-4 w-4" />
-                    </Button>
+                    <ActionTooltip content="Tap here to add a new contact or import from your phone.">
+                      <Button 
+                        onClick={() => setShowAddDialog(true)} 
+                        size="icon"
+                        data-tour="dashboard-add"
+                        className="h-9 w-9 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)] transition-all duration-500"
+                      >
+                        <Plus className="h-4 w-4" />
+                      </Button>
+                    </ActionTooltip>
                   </motion.div>
               </motion.div>
             </div>
           </header>
+
+          <OnboardingTour forceShow={isTourForced} onComplete={() => {
+            if (isTourForced) {
+              router.replace("/");
+            }
+          }} />
 
             {/* Onboarding Reminder */}
             {!isOnboardingDone && (
@@ -409,5 +423,13 @@ export default function Dashboard() {
         onSave={handleSaveContact}
       />
     </div>
+  );
+}
+
+export default function Dashboard() {
+  return (
+    <Suspense fallback={<LoadingScreen />}>
+      <DashboardContent />
+    </Suspense>
   );
 }
