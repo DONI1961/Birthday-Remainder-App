@@ -14,9 +14,11 @@ export function AuthWrapper({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!loading) {
-      if (!user && !publicRoutes.includes(pathname)) {
+      const normalizedPathname = pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
+      
+      if (!user && !publicRoutes.includes(normalizedPathname)) {
         router.push("/login");
-      } else if (user && (pathname === "/login" || pathname === "/signup")) {
+      } else if (user && (normalizedPathname === "/login" || normalizedPathname === "/signup")) {
         router.push("/");
       }
     }
