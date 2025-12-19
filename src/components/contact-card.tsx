@@ -7,6 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { Send, Calendar, Sparkles, ChevronRight } from "lucide-react";
 import { format } from "date-fns";
 import { Card3D } from "@/components/card-3d";
+import { ActionTooltip } from "@/components/action-tooltip";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -131,40 +132,44 @@ export function ContactCard({
                 </motion.div>
               )}
                 <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-                  <Button 
-                    size="icon" 
-                    className={cn(
-                      "h-7 w-7 rounded-full transition-all",
-                      isToday 
-                        ? "bg-white text-zinc-900 shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:bg-zinc-200" 
-                        : "bg-zinc-800/50 text-zinc-400 border border-white/5 hover:bg-zinc-800 hover:text-white"
-                    )}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onSend(contact);
-                    }}
-                  >
-                    <Send className="h-2.5 w-2.5" />
-                  </Button>
+                  <ActionTooltip content="Send a personalized birthday message via WhatsApp.">
+                    <Button 
+                      size="icon" 
+                      className={cn(
+                        "h-7 w-7 rounded-full transition-all",
+                        isToday 
+                          ? "bg-white text-zinc-900 shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:bg-zinc-200" 
+                          : "bg-zinc-800/50 text-zinc-400 border border-white/5 hover:bg-zinc-800 hover:text-white"
+                      )}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSend(contact);
+                      }}
+                    >
+                      <Send className="h-2.5 w-2.5" />
+                    </Button>
+                  </ActionTooltip>
                 </motion.div>
             </div>
           </div>
           
           <div className="flex items-center justify-between px-3 py-1.5 bg-zinc-800/20 border-t border-white/5">
-          <div 
-            className="flex items-center gap-2"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex h-5 w-5 items-center justify-center rounded-lg bg-amber-500/10">
-              <Sparkles className="h-3 w-3 text-amber-400" />
-            </div>
-            <span className="text-[10px] text-zinc-500 font-medium">Auto-send</span>
-            <Switch
-              checked={contact.autoSendEnabled}
-              onCheckedChange={(checked) => onToggleAutoSend(contact, checked)}
-              className="scale-[0.7] data-[state=checked]:bg-indigo-500"
-            />
-          </div>
+            <ActionTooltip content="Enable AI to automatically generate and send wishes on their birthday.">
+              <div 
+                className="flex items-center gap-2"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex h-5 w-5 items-center justify-center rounded-lg bg-amber-500/10">
+                  <Sparkles className="h-3 w-3 text-amber-400" />
+                </div>
+                <span className="text-[10px] text-zinc-500 font-medium">Auto-send</span>
+                <Switch
+                  checked={contact.autoSendEnabled}
+                  onCheckedChange={(checked) => onToggleAutoSend(contact, checked)}
+                  className="scale-[0.7] data-[state=checked]:bg-indigo-500"
+                />
+              </div>
+            </ActionTooltip>
           <button 
             className="flex items-center gap-1 text-[10px] text-zinc-500 hover:text-white transition-colors group"
             onClick={(e) => {

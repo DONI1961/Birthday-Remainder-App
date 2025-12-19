@@ -50,7 +50,7 @@ function DashboardContent() {
     setContacts(contactsData);
     setUpcomingBirthdays(upcomingData);
     setTodaysBirthdays(todaysData);
-    setIsOnboardingDone(!!localStorage.getItem("onboarding_completed"));
+    setIsOnboardingDone(!!localStorage.getItem("hasSeenOnboarding"));
   };
 
   useEffect(() => {
@@ -232,7 +232,7 @@ function DashboardContent() {
                     <div className="flex items-center gap-3">
                       <Button 
                         onClick={() => {
-                          localStorage.setItem("onboarding_completed", "true");
+                          localStorage.setItem("hasSeenOnboarding", "true");
                           setIsOnboardingDone(true);
                         }}
                         variant="ghost"

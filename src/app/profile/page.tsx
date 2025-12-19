@@ -25,7 +25,15 @@ export default function ProfilePage() {
     router.push("/?tour=true");
   };
 
-  const sections = [
+  const sections: {
+    title: string;
+    items: {
+      icon: any;
+      label: string;
+      value: string | undefined;
+      onClick?: () => void;
+    }[];
+  }[] = [
     {
       title: "Account",
       items: [
@@ -108,8 +116,11 @@ export default function ProfilePage() {
                     {section.items.map((item) => (
                       <div 
                         key={item.label} 
-                        onClick={item.onClick}
-                        className="flex items-center justify-between p-4 hover:bg-white/5 transition-colors cursor-pointer group"
+                          onClick={() => item.onClick?.()}
+                          className={cn(
+                            "flex items-center justify-between p-4 hover:bg-white/5 transition-colors cursor-pointer group",
+                            !item.onClick && "cursor-default hover:bg-transparent"
+                          )}
                       >
                         <div className="flex items-center gap-4">
                           <div className="h-10 w-10 rounded-xl bg-zinc-950 flex items-center justify-center border border-white/5 group-hover:border-indigo-500/30 transition-colors">
