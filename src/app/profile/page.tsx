@@ -6,12 +6,11 @@ import { Card3D } from "@/components/card-3d";
 import { Navigation } from "@/components/navigation";
 import { ImmersiveBackground } from "@/components/immersive-background";
 import { LoadingScreen } from "@/components/loading-screen";
-import { User, LogOut, Shield, Bell, Smartphone, Sparkles, HelpCircle } from "lucide-react";
+import { User, LogOut, Settings, Shield, Bell, Smartphone, Sparkles, HelpCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import React from "react";
 
 export default function ProfilePage() {
   const { user, loading, signOut } = useAuth();
@@ -26,17 +25,19 @@ export default function ProfilePage() {
     router.push("/?tour=true");
   };
 
-  interface ProfileItem {
+  interface SettingsItem {
     icon: React.ElementType;
     label: string;
     value: string | undefined;
     onClick?: () => void;
   }
 
-  const sections: {
+  interface SettingsSection {
     title: string;
-    items: ProfileItem[];
-  }[] = [
+    items: SettingsItem[];
+  }
+
+  const sections: SettingsSection[] = [
     {
       title: "Account",
       items: [

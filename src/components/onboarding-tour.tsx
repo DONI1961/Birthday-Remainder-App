@@ -211,9 +211,6 @@ export function OnboardingTour({
       </div>
     </div>,
     document.body
-  );
+    );
 }
 
-function cn(...classes: (string | boolean | undefined | null)[]) {
-  return classes.filter(Boolean).join(" ");
-}
