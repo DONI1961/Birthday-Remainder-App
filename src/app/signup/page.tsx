@@ -104,12 +104,12 @@ export default function SignupPage() {
             <div className="mt-8 pt-8 border-t border-white/5 text-center">
               <p className="text-zinc-500 text-sm font-light">
                 Already have an account?{" "}
-                <Link
-                  href="/login"
-                  className="text-white hover:text-emerald-400 transition-colors font-medium cursor-pointer"
-                >
-                  Sign in
-                </Link>
+                  <Link
+                    href="/login/"
+                    className="text-white hover:text-emerald-400 transition-colors font-medium cursor-pointer"
+                  >
+                    Sign in
+                  </Link>
               </p>
             </div>
         </Card3D>

@@ -105,7 +105,7 @@ export default function LoginPage() {
             <p className="text-zinc-500 text-sm font-light">
               Don&apos;t have an account?{" "}
               <Link
-                href="/signup"
+                href="/signup/"
                 className="text-white hover:text-indigo-400 transition-colors font-medium cursor-pointer"
               >
                 Create one
