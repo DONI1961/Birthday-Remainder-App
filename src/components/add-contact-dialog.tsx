@@ -312,12 +312,12 @@ export function AddContactDialog({
             className="space-y-2"
           >
             <Label htmlFor="phone" className="text-xs font-medium">WhatsApp Number</Label>
-            <div className="flex gap-2">
+            <div className="grid grid-cols-2 gap-2">
               <Select
                 value={selectedCountryCode}
                 onValueChange={setSelectedCountryCode}
               >
-                <SelectTrigger className="h-11 w-[100px] rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+                <SelectTrigger className="h-11 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -356,7 +356,7 @@ export function AddContactDialog({
         className="space-y-2"
       >
         <Label className="text-xs font-medium">Birthday</Label>
-        <div className="grid grid-cols-[1fr_1.5fr_1.2fr] gap-2">
+        <div className="grid grid-cols-3 gap-2">
           <Select
             value={String(formData.birthdayDay)}
             onValueChange={(v) =>
