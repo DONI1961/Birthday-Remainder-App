@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect, useMemo } from "react";
 import { Navigation } from "@/components/navigation";
 import { Calendar } from "@/components/ui/calendar";
@@ -243,10 +244,10 @@ export default function CalendarPage() {
               <div className="space-y-4 md:space-y-6">
                 <div className="flex items-center justify-between px-2">
                   <h3 className="font-serif text-lg md:text-xl text-white">Monthly <span className="text-zinc-500">Recap</span></h3>
-                  <div className="flex items-center gap-2 text-indigo-400 text-[9px] md:text-[10px] font-mono uppercase tracking-widest cursor-pointer group">
+                  <Link href="/contacts" className="flex items-center gap-2 text-indigo-400 text-[9px] md:text-[10px] font-mono uppercase tracking-widest cursor-pointer group hover:text-indigo-300 transition-colors">
                     <span>View all</span>
                     <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
-                  </div>
+                  </Link>
                 </div>
 
                 <div className="flex gap-3 overflow-x-auto pb-4 custom-scrollbar snap-x no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
