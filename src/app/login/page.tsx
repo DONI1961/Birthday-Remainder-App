@@ -104,9 +104,12 @@ export default function LoginPage() {
           <div className="mt-8 pt-8 border-t border-white/5 text-center">
             <p className="text-zinc-500 text-sm font-light">
               Don&apos;t have an account?{" "}
-              <Link href="/signup" className="text-white hover:text-indigo-400 transition-colors font-medium">
+              <button
+                onClick={() => router.push("/signup")}
+                className="text-white hover:text-indigo-400 transition-colors font-medium cursor-pointer"
+              >
                 Create one
-              </Link>
+              </button>
             </p>
           </div>
         </Card3D>

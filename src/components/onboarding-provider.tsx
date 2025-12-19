@@ -9,17 +9,19 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
   const pathname = usePathname();
   const [isChecked, setIsChecked] = useState(false);
 
-    useEffect(() => {
-      const onboardingCompleted = localStorage.getItem("onboarding_completed");
-      
-      // Only redirect to welcome if they are on a deeper page and haven't completed onboarding
-      // We allow the home page (/) to be accessible but we will show a welcome prompt there
-      if (!onboardingCompleted && pathname !== "/welcome" && pathname !== "/") {
-        router.replace("/welcome");
-      } else {
-        setIsChecked(true);
-      }
-    }, [pathname, router]);
+  useEffect(() => {
+    const onboardingCompleted = localStorage.getItem("onboarding_completed");
+
+    const isPublicAuthPage = pathname === "/login" || pathname === "/signup";
+
+    // Only redirect to welcome if they are on a deeper page and haven't completed onboarding,
+    // and aren't trying to log in or sign up.
+    if (!onboardingCompleted && pathname !== "/welcome" && pathname !== "/" && !isPublicAuthPage) {
+      router.replace("/welcome");
+    } else {
+      setIsChecked(true);
+    }
+  }, [pathname, router]);
 
   if (!isChecked && pathname !== "/welcome") {
     return <LoadingScreen />;
