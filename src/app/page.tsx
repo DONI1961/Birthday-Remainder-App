@@ -187,7 +187,7 @@ function DashboardContent() {
                 className="flex items-center gap-4"
               >
                   <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                    <ActionTooltip side="bottom" content="Tap here to add a new contact or import from your phone.">
+                    <ActionTooltip content="Tap here to add a new contact or import from your phone.">
                       <Button 
                         onClick={() => setShowAddDialog(true)} 
                         size="icon"
