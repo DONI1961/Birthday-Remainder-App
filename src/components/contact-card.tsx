@@ -130,23 +130,23 @@ export function ContactCard({
                 </Badge>
               </motion.div>
             )}
-            <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-              <Button 
-                size="icon" 
-                className={cn(
-                  "h-9 w-9 rounded-full transition-all",
-                  isToday 
-                    ? "bg-white text-zinc-900 shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:bg-zinc-200" 
-                    : "bg-zinc-800/50 text-zinc-400 border border-white/5 hover:bg-zinc-800 hover:text-white"
-                )}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onSend(contact);
-                }}
-              >
-                <Send className="h-3.5 w-3.5" />
-              </Button>
-            </motion.div>
+              <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+                <Button 
+                  size="icon" 
+                  className={cn(
+                    "h-8 w-8 rounded-full transition-all",
+                    isToday 
+                      ? "bg-white text-zinc-900 shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:bg-zinc-200" 
+                      : "bg-zinc-800/50 text-zinc-400 border border-white/5 hover:bg-zinc-800 hover:text-white"
+                  )}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSend(contact);
+                  }}
+                >
+                  <Send className="h-3 w-3" />
+                </Button>
+              </motion.div>
           </div>
         </div>
         
