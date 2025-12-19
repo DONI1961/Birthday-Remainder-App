@@ -536,34 +536,46 @@ export function AddContactDialog({
   if (isDesktop) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="sm:max-w-md max-h-[90vh] p-0 overflow-hidden flex flex-col border-0 shadow-2xl bg-gradient-to-b from-card to-card/95">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="flex flex-col flex-1 min-h-0 p-6"
-          >
-            <DialogHeader>
-              <DialogTitle className="text-xl text-indigo-500">
-                {editContact ? "Edit Contact" : "Add New Contact"}
-              </DialogTitle>
-            </DialogHeader>
-            <ScrollArea className="flex-1 pr-4 -mr-4">
-              {formContent}
-            </ScrollArea>
-            <DialogFooter className="pt-4 border-t gap-2">
-              <Button variant="outline" onClick={() => onOpenChange(false)} className="flex-1 rounded-xl">
-                Cancel
-              </Button>
-              <motion.div className="flex-1" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                <Button 
-                  onClick={handleSubmit} 
-                  className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white"
-                >
-                  Save Contact
+        <DialogContent className="sm:max-w-md h-[85vh] max-h-[85vh] p-0 overflow-hidden border-0 shadow-2xl bg-gradient-to-b from-card to-card/95">
+          <div className="flex flex-col h-full w-full">
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="p-6 pb-2"
+            >
+              <DialogHeader>
+                <DialogTitle className="text-xl text-indigo-500">
+                  {editContact ? "Edit Contact" : "Add New Contact"}
+                </DialogTitle>
+              </DialogHeader>
+            </motion.div>
+
+            <div className="flex-1 min-h-0 px-6">
+              <ScrollArea className="h-full pr-4 -mr-4">
+                {formContent}
+              </ScrollArea>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="p-6 pt-4 border-t"
+            >
+              <DialogFooter className="flex-row gap-2 sm:justify-between">
+                <Button variant="outline" onClick={() => onOpenChange(false)} className="flex-1 rounded-xl">
+                  Cancel
                 </Button>
-              </motion.div>
-            </DialogFooter>
-          </motion.div>
+                <div className="flex-1">
+                  <Button 
+                    onClick={handleSubmit} 
+                    className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white"
+                  >
+                    Save Contact
+                  </Button>
+                </div>
+              </DialogFooter>
+            </motion.div>
+          </div>
         </DialogContent>
       </Dialog>
     );
@@ -571,28 +583,34 @@ export function AddContactDialog({
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="max-h-[92vh]">
-        <DrawerHeader className="pb-2">
-          <DrawerTitle className="text-xl text-indigo-500">
-            {editContact ? "Edit Contact" : "Add New Contact"}
-          </DrawerTitle>
-        </DrawerHeader>
-        <ScrollArea className="flex-1 px-4 overflow-y-auto">
-          {formContent}
-        </ScrollArea>
-        <DrawerFooter className="pt-4 pb-8 border-t">
-          <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
-            <Button 
-              onClick={handleSubmit} 
-              className="h-12 rounded-xl w-full bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white"
-            >
-              Save Contact
-            </Button>
-          </motion.div>
-          <DrawerClose asChild>
-            <Button variant="outline" className="h-12 rounded-xl">Cancel</Button>
-          </DrawerClose>
-        </DrawerFooter>
+      <DrawerContent className="h-[90vh] max-h-[90vh]">
+        <div className="flex flex-col h-full">
+          <DrawerHeader className="pb-2">
+            <DrawerTitle className="text-xl text-indigo-500">
+              {editContact ? "Edit Contact" : "Add New Contact"}
+            </DrawerTitle>
+          </DrawerHeader>
+          
+          <div className="flex-1 min-h-0 px-4">
+            <ScrollArea className="h-full overflow-y-auto">
+              {formContent}
+            </ScrollArea>
+          </div>
+
+          <DrawerFooter className="pt-4 pb-8 border-t bg-background/80 backdrop-blur-sm">
+            <div className="flex flex-col gap-2">
+              <Button 
+                onClick={handleSubmit} 
+                className="h-12 rounded-xl w-full bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white"
+              >
+                Save Contact
+              </Button>
+              <DrawerClose asChild>
+                <Button variant="outline" className="h-12 rounded-xl">Cancel</Button>
+              </DrawerClose>
+            </div>
+          </DrawerFooter>
+        </div>
       </DrawerContent>
     </Drawer>
   );
