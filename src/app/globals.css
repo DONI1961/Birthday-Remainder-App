@@ -120,11 +120,12 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-transparent text-foreground font-sans;
+    @apply bg-transparent text-foreground font-sans overflow-x-hidden;
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
   }
   html {
+    @apply overflow-x-hidden;
     scroll-behavior: smooth;
   }
 }

@@ -145,7 +145,7 @@ export default function Dashboard() {
       <ImmersiveBackground />
       <Navigation />
       
-      <main className="flex-1 pb-32 md:pb-12 overflow-y-auto selection:bg-indigo-500/30">
+      <main className="flex-1 pb-32 md:pb-12 overflow-y-auto overflow-x-hidden selection:bg-indigo-500/30">
         <div className="mx-auto max-w-[1400px] px-6 py-12 md:px-12 lg:py-20">
           
           {/* Premium Header */}
