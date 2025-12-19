@@ -312,12 +312,12 @@ export function AddContactDialog({
             className="space-y-2"
           >
             <Label htmlFor="phone" className="text-xs font-medium">WhatsApp Number</Label>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="flex gap-2">
               <Select
                 value={selectedCountryCode}
                 onValueChange={setSelectedCountryCode}
               >
-                <SelectTrigger className="h-11 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+                <SelectTrigger className="h-11 flex-1 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
