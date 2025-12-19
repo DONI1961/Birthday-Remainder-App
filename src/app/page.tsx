@@ -292,13 +292,13 @@ export default function Dashboard() {
             >
               <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center gap-4">
-                  <motion.div
-                    animate={{ scale: [1, 1.1, 1], rotate: [0, 5, -5, 0] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className="h-14 w-14 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center shadow-lg shadow-rose-500/20"
-                  >
-                    <PartyPopper className="h-7 w-7 text-white" />
-                  </motion.div>
+                    <motion.div
+                      animate={{ scale: [1, 1.1, 1], rotate: [0, 5, -5, 0] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                      className="h-10 w-10 rounded-xl bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center shadow-lg shadow-rose-500/20"
+                    >
+                      <PartyPopper className="h-5 w-5 text-white" />
+                    </motion.div>
                   <div>
                     <h2 className="font-serif text-3xl text-white">
                       Today&apos;s <span className="text-rose-400 italic">Celebrations</span>
@@ -336,17 +336,17 @@ export default function Dashboard() {
             transition={{ delay: 0.35 }}
           >
             <div className="flex items-center justify-between mb-8">
-              <div className="flex items-center gap-4">
-                <div className="h-14 w-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-                  <CalendarDays className="h-7 w-7 text-indigo-400" />
+                <div className="flex items-center gap-4">
+                  <div className="h-10 w-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                    <CalendarDays className="h-5 w-5 text-indigo-400" />
+                  </div>
+                  <div>
+                    <h2 className="font-serif text-3xl text-white">
+                      Upcoming <span className="text-indigo-400 italic">Events</span>
+                    </h2>
+                    <p className="text-zinc-500 text-sm font-light">Plan ahead for your loved ones</p>
+                  </div>
                 </div>
-                <div>
-                  <h2 className="font-serif text-3xl text-white">
-                    Upcoming <span className="text-indigo-400 italic">Events</span>
-                  </h2>
-                  <p className="text-zinc-500 text-sm font-light">Plan ahead for your loved ones</p>
-                </div>
-              </div>
               
               <div className="hidden md:flex items-center gap-2 text-indigo-400 text-xs font-mono uppercase tracking-widest cursor-pointer group" onClick={() => router.push("/calendar")}>
                 <span>View Calendar</span>
@@ -371,7 +371,7 @@ export default function Dashboard() {
                     <Button 
                       onClick={() => setShowAddDialog(true)} 
                       size="lg" 
-                      className="gap-2 rounded-full px-8 h-10 bg-white text-black hover:bg-zinc-200 shadow-lg"
+                      className="gap-2 rounded-full px-8 h-8 bg-white text-black hover:bg-zinc-200 shadow-lg"
                     >
                       <Plus className="h-4 w-4" />
                       Add Contact
