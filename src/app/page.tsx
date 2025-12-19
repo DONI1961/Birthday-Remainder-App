@@ -262,20 +262,20 @@ export default function Dashboard() {
                     )} 
                     tiltAmount={4}
                   >
-                    <div className="flex flex-col gap-2">
-                      <div className={cn(
-                        "h-7 w-7 rounded-lg flex items-center justify-center",
-                        stat.accent === "indigo" && "bg-indigo-500/10 text-indigo-400",
-                        stat.accent === "rose" && "bg-rose-500/10 text-rose-400",
-                        stat.accent === "emerald" && "bg-emerald-500/10 text-emerald-400",
-                        stat.accent === "amber" && "bg-amber-500/10 text-amber-400",
-                      )}>
-                        <stat.icon className="h-3.5 w-3.5" />
+                    <div className="flex items-center justify-between">
+                      <div className="flex flex-col gap-1.5">
+                        <div className={cn(
+                          "h-7 w-7 rounded-lg flex items-center justify-center",
+                          stat.accent === "indigo" && "bg-indigo-500/10 text-indigo-400",
+                          stat.accent === "rose" && "bg-rose-500/10 text-rose-400",
+                          stat.accent === "emerald" && "bg-emerald-500/10 text-emerald-400",
+                          stat.accent === "amber" && "bg-amber-500/10 text-amber-400",
+                        )}>
+                          <stat.icon className="h-3.5 w-3.5" />
+                        </div>
+                        <p className="text-[8px] uppercase tracking-[0.2em] text-zinc-600 font-bold">{stat.label}</p>
                       </div>
-                      <div>
-                        <p className="text-[8px] uppercase tracking-[0.2em] text-zinc-600 font-bold mb-0.5">{stat.label}</p>
-                        <p className="text-xl font-serif text-white">{stat.value}</p>
-                      </div>
+                      <p className="text-xl font-serif text-white">{stat.value}</p>
                     </div>
                   </Card3D>
                 </motion.div>
