@@ -58,99 +58,99 @@ export function ContactCard({
       tiltAmount={8}
       onClick={() => onPreview(contact)}
     >
-      <div className={cn(isToday && "bg-gradient-to-br from-rose-500/5 to-orange-500/5")}>
-        <div className="flex items-center gap-3 p-4">
-          <div className="relative shrink-0">
-            {contact.photos[0] ? (
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="h-12 w-12 rounded-xl overflow-hidden ring-1 ring-white/10"
-              >
-                <img
-                  src={contact.photos[0]}
-                  alt={contact.name}
-                  className="h-full w-full object-cover"
-                />
-              </motion.div>
-            ) : (
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-rose-600 ring-1 ring-white/10"
-              >
-                <span className="text-lg font-serif font-light text-white">
-                  {contact.name.charAt(0)}
-                </span>
-              </motion.div>
-            )}
-            {isToday && (
-              <motion.div
-                animate={{ scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] }}
-                transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 2 }}
-                className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-rose-500 to-orange-500 text-[10px] shadow-lg"
-              >
-                🎉
-              </motion.div>
-            )}
-          </div>
-          
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-0.5">
-              <h3 className="text-sm font-medium text-white truncate">{contact.name}</h3>
-              <span className="text-xs shrink-0" title={`Vibe: ${contact.messageVibe}`}>
-                {vibeEmojis[contact.messageVibe]}
-              </span>
+        <div className={cn(isToday && "bg-gradient-to-br from-rose-500/5 to-orange-500/5")}>
+          <div className="flex items-center gap-3 p-3">
+            <div className="relative shrink-0">
+              {contact.photos[0] ? (
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  className="h-10 w-10 rounded-xl overflow-hidden ring-1 ring-white/10"
+                >
+                  <img
+                    src={contact.photos[0]}
+                    alt={contact.name}
+                    className="h-full w-full object-cover"
+                  />
+                </motion.div>
+              ) : (
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-rose-600 ring-1 ring-white/10"
+                >
+                  <span className="text-base font-serif font-light text-white">
+                    {contact.name.charAt(0)}
+                  </span>
+                </motion.div>
+              )}
+              {isToday && (
+                <motion.div
+                  animate={{ scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] }}
+                  transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 2 }}
+                  className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-br from-rose-500 to-orange-500 text-[8px] shadow-lg"
+                >
+                  🎉
+                </motion.div>
+              )}
             </div>
-            <div className="flex items-center gap-2">
-              <Badge className="text-[9px] px-2 py-0 h-auto bg-indigo-500/10 text-indigo-400 border-indigo-500/20 font-medium">
-                {relationshipLabels[contact.relationship]}
-              </Badge>
-              <div className="flex items-center gap-1 text-[10px] text-zinc-500">
-                <Calendar className="h-2.5 w-2.5" />
-                <span>{format(birthdayDate, "MMM d")}</span>
+            
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-0.5">
+                <h3 className="text-[13px] font-medium text-white truncate">{contact.name}</h3>
+                <span className="text-[10px] shrink-0" title={`Vibe: ${contact.messageVibe}`}>
+                  {vibeEmojis[contact.messageVibe]}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Badge className="text-[8px] px-1.5 py-0 h-4 bg-indigo-500/10 text-indigo-400 border-indigo-500/20 font-medium">
+                  {relationshipLabels[contact.relationship]}
+                </Badge>
+                <div className="flex items-center gap-1 text-[9px] text-zinc-500">
+                  <Calendar className="h-2 w-2" />
+                  <span>{format(birthdayDate, "MMM d")}</span>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            {daysUntil !== undefined && (
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: "spring", stiffness: 500, delay: 0.1 }}
-              >
-                <Badge
-                  className={cn(
-                    "text-[10px] font-bold px-2 py-0.5",
-                    isToday 
-                      ? "bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-lg shadow-rose-500/20" 
-                      : "bg-zinc-800/50 text-zinc-400 border border-white/5"
-                  )}
+  
+            <div className="flex items-center gap-2 shrink-0">
+              {daysUntil !== undefined && (
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: "spring", stiffness: 500, delay: 0.1 }}
                 >
-                  {isToday ? "Today!" : `${daysUntil}d`}
-                </Badge>
-              </motion.div>
-            )}
-              <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-                <Button 
-                  size="icon" 
-                  className={cn(
-                    "h-8 w-8 rounded-full transition-all",
-                    isToday 
-                      ? "bg-white text-zinc-900 shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:bg-zinc-200" 
-                      : "bg-zinc-800/50 text-zinc-400 border border-white/5 hover:bg-zinc-800 hover:text-white"
-                  )}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onSend(contact);
-                  }}
-                >
-                  <Send className="h-3 w-3" />
-                </Button>
-              </motion.div>
+                  <Badge
+                    className={cn(
+                      "text-[9px] font-bold px-1.5 py-0 h-4",
+                      isToday 
+                        ? "bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-lg shadow-rose-500/20" 
+                        : "bg-zinc-800/50 text-zinc-400 border border-white/5"
+                    )}
+                  >
+                    {isToday ? "Today!" : `${daysUntil}d`}
+                  </Badge>
+                </motion.div>
+              )}
+                <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+                  <Button 
+                    size="icon" 
+                    className={cn(
+                      "h-7 w-7 rounded-full transition-all",
+                      isToday 
+                        ? "bg-white text-zinc-900 shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:bg-zinc-200" 
+                        : "bg-zinc-800/50 text-zinc-400 border border-white/5 hover:bg-zinc-800 hover:text-white"
+                    )}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSend(contact);
+                    }}
+                  >
+                    <Send className="h-2.5 w-2.5" />
+                  </Button>
+                </motion.div>
+            </div>
           </div>
-        </div>
-        
-        <div className="flex items-center justify-between px-4 py-2 bg-zinc-800/20 border-t border-white/5">
+          
+          <div className="flex items-center justify-between px-3 py-1.5 bg-zinc-800/20 border-t border-white/5">
           <div 
             className="flex items-center gap-2"
             onClick={(e) => e.stopPropagation()}

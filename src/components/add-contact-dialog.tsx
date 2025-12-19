@@ -298,7 +298,7 @@ export function AddContactDialog({
             setFormData((prev) => ({ ...prev, name: e.target.value }))
           }
           placeholder="John Doe"
-          className="h-9 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
+          className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
         />
       </motion.div>
       
@@ -314,9 +314,9 @@ export function AddContactDialog({
               value={selectedCountryCode}
               onValueChange={setSelectedCountryCode}
             >
-              <SelectTrigger className="h-9 w-28 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
-                <SelectValue />
-              </SelectTrigger>
+                <SelectTrigger className="h-8 w-28 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+                  <SelectValue />
+                </SelectTrigger>
             <SelectContent>
               <ScrollArea className="h-64">
                 {countryCodes.map((c) => (
@@ -330,19 +330,19 @@ export function AddContactDialog({
               </ScrollArea>
             </SelectContent>
           </Select>
-            <Input
-              id="phone"
-              value={formData.whatsappNumber}
-              onChange={(e) =>
-                setFormData((prev) => ({
-                  ...prev,
-                  whatsappNumber: e.target.value,
-                }))
-              }
-              placeholder="1234567890"
-              className="h-9 flex-1 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
-              type="tel"
-            />
+              <Input
+                id="phone"
+                value={formData.whatsappNumber}
+                onChange={(e) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    whatsappNumber: e.target.value,
+                  }))
+                }
+                placeholder="1234567890"
+                className="h-8 flex-1 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
+                type="tel"
+              />
           </div>
         </motion.div>
   
@@ -354,15 +354,15 @@ export function AddContactDialog({
         >
           <Label className="text-xs font-medium">Birthday</Label>
           <div className="grid grid-cols-3 gap-2">
-            <Select
-              value={String(formData.birthdayDay)}
-              onValueChange={(v) =>
-                setFormData((prev) => ({ ...prev, birthdayDay: parseInt(v) }))
-              }
-            >
-              <SelectTrigger className="h-9 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
-                <SelectValue />
-              </SelectTrigger>
+              <Select
+                value={String(formData.birthdayDay)}
+                onValueChange={(v) =>
+                  setFormData((prev) => ({ ...prev, birthdayDay: parseInt(v) }))
+                }
+              >
+                <SelectTrigger className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+                  <SelectValue />
+                </SelectTrigger>
               <SelectContent>
                 {Array.from({ length: 31 }, (_, i) => (
                   <SelectItem key={i + 1} value={String(i + 1)}>
@@ -371,15 +371,15 @@ export function AddContactDialog({
                 ))}
               </SelectContent>
             </Select>
-            <Select
-              value={String(formData.birthdayMonth)}
-              onValueChange={(v) =>
-                setFormData((prev) => ({ ...prev, birthdayMonth: parseInt(v) }))
-              }
-            >
-              <SelectTrigger className="h-9 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
-                <SelectValue />
-              </SelectTrigger>
+              <Select
+                value={String(formData.birthdayMonth)}
+                onValueChange={(v) =>
+                  setFormData((prev) => ({ ...prev, birthdayMonth: parseInt(v) }))
+                }
+              >
+                <SelectTrigger className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+                  <SelectValue />
+                </SelectTrigger>
               <SelectContent>
                 {months.map((month, i) => (
                   <SelectItem key={i + 1} value={String(i + 1)}>
@@ -400,8 +400,8 @@ export function AddContactDialog({
                     : undefined,
                 }))
               }
-              className="h-9 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
-            />
+                className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20"
+              />
           </div>
         </motion.div>
   
@@ -422,9 +422,9 @@ export function AddContactDialog({
                 }))
               }
             >
-              <SelectTrigger className="h-9 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
-                <SelectValue />
-              </SelectTrigger>
+                <SelectTrigger className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+                  <SelectValue />
+                </SelectTrigger>
               <SelectContent>
                 {relationships.map((rel) => (
                   <SelectItem key={rel.value} value={rel.value}>
@@ -445,9 +445,9 @@ export function AddContactDialog({
                 }))
               }
             >
-              <SelectTrigger className="h-9 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
-                <SelectValue />
-              </SelectTrigger>
+                <SelectTrigger className="h-8 rounded-xl border-indigo-200/50 focus:border-indigo-500 focus:ring-indigo-500/20">
+                  <SelectValue />
+                </SelectTrigger>
               <SelectContent>
                 {vibes.map((vibe) => (
                   <SelectItem key={vibe.value} value={vibe.value}>
@@ -554,33 +554,33 @@ export function AddContactDialog({
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-                <Button
-                  variant="outline"
-                  className="h-9 rounded-xl gap-2 border-indigo-200/50 hover:bg-indigo-50 text-sm"
-                  onClick={() => fileInputRef.current?.click()}
-                  disabled={isUploading}
-                >
-                  {isUploading ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Upload className="h-4 w-4 text-indigo-500" />
-                  )}
-                  Upload
-                </Button>
-                <Button
-                  variant="outline"
-                  className="h-9 rounded-xl gap-2 border-indigo-200/50 hover:bg-indigo-50 text-sm"
-                  onClick={() => {
-                    const input = document.getElementById("customUrl") as HTMLInputElement;
-                    if (input?.value) {
-                      addPhoto(input.value);
-                      input.value = "";
-                    }
-                  }}
-                >
-                  <Plus className="h-4 w-4 text-indigo-500" />
-                  Use URL
-                </Button>
+                  <Button
+                    variant="outline"
+                    className="h-8 rounded-xl gap-2 border-indigo-200/50 hover:bg-indigo-50 text-[13px]"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={isUploading}
+                  >
+                    {isUploading ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <Upload className="h-3.5 w-3.5 text-indigo-500" />
+                    )}
+                    Upload
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="h-8 rounded-xl gap-2 border-indigo-200/50 hover:bg-indigo-50 text-[13px]"
+                    onClick={() => {
+                      const input = document.getElementById("customUrl") as HTMLInputElement;
+                      if (input?.value) {
+                        addPhoto(input.value);
+                        input.value = "";
+                      }
+                    }}
+                  >
+                    <Plus className="h-3.5 w-3.5 text-indigo-500" />
+                    Use URL
+                  </Button>
               </div>
   
               <div className="relative">
@@ -620,19 +620,15 @@ export function AddContactDialog({
           )}
         </motion.div>
   
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35 }}
-          className="flex items-center justify-between rounded-xl bg-indigo-500/10 p-4"
+          <div className="flex items-center justify-between rounded-xl bg-indigo-500/10 p-3"
         >
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 shadow-lg">
-              <Sparkles className="h-4 w-4 text-white" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 shadow-lg">
+              <Sparkles className="h-3.5 w-3.5 text-white" />
             </div>
             <div className="space-y-0.5">
-              <Label className="text-sm font-medium">Auto-send</Label>
-              <p className="text-[11px] text-muted-foreground">
+              <Label className="text-[13px] font-medium">Auto-send</Label>
+              <p className="text-[10px] text-muted-foreground">
                 Send message automatically
               </p>
             </div>
@@ -695,19 +691,19 @@ export function AddContactDialog({
                 animate={{ opacity: 1, y: 0 }}
                 className="p-6 pt-4 border-t flex-none bg-card/50 backdrop-blur-sm"
               >
-                <DialogFooter className="flex-row gap-2 sm:justify-between">
-                  <Button variant="outline" onClick={() => onOpenChange(false)} className="flex-1 h-9 rounded-xl">
-                    Cancel
-                  </Button>
-                  <div className="flex-1">
-                    <Button 
-                      onClick={handleSubmit} 
-                      className="w-full h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white"
-                    >
-                      Save Contact
+                  <DialogFooter className="flex-row gap-2 sm:justify-between">
+                    <Button variant="outline" onClick={() => onOpenChange(false)} className="flex-1 h-8 rounded-xl text-xs">
+                      Cancel
                     </Button>
-                  </div>
-                </DialogFooter>
+                    <div className="flex-1">
+                      <Button 
+                        onClick={handleSubmit} 
+                        className="w-full h-8 rounded-xl bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white text-xs"
+                      >
+                        Save Contact
+                      </Button>
+                    </div>
+                  </DialogFooter>
               </motion.div>
             </div>
           </DialogContent>
@@ -734,19 +730,19 @@ export function AddContactDialog({
               </ScrollArea>
             </div>
   
-            <DrawerFooter className="pt-4 pb-10 border-t bg-background/95 backdrop-blur-md flex-none">
-              <div className="flex flex-col gap-2">
-                <Button 
-                  onClick={handleSubmit} 
-                  className="h-9 rounded-xl w-full bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white"
-                >
-                  Save Contact
-                </Button>
-                <DrawerClose asChild>
-                  <Button variant="outline" className="h-9 rounded-xl">Cancel</Button>
-                </DrawerClose>
-              </div>
-            </DrawerFooter>
+              <DrawerFooter className="pt-3 pb-8 border-t bg-background/95 backdrop-blur-md flex-none">
+                <div className="flex flex-col gap-2">
+                  <Button 
+                    onClick={handleSubmit} 
+                    className="h-8 rounded-xl w-full bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/30 text-white text-xs"
+                  >
+                    Save Contact
+                  </Button>
+                  <DrawerClose asChild>
+                    <Button variant="outline" className="h-8 rounded-xl text-xs">Cancel</Button>
+                  </DrawerClose>
+                </div>
+              </DrawerFooter>
           </div>
         </DrawerContent>
       </Drawer>

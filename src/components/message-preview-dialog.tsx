@@ -117,126 +117,126 @@ export function MessagePreviewDialog({
               </motion.div>
             </DialogHeader>
 
-            <div className="space-y-4 py-4">
-              {contact.photos[0] && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.15 }}
-                  className="relative overflow-hidden rounded-2xl group"
-                  style={{ perspective: 1000 }}
-                >
+              <div className="space-y-3 py-3">
+                {contact.photos[0] && (
                   <motion.div
-                    whileHover={{ scale: 1.02, rotateY: 5 }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                    className="relative"
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.15 }}
+                    className="relative overflow-hidden rounded-xl group"
+                    style={{ perspective: 1000 }}
                   >
-                    <img
-                      src={contact.photos[0]}
-                      alt="Birthday card"
-                      className="w-full h-48 object-cover rounded-2xl"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent rounded-2xl" />
                     <motion.div
-                      className="absolute bottom-3 left-3 right-3 flex items-center gap-2"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.3 }}
+                      whileHover={{ scale: 1.02, rotateY: 5 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                      className="relative"
                     >
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-xl shadow-lg">
-                        🎂
-                      </div>
-                      <span className="text-white font-medium text-sm drop-shadow-lg">
-                        Birthday Wishes
-                      </span>
-                    </motion.div>
-                  </motion.div>
-                </motion.div>
-              )}
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="relative"
-              >
-                <AnimatePresence>
-                  {showMagic && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 rounded-2xl backdrop-blur-sm"
-                    >
+                      <img
+                        src={contact.photos[0]}
+                        alt="Birthday card"
+                        className="w-full h-32 object-cover rounded-xl"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent rounded-xl" />
                       <motion.div
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                        className="absolute bottom-2 left-3 right-3 flex items-center gap-2"
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.3 }}
                       >
-                        <Sparkles className="h-8 w-8 text-cyan-500" />
+                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-sm shadow-lg">
+                          🎂
+                        </div>
+                        <span className="text-white font-medium text-xs drop-shadow-lg">
+                          Birthday Wishes
+                        </span>
                       </motion.div>
                     </motion.div>
-                  )}
-                </AnimatePresence>
-
-                <div className="rounded-2xl bg-gradient-to-br from-cyan-50 to-indigo-50 dark:from-cyan-950/50 dark:to-indigo-900/30 p-5 relative overflow-hidden shadow-inner">
-                  <div className="absolute -top-2 left-6 w-4 h-4 bg-gradient-to-br from-cyan-50 to-indigo-50 dark:from-cyan-950/50 dark:to-indigo-900/30 rotate-45 shadow-inner" />
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-indigo-200/30 to-transparent rounded-full blur-2xl" />
-                  <p className="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-wrap relative z-10 leading-relaxed">
-                    {message}
-                  </p>
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.25 }}
-                className="flex items-center gap-2 justify-between"
-              >
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={generateAIWish}
-                  disabled={isGenerating}
-                  className="gap-2 bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 hover:from-cyan-500/20 hover:to-indigo-500/20 border-cyan-200 dark:border-cyan-800 transition-all duration-300"
+                  </motion.div>
+                )}
+  
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="relative"
                 >
-                  {isGenerating ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Wand2 className="h-4 w-4 text-cyan-500" />
-                  )}
-                  <span className="bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text text-transparent font-medium">
-                    AI Generate
-                  </span>
-                </Button>
-
-                <div className="flex gap-2">
-                  <Button variant="ghost" size="sm" onClick={regenerateMessage} className="gap-1.5">
-                    <RefreshCw className="h-3.5 w-3.5" />
-                    Shuffle
-                  </Button>
-                  <Button variant="ghost" size="sm" onClick={copyMessage} className="gap-1.5">
-                    <Copy className="h-3.5 w-3.5" />
-                    Copy
-                  </Button>
-                </div>
-              </motion.div>
-            </div>
-
-            <DialogFooter className="gap-2 sm:gap-2">
-              <Button variant="outline" onClick={() => onOpenChange(false)} className="h-9 rounded-xl">
-                Cancel
-              </Button>
-              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                <Button
-                  onClick={() => onSend(contact, message)}
-                  className="h-9 gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-600 hover:to-indigo-700 shadow-lg shadow-cyan-500/30"
+                  <AnimatePresence>
+                    {showMagic && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 rounded-xl backdrop-blur-sm"
+                      >
+                        <motion.div
+                          animate={{ rotate: 360 }}
+                          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                        >
+                          <Sparkles className="h-6 w-6 text-cyan-500" />
+                        </motion.div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+  
+                  <div className="rounded-xl bg-gradient-to-br from-cyan-50 to-indigo-50 dark:from-cyan-950/50 dark:to-indigo-900/30 p-4 relative overflow-hidden shadow-inner">
+                    <div className="absolute -top-2 left-6 w-3 h-3 bg-gradient-to-br from-cyan-50 to-indigo-50 dark:from-cyan-950/50 dark:to-indigo-900/30 rotate-45 shadow-inner" />
+                    <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-indigo-200/30 to-transparent rounded-full blur-2xl" />
+                    <p className="text-[13px] text-gray-800 dark:text-gray-200 whitespace-pre-wrap relative z-10 leading-relaxed">
+                      {message}
+                    </p>
+                  </div>
+                </motion.div>
+  
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.25 }}
+                  className="flex items-center gap-2 justify-between"
                 >
-                  <Send className="h-4 w-4" />
-                  Send via WhatsApp
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={generateAIWish}
+                    disabled={isGenerating}
+                    className="h-8 gap-1.5 bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 hover:from-cyan-500/20 hover:to-indigo-500/20 border-cyan-200 dark:border-cyan-800 transition-all duration-300"
+                  >
+                    {isGenerating ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <Wand2 className="h-3.5 w-3.5 text-cyan-500" />
+                    )}
+                    <span className="bg-gradient-to-r from-cyan-600 to-indigo-600 bg-clip-text text-transparent font-medium text-[12px]">
+                      AI Generate
+                    </span>
+                  </Button>
+  
+                  <div className="flex gap-1.5">
+                    <Button variant="ghost" size="sm" onClick={regenerateMessage} className="h-8 gap-1 px-2 text-[11px]">
+                      <RefreshCw className="h-3 w-3" />
+                      Shuffle
+                    </Button>
+                    <Button variant="ghost" size="sm" onClick={copyMessage} className="h-8 gap-1 px-2 text-[11px]">
+                      <Copy className="h-3 w-3" />
+                      Copy
+                    </Button>
+                  </div>
+                </motion.div>
+              </div>
+  
+              <DialogFooter className="gap-2 pt-2 border-t border-white/5">
+                <Button variant="outline" onClick={() => onOpenChange(false)} className="h-8 text-xs rounded-lg">
+                  Cancel
                 </Button>
-              </motion.div>
-            </DialogFooter>
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                  <Button
+                    onClick={() => onSend(contact, message)}
+                    className="h-8 gap-2 text-xs rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-600 hover:to-indigo-700 shadow-lg shadow-cyan-500/30 px-4"
+                  >
+                    <Send className="h-3.5 w-3.5" />
+                    Send
+                  </Button>
+                </motion.div>
+              </DialogFooter>
         </motion.div>
       </DialogContent>
     </Dialog>

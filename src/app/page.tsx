@@ -146,31 +146,31 @@ export default function Dashboard() {
       <Navigation />
       
       <main className="flex-1 pb-32 md:pb-12 overflow-y-auto overflow-x-hidden selection:bg-indigo-500/30">
-        <div className="mx-auto max-w-5xl px-6 py-12 md:px-12 lg:py-20">
+        <div className="mx-auto max-w-5xl px-6 py-8 md:px-12 lg:py-16">
           
           {/* Premium Header */}
-          <header className="mb-16 space-y-4">
+          <header className="mb-12 space-y-4">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="flex items-center gap-3 text-indigo-400 font-mono text-xs uppercase tracking-[0.3em]"
+              className="flex items-center gap-3 text-indigo-400 font-mono text-[10px] uppercase tracking-[0.3em]"
             >
-              <div className="h-[1px] w-12 bg-indigo-500/50" />
+              <div className="h-[1px] w-8 bg-indigo-500/50" />
               <span>Dashboard</span>
             </motion.div>
             
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="space-y-4"
+                className="space-y-3"
               >
-                <h1 className="font-serif text-5xl md:text-7xl font-light tracking-tight text-white leading-[0.9]">
+                <h1 className="font-serif text-4xl md:text-6xl font-light tracking-tight text-white leading-[0.9]">
                   Birthday<br />
                   <span className="italic font-normal text-indigo-500">Wishes</span>
                 </h1>
-                <p className="text-zinc-500 text-lg font-light max-w-md leading-relaxed">
+                <p className="text-zinc-500 text-base font-light max-w-md leading-relaxed">
                   Never miss a celebration. Keep your loved ones close.
                 </p>
               </motion.div>
@@ -185,9 +185,9 @@ export default function Dashboard() {
                     <Button 
                       onClick={() => setShowAddDialog(true)} 
                       size="icon"
-                      className="h-10 w-10 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)] transition-all duration-500"
+                      className="h-9 w-9 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)] transition-all duration-500"
                     >
-                      <Plus className="h-5 w-5" />
+                      <Plus className="h-4 w-4" />
                     </Button>
                   </motion.div>
               </motion.div>
@@ -288,20 +288,20 @@ export default function Dashboard() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="mb-16"
+              className="mb-12"
             >
-              <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-4">
                   <div
-                    className="h-12 w-12 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center shadow-lg shadow-rose-500/20"
+                    className="h-10 w-10 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center shadow-lg shadow-rose-500/20"
                   >
-                    <PartyPopper className="h-6 w-6 text-white" />
+                    <PartyPopper className="h-5 w-5 text-white" />
                   </div>
                   <div>
-                    <h2 className="font-serif text-3xl text-white">
+                    <h2 className="font-serif text-2xl text-white">
                       Today&apos;s <span className="text-rose-400 italic">Celebrations</span>
                     </h2>
-                    <p className="text-zinc-500 text-sm font-light">Don&apos;t forget to wish them!</p>
+                    <p className="text-zinc-500 text-xs font-light">Don&apos;t forget to wish them!</p>
                   </div>
                 </div>
               </div>
@@ -333,40 +333,40 @@ export default function Dashboard() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
           >
-              <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-4">
-                  <div className="h-12 w-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-                    <CalendarDays className="h-6 w-6 text-indigo-400" />
+                  <div className="h-10 w-10 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                    <CalendarDays className="h-5 w-5 text-indigo-400" />
                   </div>
                   <div>
-                    <h2 className="font-serif text-3xl text-white">
+                    <h2 className="font-serif text-2xl text-white">
                       Upcoming <span className="text-indigo-400 italic">Events</span>
                     </h2>
-                    <p className="text-zinc-500 text-sm font-light">Plan ahead for your loved ones</p>
+                    <p className="text-zinc-500 text-xs font-light">Plan ahead for your loved ones</p>
                   </div>
                 </div>
               </div>
               
               {upcomingBirthdays.length === 0 ? (
-                <Card3D className="border border-dashed border-zinc-800 bg-zinc-900/20 rounded-[32px]" tiltAmount={5}>
-                  <div className="flex flex-col items-center justify-center py-12 text-center px-6">
-                    <div className="relative mb-6">
-                      <div className="h-20 w-20 rounded-full border border-dashed border-zinc-700 flex items-center justify-center">
-                        <Users className="h-8 w-8 text-zinc-700" />
+                <Card3D className="border border-dashed border-zinc-800 bg-zinc-900/20 rounded-[24px]" tiltAmount={5}>
+                  <div className="flex flex-col items-center justify-center py-10 text-center px-6">
+                    <div className="relative mb-4">
+                      <div className="h-16 w-16 rounded-full border border-dashed border-zinc-700 flex items-center justify-center">
+                        <Users className="h-6 w-6 text-zinc-700" />
                       </div>
                       <div className="absolute inset-0 bg-indigo-500/5 blur-3xl rounded-full" />
                     </div>
-                    <h3 className="font-serif text-2xl text-zinc-400 mb-2">No contacts yet</h3>
-                    <p className="text-zinc-600 font-light mb-8 max-w-xs">
+                    <h3 className="font-serif text-xl text-zinc-400 mb-1">No contacts yet</h3>
+                    <p className="text-zinc-600 font-light text-sm mb-6 max-w-xs">
                       Add friends and family to never miss their birthdays
                     </p>
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                       <Button 
                         onClick={() => setShowAddDialog(true)} 
-                        size="lg" 
-                        className="gap-2 rounded-full px-8 h-9 bg-white text-black hover:bg-zinc-200 shadow-lg"
+                        size="sm" 
+                        className="gap-2 rounded-full px-6 h-9 bg-white text-black hover:bg-zinc-200 shadow-lg"
                       >
-                        <Plus className="h-4 w-4" />
+                        <Plus className="h-3.5 w-3.5" />
                         Add Contact
                       </Button>
                     </motion.div>

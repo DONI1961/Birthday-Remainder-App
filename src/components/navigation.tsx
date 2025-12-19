@@ -18,40 +18,40 @@ export function Navigation() {
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/5 bg-zinc-950/80 backdrop-blur-2xl md:relative md:bottom-auto md:border-t-0 md:border-r md:border-white/5 md:bg-zinc-950/50 safe-area-bottom">
-      <div className="flex items-center justify-around px-2 pb-2 pt-2 md:flex-col md:items-stretch md:justify-start md:gap-2 md:p-6" style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom, 0px))" }}>
-        
-        <div className="hidden md:flex md:mb-10 md:items-center md:gap-3">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-[0_0_30px_rgba(255,255,255,0.15)]">
-                <Cake className="h-5 w-5 text-zinc-900" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-serif text-base font-light text-white leading-none">Birthday</span>
-                <span className="font-serif text-base italic text-indigo-400 leading-none">Wishes</span>
-              </div>
-            </Link>
-        </div>
+        <div className="flex items-center justify-around px-2 pb-2 pt-2 md:flex-col md:items-stretch md:justify-start md:gap-1.5 md:p-5" style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom, 0px))" }}>
+          
+          <div className="hidden md:flex md:mb-8 md:items-center md:gap-3">
+              <Link href="/" className="flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-[0_0_30px_rgba(255,255,255,0.15)]">
+                  <Cake className="h-4 w-4 text-zinc-900" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-serif text-sm font-light text-white leading-none">Birthday</span>
+                  <span className="font-serif text-sm italic text-indigo-400 leading-none">Wishes</span>
+                </div>
+              </Link>
+          </div>
 
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = pathname === item.href;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-                className={cn(
-                  "flex flex-col items-center justify-center gap-1 rounded-2xl px-4 py-2 text-[10px] font-medium transition-all active:scale-95 min-w-[60px] min-h-[48px] md:flex-row md:gap-3 md:px-4 md:py-3 md:text-sm md:min-h-0 md:justify-start md:rounded-full",
-                  isActive
-                    ? "bg-white text-zinc-900 shadow-[0_0_30px_rgba(255,255,255,0.15)]"
-                    : "text-zinc-500 hover:bg-white/5 hover:text-white"
-                )}
-            >
-              <Icon className={cn("h-5 w-5", isActive && "text-zinc-900")} />
-              <span className="leading-tight tracking-wide">{item.label}</span>
-            </Link>
-          );
-        })}
-      </div>
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                  className={cn(
+                    "flex flex-col items-center justify-center gap-1 rounded-2xl px-3 py-1.5 text-[9px] font-medium transition-all active:scale-95 min-w-[56px] min-h-[42px] md:flex-row md:gap-3 md:px-4 md:py-2.5 md:text-[13px] md:min-h-0 md:justify-start md:rounded-full",
+                    isActive
+                      ? "bg-white text-zinc-900 shadow-[0_0_30px_rgba(255,255,255,0.15)]"
+                      : "text-zinc-500 hover:bg-white/5 hover:text-white"
+                  )}
+              >
+                <Icon className={cn("h-4.5 w-4.5", isActive && "text-zinc-900")} />
+                <span className="leading-tight tracking-wide">{item.label}</span>
+              </Link>
+            );
+          })}
+        </div>
     </nav>
   );
 }

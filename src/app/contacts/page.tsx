@@ -165,47 +165,47 @@ export default function ContactsPage() {
               <span>People Management</span>
             </motion.div>
             
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="space-y-4"
+                className="space-y-3"
               >
-                <h1 className="font-serif text-5xl md:text-7xl font-light tracking-tight text-white leading-[0.9]">
+                <h1 className="font-serif text-4xl md:text-6xl font-light tracking-tight text-white leading-[0.9]">
                   Your<br />
                   <span className="italic font-normal text-indigo-500">Contacts</span>
                 </h1>
-                <p className="text-zinc-500 text-lg font-light max-w-md leading-relaxed">
+                <p className="text-zinc-500 text-base font-light max-w-md leading-relaxed">
                   <span className="text-white font-normal">{contacts.length}</span> people in your celebration network
                 </p>
               </motion.div>
 
 <motion.div 
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.3 }}
-                  className="flex items-center gap-3"
-                >
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                    <Button 
-                      onClick={() => setShowContactPicker(true)} 
-                      className="h-14 gap-2 rounded-full bg-indigo-600 text-white px-6 shadow-[0_0_40px_rgba(99,102,241,0.3)] hover:bg-indigo-700 hover:shadow-[0_0_60px_rgba(99,102,241,0.4)]"
-                    >
-                      <BookUser className="h-5 w-5" />
-                      <span className="hidden sm:inline">Import</span>
-                    </Button>
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.3 }}
+                    className="flex items-center gap-3"
+                  >
+                    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                      <Button 
+                        onClick={() => setShowContactPicker(true)} 
+                        className="h-10 gap-2 rounded-full bg-indigo-600 text-white px-5 shadow-[0_0_40px_rgba(99,102,241,0.3)] hover:bg-indigo-700"
+                      >
+                        <BookUser className="h-4 w-4" />
+                        <span className="hidden sm:inline text-xs">Import</span>
+                      </Button>
+                    </motion.div>
+                    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                      <Button 
+                        onClick={() => setShowAddDialog(true)} 
+                        size="icon"
+                        className="h-10 w-10 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)]"
+                      >
+                        <Plus className="h-5 w-5" />
+                      </Button>
+                    </motion.div>
                   </motion.div>
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                    <Button 
-                      onClick={() => setShowAddDialog(true)} 
-                      size="icon"
-                      className="h-14 w-14 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)]"
-                    >
-                      <Plus className="h-6 w-6" />
-                    </Button>
-                  </motion.div>
-                </motion.div>
             </div>
           </header>
 
@@ -214,14 +214,14 @@ export default function ContactsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
-            className="relative group mb-10"
+            className="relative group mb-8"
           >
-            <Search className="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-600 group-focus-within:text-indigo-400 transition-colors" />
+            <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-600 group-focus-within:text-indigo-400 transition-colors" />
             <Input
               placeholder="Search by name or number..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-14 h-16 w-full rounded-full bg-zinc-900/50 border-white/5 focus:bg-zinc-900 focus:border-indigo-500/50 transition-all text-base"
+              className="pl-12 h-12 w-full rounded-full bg-zinc-900/50 border-white/5 focus:bg-zinc-900 focus:border-indigo-500/50 transition-all text-sm"
             />
           </motion.div>
 
@@ -230,21 +230,21 @@ export default function ContactsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="space-y-4"
+            className="space-y-3"
           >
             {filteredContacts.length === 0 ? (
-              <Card3D className="border border-dashed border-zinc-800 bg-zinc-900/20 rounded-[40px]" tiltAmount={5}>
-                <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-                  <div className="relative mb-6">
-                    <div className="h-24 w-24 rounded-full border border-dashed border-zinc-700 flex items-center justify-center">
-                      <Users className="h-10 w-10 text-zinc-700" />
+              <Card3D className="border border-dashed border-zinc-800 bg-zinc-900/20 rounded-[24px]" tiltAmount={5}>
+                <div className="flex flex-col items-center justify-center py-12 text-center px-6">
+                  <div className="relative mb-4">
+                    <div className="h-16 w-16 rounded-full border border-dashed border-zinc-700 flex items-center justify-center">
+                      <Users className="h-6 w-6 text-zinc-700" />
                     </div>
                     <div className="absolute inset-0 bg-indigo-500/5 blur-3xl rounded-full" />
                   </div>
-                  <h3 className="font-serif text-2xl text-zinc-400 mb-2">
+                  <h3 className="font-serif text-xl text-zinc-400 mb-1">
                     {searchQuery ? "No matches found" : "No contacts yet"}
                   </h3>
-                  <p className="text-zinc-600 font-light mb-8 max-w-xs">
+                  <p className="text-zinc-600 font-light text-sm mb-6 max-w-xs">
                     {searchQuery 
                       ? "Try a different search term"
                       : "Add friends and family to get started"
@@ -254,8 +254,8 @@ export default function ContactsPage() {
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                       <Button 
                         onClick={() => setShowAddDialog(true)} 
-                        size="lg" 
-                        className="gap-2 rounded-full px-8 h-14 bg-white text-black hover:bg-zinc-200 shadow-lg"
+                        size="sm" 
+                        className="gap-2 rounded-full px-6 h-10 bg-white text-black hover:bg-zinc-200 shadow-lg"
                       >
                         <Plus className="h-4 w-4" />
                         Add Contact
@@ -279,12 +279,12 @@ export default function ContactsPage() {
                     transition={{ delay: index * 0.03 }}
                   >
                     <div className={cn(
-                      "p-5 rounded-[28px] border border-white/5 bg-zinc-900/40 backdrop-blur-xl",
+                      "p-3 rounded-2xl border border-white/5 bg-zinc-900/40 backdrop-blur-xl",
                       "hover:border-white/10 hover:bg-zinc-900/60 transition-all duration-300"
                     )}>
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-3">
                         <div 
-                          className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl cursor-pointer ring-2 ring-white/10"
+                          className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl cursor-pointer ring-1 ring-white/10"
                           onClick={() => {
                             setPreviewContact(contact);
                             setShowPreview(true);
@@ -298,7 +298,7 @@ export default function ContactsPage() {
                             />
                           ) : (
                             <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-600 to-rose-600">
-                              <span className="font-serif text-xl font-light text-white">
+                              <span className="font-serif text-base font-light text-white">
                                 {contact.name.charAt(0)}
                               </span>
                             </div>
@@ -312,71 +312,71 @@ export default function ContactsPage() {
                             setShowPreview(true);
                           }}
                         >
-                          <div className="flex items-center gap-2 mb-1">
-                            <h3 className="font-medium text-white text-base truncate">
+                          <div className="flex items-center gap-2">
+                            <h3 className="font-medium text-white text-[15px] truncate">
                               {contact.name}
                             </h3>
-                            <span className="shrink-0 text-base" title={contact.messageVibe}>
+                            <span className="shrink-0 text-sm" title={contact.messageVibe}>
                               {vibeEmojis[contact.messageVibe]}
                             </span>
                           </div>
-                          <div className="flex items-center gap-3">
-                            <Badge className="text-[10px] px-2.5 py-0.5 h-auto bg-indigo-500/10 text-indigo-400 border-indigo-500/20 font-medium">
+                          <div className="flex items-center gap-2">
+                            <Badge className="text-[8px] px-1.5 py-0 h-4 bg-indigo-500/10 text-indigo-400 border-indigo-500/20 font-medium">
                               {relationshipLabels[contact.relationship]}
                             </Badge>
-                            <span className="flex items-center gap-1.5 text-xs text-zinc-500">
-                              <Calendar className="h-3 w-3" />
+                            <span className="flex items-center gap-1 text-[10px] text-zinc-500">
+                              <Calendar className="h-2.5 w-2.5" />
                               {format(birthdayDate, "MMM d")}
                             </span>
                           </div>
                         </div>
                         
                         <div className="flex items-center gap-2 shrink-0">
-                          <div className="flex items-center gap-2 px-3 py-2 rounded-full bg-zinc-800/50 border border-white/5">
-                            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+                          <div className="flex items-center gap-2 px-2 py-1 rounded-full bg-zinc-800/50 border border-white/5">
+                            <Sparkles className="h-3 w-3 text-amber-400" />
                             <Switch
                               checked={contact.autoSendEnabled}
                               onCheckedChange={(checked) =>
                                 handleToggleAutoSend(contact, checked)
                               }
-                              className="scale-90 data-[state=checked]:bg-indigo-500"
+                              className="scale-[0.7] data-[state=checked]:bg-indigo-500"
                             />
                           </div>
                           
                           <Button
                             size="icon"
                             variant="ghost"
-                            className="h-11 w-11 rounded-full hover:bg-indigo-500/10 text-indigo-400"
+                            className="h-9 w-9 rounded-full hover:bg-indigo-500/10 text-indigo-400"
                             onClick={() => {
                               setPreviewContact(contact);
                               setShowPreview(true);
                             }}
                           >
-                            <Send className="h-4 w-4" />
+                            <Send className="h-3.5 w-3.5" />
                           </Button>
                           
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <Button size="icon" variant="ghost" className="h-11 w-11 rounded-full hover:bg-white/5 text-zinc-500">
-                                <MoreVertical className="h-4 w-4" />
+                              <Button size="icon" variant="ghost" className="h-9 w-9 rounded-full hover:bg-white/5 text-zinc-500">
+                                <MoreVertical className="h-3.5 w-3.5" />
                               </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="rounded-2xl border-white/10 bg-zinc-900/95 backdrop-blur-xl">
+                            <DropdownMenuContent align="end" className="rounded-xl border-white/10 bg-zinc-900/95 backdrop-blur-xl">
                               <DropdownMenuItem
-                                className="rounded-xl text-zinc-300 focus:bg-white/5 focus:text-white"
+                                className="rounded-lg text-xs text-zinc-300 focus:bg-white/5 focus:text-white"
                                 onClick={() => {
                                   setEditingContact(contact);
                                   setShowAddDialog(true);
                                 }}
                               >
-                                <Edit className="h-4 w-4 mr-2 text-indigo-400" />
+                                <Edit className="h-3.5 w-3.5 mr-2 text-indigo-400" />
                                 Edit
                               </DropdownMenuItem>
                               <DropdownMenuItem
-                                className="rounded-xl text-rose-400 focus:bg-rose-500/10 focus:text-rose-400"
+                                className="rounded-lg text-xs text-rose-400 focus:bg-rose-500/10 focus:text-rose-400"
                                 onClick={() => setDeleteId(contact.id)}
                               >
-                                <Trash2 className="h-4 w-4 mr-2" />
+                                <Trash2 className="h-3.5 w-3.5 mr-2" />
                                 Delete
                               </DropdownMenuItem>
                             </DropdownMenuContent>
