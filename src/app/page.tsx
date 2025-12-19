@@ -185,9 +185,9 @@ export default function Dashboard() {
                   <Button 
                     onClick={() => setShowAddDialog(true)} 
                     size="icon"
-                    className="h-14 w-14 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)] transition-all duration-500"
+                    className="h-12 w-12 rounded-full bg-white text-black shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_60px_rgba(255,255,255,0.25)] transition-all duration-500"
                   >
-                    <Plus className="h-6 w-6" />
+                    <Plus className="h-5 w-5" />
                   </Button>
                 </motion.div>
               </motion.div>
@@ -371,7 +371,7 @@ export default function Dashboard() {
                     <Button 
                       onClick={() => setShowAddDialog(true)} 
                       size="lg" 
-                      className="gap-2 rounded-full px-8 h-14 bg-white text-black hover:bg-zinc-200 shadow-lg"
+                      className="gap-2 rounded-full px-8 h-12 bg-white text-black hover:bg-zinc-200 shadow-lg"
                     >
                       <Plus className="h-4 w-4" />
                       Add Contact
