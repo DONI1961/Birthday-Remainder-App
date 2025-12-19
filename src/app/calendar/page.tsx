@@ -356,24 +356,7 @@ export default function CalendarPage() {
                 </motion.div>
               </AnimatePresence>
 
-              {/* Tip Section */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1 }}
-                className="p-6 md:p-8 rounded-[32px] md:rounded-[40px] bg-indigo-500/5 border border-indigo-500/10 flex flex-col md:flex-row items-center gap-6 md:gap-8"
-              >
-                <div className="h-14 w-14 md:h-16 md:w-16 rounded-2xl md:rounded-3xl bg-indigo-600/20 flex items-center justify-center flex-shrink-0 border border-indigo-500/20">
-                  <Sparkles className="h-6 w-6 md:h-8 md:w-8 text-indigo-400" />
-                </div>
-                <div className="flex-1 text-center md:text-left space-y-1">
-                  <h4 className="font-serif text-lg md:text-xl text-white">Automated Wishes</h4>
-                  <p className="text-zinc-500 text-sm md:text-base font-light leading-relaxed">
-                    Our intelligent system can automatically deliver personalized messages at the perfect moment. Ensure auto-send is enabled for your closest contacts.
-                  </p>
-                </div>
-                <div className="hidden md:block flex-shrink-0 h-4 w-4 rounded-full bg-indigo-500 animate-pulse" />
-              </motion.div>
+
             </div>
           </div>
         </div>
